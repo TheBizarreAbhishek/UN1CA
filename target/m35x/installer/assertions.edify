@@ -1,0 +1,1 @@
+!is_substring("M356B", getprop("ro.boot.bootloader")) && abort("E3004: This package is for Galaxy M35 5G (SM-M356B) only.");
