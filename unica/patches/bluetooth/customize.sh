@@ -171,7 +171,7 @@ DECODE_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
 EXTRACT_PAYLOAD
 
 BT_APK="$(find "$TMP_DIR/unknown/apex_payload/app" -maxdepth 2 -name "Bluetooth.apk" | head -n 1)"
-BT_APK_REL="${BT_APK#$TMP_DIR/unknown/apex_payload/}"
+BT_APK_REL="${BT_APK#"$TMP_DIR"/unknown/apex_payload/}"
 
 # SEC_PRODUCT_FEATURE_BLUETOOTH_SUPPORT_A2DPSINK_PROFILE
 if $SOURCE_BLUETOOTH_SUPPORT_A2DPSINK_PROFILE; then
