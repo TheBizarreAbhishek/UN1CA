@@ -1,5 +1,32 @@
 SET_PROP_IF_DIFF "vendor" "ro.security.fips.ux" "Disabled"
 
+if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
+    LOGW "One UI 9 (SDK $SOURCE_PLATFORM_SDK_VERSION): skipping One UI 8.5 donor binaries and DualDAR/HDM/SDP smali patches"
+    DELETE_FROM_WORK_DIR "system" "system/app/BlockchainBasicKit"
+    DELETE_FROM_WORK_DIR "system" "system/bin/dualdard"
+    DELETE_FROM_WORK_DIR "system" "system/etc/init/dualdard.rc"
+    DELETE_FROM_WORK_DIR "system" "system/priv-app/HdmApk"
+    DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxGuard"
+
+    APPLY_PATCH "system" "system/framework/services.jar" \
+        "$MODPATH/knoxguard/services.jar/0001-Disable-KnoxGuard.patch"
+    APPLY_PATCH "system" "system/framework/framework.jar" \
+        "$MODPATH/kmxai/framework.jar/0001-Nuke-Knox-Matrix-AI-Privacy.patch"
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_BLOCKCHAIN_SERVICE" --delete
+    SMALI_PATCH "system" "system/framework/framework.jar" \
+        "smali_classes6/com/samsung/android/ProductPackagesRune.smali" "replaceall" \
+        "SERVICE_SAMSUNG_BLOCKCHAIN:Z = true" \
+        "SERVICE_SAMSUNG_BLOCKCHAIN:Z = false"
+    if [[ "$TARGET_SECURITY_CONFIG_ESE_CHIP_VENDOR" == "none" ]] && [[ "$TARGET_SECURITY_CONFIG_ESE_COS_NAME" == "none" ]]; then
+        APPLY_PATCH "system" "system/framework/services.jar" \
+            "$MODPATH/ese+blockchain/services.jar/0001-Nuke-BlockchainTZService.patch"
+    else
+        APPLY_PATCH "system" "system/framework/services.jar" \
+            "$MODPATH/blockchain/services.jar/0001-Nuke-BlockchainTZService.patch"
+    fi
+    return 0
+fi
+
 if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "qssi" ]]; then
     DONOR="a73xqxx"
 elif [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "essi" ]]; then

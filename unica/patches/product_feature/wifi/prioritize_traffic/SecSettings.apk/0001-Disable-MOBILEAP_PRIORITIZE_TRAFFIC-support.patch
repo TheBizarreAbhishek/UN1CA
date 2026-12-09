@@ -1,1418 +1,2631 @@
-From 43bcf1d72d49bff710f033699c61404a63f53828 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Mon, 8 Sep 2025 23:08:13 +0200
-Subject: [PATCH] Disable MOBILEAP_PRIORITIZE_TRAFFIC support
-
+Subject: [PATCH] Rebased for One UI 9
 ---
- .../mobileap/WifiApCloudBackupRestore.smali   | 580 ++++++++----------
- .../wifi/mobileap/WifiApSettings$1.smali      |  37 +-
- .../WifiApSmartSwitchBackupRestore.smali      | 248 +++-----
- .../WifiApSmartPrioritySwitchController.smali |  31 +-
- .../mobileap/utils/WifiApFrameworkUtils.smali |  87 ---
- 5 files changed, 380 insertions(+), 603 deletions(-)
-
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali b/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali
-index 9595a78f1..3e99ee0d4 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali
-@@ -775,19 +775,6 @@
-     :cond_16
-     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali b/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali
+index 0c2b669..c52def8 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
  
--    move-result v3
+ # interfaces
+ .implements Lcom/samsung/android/scloud/oem/lib/qbnr/ISCloudQBNRClient;
+@@ -148,7 +148,7 @@
+     :catch_0
+     move-exception v0
+ 
+-    goto/16 :goto_b
++    goto/16 :goto_8
+ 
+     :cond_0
+     :goto_0
+@@ -185,254 +185,199 @@
+     :try_end_1
+     .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_0
+ 
+-    const-string v6, ""
++    const-string v14, "use_security"
+ 
+-    const-string v15, "use_security"
++    const-string v15, "passphrase"
+ 
+-    const-string v14, "passphrase"
++    const/4 v6, 0x2
+ 
+     if-nez v5, :cond_2
+ 
+     :try_start_2
+-    invoke-virtual {v11, v15, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    invoke-virtual {v11, v14, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    invoke-virtual {v11, v14, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++    const-string v5, ""
+ 
+-    :goto_2
+-    move-object/from16 v17, v9
++    invoke-virtual {v11, v15, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    move/from16 v16, v13
++    :goto_2
++    move/from16 v17, v13
+ 
+-    goto :goto_5
++    goto :goto_3
+ 
+     :cond_2
+     if-ne v5, v12, :cond_3
+ 
+-    invoke-virtual {v11, v15, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    invoke-virtual {v11, v14, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+     invoke-virtual {v10}, Landroid/net/wifi/SoftApConfiguration;->getPassphrase()Ljava/lang/String;
+ 
+     move-result-object v5
+ 
+-    invoke-virtual {v11, v14, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++    invoke-virtual {v11, v15, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+     goto :goto_2
+ 
+     :cond_3
+-    move/from16 v16, v13
++    if-ne v5, v6, :cond_4
+ 
+-    const/4 v13, 0x2
 -
--    if-eqz v3, :cond_17
+-    if-ne v5, v13, :cond_4
 -
--    invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->isPrioritizeRealTimeTrafficOn(Landroid/content/Context;)Z
+-    invoke-virtual {v11, v15, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    invoke-virtual {v11, v14, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+     invoke-virtual {v10}, Landroid/net/wifi/SoftApConfiguration;->getPassphrase()Ljava/lang/String;
+ 
+     move-result-object v5
+ 
+-    invoke-virtual {v11, v14, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 -
--    move-result v3
+-    :goto_3
+-    move-object/from16 v17, v9
++    invoke-virtual {v11, v15, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    goto :goto_5
++    goto :goto_2
+ 
+     :cond_4
++    move/from16 v17, v13
++
+     const/4 v13, 0x3
+ 
+     if-ne v5, v13, :cond_5
+ 
+-    invoke-virtual {v11, v15, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    invoke-virtual {v11, v14, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+     invoke-virtual {v10}, Landroid/net/wifi/SoftApConfiguration;->getPassphrase()Ljava/lang/String;
+ 
+     move-result-object v5
+ 
+-    invoke-virtual {v11, v14, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++    invoke-virtual {v11, v15, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+     goto :goto_3
+ 
+     :cond_5
+-    const/4 v13, 0x5
 -
--    const-string v4, "key_cloud_prioritize_real_time_traffic_state"
+-    if-ne v5, v13, :cond_6
 -
--    invoke-virtual {v11, v4, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+-    move v5, v12
 -
--    :cond_17
+-    goto :goto_4
+-
+-    :cond_6
+-    move/from16 v5, v16
+-
+-    :goto_4
+-    const-string v12, "WifiApSoftApUtils"
+-
+-    new-instance v13, Ljava/lang/StringBuilder;
+-
+-    move-object/from16 v17, v9
+-
+-    const-string v9, "Check with Open Enhanced Security Type: "
+-
+-    invoke-direct {v13, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v13}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v9
+-
+-    invoke-static {v12, v9}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const-string v5, "WifiApSoftApUtils"
+ 
+-    if-eqz v5, :cond_7
++    const-string v13, "Check with Open Enhanced Security Type: false"
+ 
+-    const/4 v5, 0x5
++    invoke-static {v5, v13}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    invoke-virtual {v11, v15, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+-
+-    invoke-virtual {v11, v14, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-
+-    :cond_7
+-    :goto_5
++    :goto_3
+     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->getBandArray(Landroid/content/Context;)[I
+ 
+     move-result-object v5
+ 
+-    array-length v6, v5
++    array-length v13, v5
+     :try_end_2
+     .catch Lorg/json/JSONException; {:try_start_2 .. :try_end_2} :catch_0
+ 
+-    const-string v9, "band"
+-
+-    const/4 v12, 0x1
++    const-string v14, "band"
+ 
+-    if-le v6, v12, :cond_a
++    if-le v13, v12, :cond_7
+ 
+     :try_start_3
+-    const-string v6, "Putting DualAp in mBand"
++    const-string v13, "Putting DualAp in mBand"
+ 
+-    invoke-static {v3, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v3, v13}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    const/4 v13, 0x2
++    invoke-static {v6, v5}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->searchForBandInArray(I[I)Z
+ 
+-    invoke-static {v13, v5}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->searchForBandInArray(I[I)Z
++    move-result v13
+ 
+-    move-result v6
+-
+-    if-eqz v6, :cond_9
++    if-eqz v13, :cond_6
+ 
+     const/4 v13, 0x3
+ 
+-    invoke-virtual {v11, v9, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+-
+-    :cond_8
+-    :goto_6
+-    const/4 v12, 0x1
+-
+-    goto :goto_7
+-
+-    :cond_9
+-    const/4 v6, 0x4
+-
+-    invoke-static {v6, v5}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->searchForBandInArray(I[I)Z
+-
+-    move-result v12
++    invoke-virtual {v11, v14, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    if-eqz v12, :cond_8
++    goto :goto_4
+ 
+-    invoke-virtual {v11, v9, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    :cond_6
++    const/4 v13, 0x4
+ 
+-    goto :goto_6
++    invoke-static {v13, v5}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->searchForBandInArray(I[I)Z
+ 
+-    :cond_a
+-    aget v6, v5, v16
++    move-result v16
+ 
+-    and-int/lit8 v12, v6, 0x4
++    if-eqz v16, :cond_a
+ 
+-    if-eqz v12, :cond_b
++    invoke-virtual {v11, v14, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    const/4 v13, 0x2
++    goto :goto_4
+ 
+-    invoke-virtual {v11, v9, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    :cond_7
++    aget v13, v5, v17
+ 
+-    goto :goto_6
++    and-int/lit8 v16, v13, 0x4
+ 
+-    :cond_b
+-    const/4 v13, 0x2
++    if-eqz v16, :cond_8
+ 
+-    and-int/2addr v6, v13
++    invoke-virtual {v11, v14, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    if-eqz v6, :cond_c
++    goto :goto_4
+ 
+-    const/4 v12, 0x1
++    :cond_8
++    and-int/2addr v13, v6
+ 
+-    invoke-virtual {v11, v9, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    if-eqz v13, :cond_9
+ 
+-    goto :goto_7
++    invoke-virtual {v11, v14, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    :cond_c
+-    move/from16 v6, v16
++    goto :goto_4
+ 
+-    const/4 v12, 0x1
++    :cond_9
++    move/from16 v13, v17
+ 
+-    invoke-virtual {v11, v9, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++    invoke-virtual {v11, v14, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    :goto_7
++    :cond_a
++    :goto_4
+     array-length v5, v5
+ 
+-    if-gt v5, v12, :cond_f
++    if-gt v5, v12, :cond_d
+ 
+     invoke-virtual {v10}, Landroid/net/wifi/SoftApConfiguration;->getChannels()Landroid/util/SparseIntArray;
+ 
+     move-result-object v5
+ 
+-    const/4 v13, 0x2
+-
+-    invoke-virtual {v5, v13}, Landroid/util/SparseIntArray;->indexOfKey(I)I
++    invoke-virtual {v5, v6}, Landroid/util/SparseIntArray;->indexOfKey(I)I
+ 
+     move-result v6
+ 
+-    const/4 v9, -0x1
++    const/4 v10, -0x1
+ 
+-    if-le v6, v9, :cond_d
++    if-le v6, v10, :cond_b
+ 
+     const/16 v5, 0x95
+ 
+-    goto :goto_8
++    goto :goto_5
+ 
+-    :cond_d
++    :cond_b
+     invoke-virtual {v5, v12}, Landroid/util/SparseIntArray;->indexOfKey(I)I
+ 
+     move-result v6
+ 
+-    if-le v6, v9, :cond_e
++    if-le v6, v10, :cond_c
+ 
+     invoke-virtual {v5, v12}, Landroid/util/SparseIntArray;->get(I)I
+ 
+     move-result v5
+ 
+-    goto :goto_8
++    goto :goto_5
+ 
+-    :cond_e
++    :cond_c
+     const/4 v5, 0x0
+ 
+-    :goto_8
++    :goto_5
+     const-string v6, "channel"
+ 
+     invoke-virtual {v11, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    :cond_f
++    :cond_d
+     const-string v5, "timeout"
+ 
      invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     move-result-object v3
-@@ -810,7 +797,7 @@
+     move-result-object v6
+ 
+-    const-string v9, "wifi_ap_timeout_setting"
++    const-string v10, "wifi_ap_timeout_setting"
+ 
+-    const/16 v10, 0x14
++    const/16 v13, 0x14
+ 
+-    invoke-static {v6, v9, v10}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v6, v10, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v6
+ 
+@@ -452,25 +397,25 @@
+ 
+     const-string v6, "datalimite"
+ 
+-    if-eqz v5, :cond_10
++    if-eqz v5, :cond_e
+ 
+     :try_start_4
+     invoke-virtual {v5}, Ljava/lang/String;->length()I
+ 
+-    move-result v9
++    move-result v10
+ 
+-    if-lez v9, :cond_10
++    if-lez v10, :cond_e
+ 
+     invoke-virtual {v11, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    goto :goto_9
++    goto :goto_6
+ 
+-    :cond_10
++    :cond_e
+     const-string v5, "unlimited"
+ 
+     invoke-virtual {v11, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    :goto_9
++    :goto_6
+     invoke-static {}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;->getInstance()Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;
+ 
+     move-result-object v5
+@@ -479,61 +424,63 @@
+ 
+     move-result-object v5
+ 
+-    if-eqz v5, :cond_12
++    if-eqz v5, :cond_10
+ 
+     new-instance v6, Lorg/json/JSONArray;
+ 
+     invoke-direct {v6}, Lorg/json/JSONArray;-><init>()V
+ 
+-    new-instance v9, Lorg/json/JSONArray;
+-
+-    invoke-direct {v9}, Lorg/json/JSONArray;-><init>()V
+-
+     new-instance v10, Lorg/json/JSONArray;
+ 
+     invoke-direct {v10}, Lorg/json/JSONArray;-><init>()V
+ 
+-    :goto_a
++    new-instance v13, Lorg/json/JSONArray;
++
++    invoke-direct {v13}, Lorg/json/JSONArray;-><init>()V
++
++    :goto_7
+     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+ 
+-    move-result v12
++    move-result v14
+ 
+-    if-eqz v12, :cond_11
++    if-eqz v14, :cond_f
+ 
+     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+-    move-result-object v12
++    move-result-object v14
+ 
+-    check-cast v12, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;
++    check-cast v14, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;
+ 
+-    invoke-virtual {v12}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;->getName()Ljava/lang/String;
++    invoke-virtual {v14}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;->getName()Ljava/lang/String;
+ 
+-    move-result-object v13
++    move-result-object v12
+ 
+-    invoke-virtual {v9, v13}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
++    invoke-virtual {v10, v12}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+ 
+-    invoke-virtual {v12}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;->getMac()Ljava/lang/String;
++    invoke-virtual {v14}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;->getMac()Ljava/lang/String;
+ 
+-    move-result-object v13
++    move-result-object v12
+ 
+-    invoke-virtual {v13}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
++    invoke-virtual {v12}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+ 
+-    move-result-object v13
++    move-result-object v12
+ 
+-    invoke-virtual {v6, v13}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
++    invoke-virtual {v6, v12}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+ 
+-    invoke-virtual {v12}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;->getDeviceType()I
++    invoke-virtual {v14}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList$SmartWhiteList;->getDeviceType()I
+ 
+     move-result v12
+ 
+-    invoke-virtual {v10, v12}, Lorg/json/JSONArray;->put(I)Lorg/json/JSONArray;
++    invoke-virtual {v13, v12}, Lorg/json/JSONArray;->put(I)Lorg/json/JSONArray;
+ 
+-    goto :goto_a
++    const/4 v12, 0x1
+ 
+-    :cond_11
++    goto :goto_7
++
++    :cond_f
+     const-string v5, "smartap_allowed_devices_name"
+ 
+-    invoke-virtual {v11, v5, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++    invoke-virtual {v11, v5, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+     const-string v5, "smartap_allowed_devices"
+ 
+@@ -541,9 +488,9 @@
+ 
+     const-string v5, "smartap_allowed_devicestype"
+ 
+-    invoke-virtual {v11, v5, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++    invoke-virtual {v11, v5, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    :cond_12
++    :cond_10
+     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->isAutoHotspotSetOn(Landroid/content/Context;)Z
+ 
+     move-result v5
+@@ -552,31 +499,31 @@
+ 
+     move-result v6
+ 
+-    const-string v9, "autoHotspot_switch_bnr_state"
++    const-string v10, "autoHotspot_switch_bnr_state"
+ 
+-    invoke-virtual {v11, v9, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
++    invoke-virtual {v11, v10, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+ 
+-    const-string v9, "family_sharing_bnr_state"
++    const-string v10, "family_sharing_bnr_state"
+ 
+-    invoke-virtual {v11, v9, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
++    invoke-virtual {v11, v10, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+ 
+-    new-instance v9, Ljava/lang/StringBuilder;
++    new-instance v10, Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v10, "BackingUp ==> isAutoHotspotON: "
++    const-string v12, "BackingUp ==> isAutoHotspotON: "
+ 
+-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {v9, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+     const-string v5, ",isFamilySharingON: "
+ 
+-    invoke-virtual {v9, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+     move-result-object v5
+ 
+@@ -592,22 +539,22 @@
+ 
+     invoke-static {v5}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+ 
+-    move-result v9
++    move-result v10
+ 
+-    if-nez v9, :cond_13
++    if-nez v10, :cond_11
+ 
+     invoke-virtual {v11, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    :cond_13
++    :cond_11
+     invoke-static {v6}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
  
      move-result v4
  
--    if-eq v3, v5, :cond_18
-+    if-eq v3, v5, :cond_17
+-    if-nez v4, :cond_14
++    if-nez v4, :cond_12
+ 
+     invoke-virtual {v11, v2, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+ 
+-    :cond_14
++    :cond_12
+     const-string v2, "last2gChannel"
+ 
+     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+@@ -616,9 +563,9 @@
+ 
+     const-string v5, "wifi_ap_last_2g_channel"
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v4, v5, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v4
+ 
+@@ -632,7 +579,7 @@
+ 
+     const-string v5, "wifi_ap_pmf_checked"
+ 
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v4, v5, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v4
+ 
+@@ -660,9 +607,9 @@
+ 
+     const-string v5, "wifi_ap_powersave_mode_checked"
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v4, v5, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v4
+ 
+@@ -684,7 +631,7 @@
+ 
+     sget-boolean v2, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_WIFISHARING:Z
+ 
+-    if-eqz v2, :cond_15
++    if-eqz v2, :cond_13
+ 
+     const-string v2, "WifiSharing"
+ 
+@@ -694,9 +641,9 @@
+ 
+     const-string v5, "wifi_ap_wifi_sharing"
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v4, v5, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v4
+ 
+@@ -716,7 +663,7 @@
+ 
+     invoke-virtual {v11, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    :cond_15
++    :cond_13
+     const-string v2, "DisableRandomMac"
+ 
+     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+@@ -725,9 +672,9 @@
+ 
+     const-string v5, "wifi_ap_disable_random_mac"
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v4, v5, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v4
+ 
+@@ -753,13 +700,13 @@
+ 
+     check-cast v2, Lcom/samsung/android/wifi/SemWifiManager;
+ 
+-    const/4 v12, 0x1
++    const/4 v4, 0x1
+ 
+-    invoke-virtual {v2, v12}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
++    invoke-virtual {v2, v4}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_16
++    if-eqz v2, :cond_14
+ 
+     const-string v2, "11axWifi6"
+ 
+@@ -769,9 +716,9 @@
+ 
+     const-string v5, "wifi_ap_11ax_mode_checked"
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v4, v5, v13}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v4
+ 
+@@ -791,16 +738,16 @@
+ 
+     invoke-virtual {v11, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    :cond_16
++    :cond_14
+     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_17
++    if-eqz v2, :cond_15
+ 
+     const-string v2, "clientsDataUsageSettings"
+ 
+-    invoke-virtual/range {v17 .. v17}, Lcom/samsung/android/wifi/SemWifiManager;->wifiApBackUpClientDataUsageSettingsInfo()Ljava/lang/String;
++    invoke-virtual {v9}, Lcom/samsung/android/wifi/SemWifiManager;->wifiApBackUpClientDataUsageSettingsInfo()Ljava/lang/String;
+ 
+     move-result-object v4
+ 
+@@ -808,18 +755,18 @@
+ 
+     const-string v2, "dailyHotspotDataLimit"
+ 
+-    invoke-virtual/range {v17 .. v17}, Lcom/samsung/android/wifi/SemWifiManager;->getWifiApDailyDataLimit()J
++    invoke-virtual {v9}, Lcom/samsung/android/wifi/SemWifiManager;->getWifiApDailyDataLimit()J
+ 
+     move-result-wide v4
+ 
+     invoke-virtual {v11, v2, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+ 
+-    :cond_17
++    :cond_15
+     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isOneTimePasswordSupported(Landroid/content/Context;)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_18
++    if-eqz v2, :cond_16
+ 
+     const-string v2, "isOneTimePasswordEnabled"
+ 
+@@ -829,22 +776,9 @@
+ 
+     invoke-virtual {v11, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+ 
+-    :cond_18
++    :cond_16
+     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
+ 
+-    move-result v2
+-
+-    if-eqz v2, :cond_19
+-
+-    invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->isPrioritizeRealTimeTrafficOn(Landroid/content/Context;)Z
+-
+-    move-result v2
+-
+-    const-string v4, "key_cloud_prioritize_real_time_traffic_state"
+-
+-    invoke-virtual {v11, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+-
+-    :cond_19
+     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object v2
+@@ -867,7 +801,7 @@
+ 
+     move-result v4
+ 
+-    if-eq v2, v5, :cond_1a
++    if-eq v2, v5, :cond_17
  
      const-string v6, "backup auto_connect_settings"
  
-@@ -820,8 +807,8 @@
+@@ -877,8 +811,8 @@
  
-     invoke-virtual {v11, v6, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+     invoke-virtual {v11, v6, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
  
--    :cond_18
--    if-eq v4, v5, :cond_19
+-    :cond_1a
+-    if-eq v4, v5, :cond_1b
 +    :cond_17
 +    if-eq v4, v5, :cond_18
  
-     const-string v3, "backup auto_connect_lcd_off_settings"
+     const-string v2, "backup auto_connect_lcd_off_settings"
  
-@@ -831,7 +818,7 @@
+@@ -888,7 +822,7 @@
  
-     invoke-virtual {v11, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+     invoke-virtual {v11, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
  
--    :cond_19
+-    :cond_1b
 +    :cond_18
-     new-instance v3, Lorg/json/JSONObject;
+     new-instance v2, Lorg/json/JSONObject;
  
      invoke-virtual {v11}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
-@@ -906,7 +893,7 @@
-     :goto_9
-     const-string v3, "/data/misc/wifi_hostapd/backup.conf"
+@@ -897,7 +831,7 @@
  
--    if-eqz v0, :cond_1a
+     invoke-direct {v2, v4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+ 
+-    invoke-virtual {v2, v14}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
++    invoke-virtual {v2, v15}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
+ 
+     new-instance v4, Ljava/lang/StringBuilder;
+ 
+@@ -941,9 +875,9 @@
+ 
+     move-result-object v0
+ 
+-    goto :goto_c
++    goto :goto_9
+ 
+-    :goto_b
++    :goto_8
+     new-instance v2, Ljava/lang/StringBuilder;
+ 
+     const-string v4, "JSONException enountered.."
+@@ -960,10 +894,10 @@
+ 
+     const/4 v0, 0x0
+ 
+-    :goto_c
++    :goto_9
+     const-string v2, "/data/misc/wifi_hostapd/backup.conf"
+ 
+-    if-eqz v0, :cond_1c
 +    if-eqz v0, :cond_19
  
      :try_start_5
      new-instance v4, Ljava/io/FileWriter;
-@@ -968,7 +955,7 @@
+@@ -992,12 +926,12 @@
+     :try_end_7
+     .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_1
  
-     invoke-static {v4, v0, v2}, Lcom/android/settings/biometrics/fingerprint2/ui/enrollment/modules/enrolling/rfps/ui/fragment/RFPSEnrollFragment$handleEnrollError$1$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/Exception;Ljava/lang/String;)V
+-    goto :goto_f
++    goto :goto_c
  
--    :cond_1a
+     :catch_1
+     move-exception v0
+ 
+-    goto :goto_e
++    goto :goto_b
+ 
+     :catchall_0
+     move-exception v0
+@@ -1009,7 +943,7 @@
+     :try_end_8
+     .catchall {:try_start_8 .. :try_end_8} :catchall_1
+ 
+-    goto :goto_d
++    goto :goto_a
+ 
+     :catchall_1
+     move-exception v0
+@@ -1017,18 +951,18 @@
+     :try_start_9
+     invoke-virtual {v5, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+ 
+-    :goto_d
++    :goto_a
+     throw v5
+     :try_end_9
+     .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_9} :catch_1
+ 
+-    :goto_e
++    :goto_b
+     const-string v4, "FileWriter exception "
+ 
+     invoke-static {v4, v0, v3}, Lcom/android/settings/biometrics/fingerprint2/ui/enrollment/modules/enrolling/rfps/ui/fragment/RFPSEnrollFragment$handleEnrollError$1$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/Exception;Ljava/lang/String;)V
+ 
+-    :cond_1c
+-    :goto_f
 +    :cond_19
-     :goto_c
++    :goto_c
      new-instance v0, Ljava/io/File;
  
-@@ -982,7 +969,7 @@
+     invoke-direct {v0, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+@@ -1041,19 +975,19 @@
  
      cmp-long v0, v4, v6
  
--    if-nez v0, :cond_1b
+-    if-nez v0, :cond_1d
 +    if-nez v0, :cond_1a
  
      const-string v0, "Backup failed!, There is no conf file"
  
-@@ -994,7 +981,7 @@
+     invoke-static {v3, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-virtual {v1, v6}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
++    invoke-virtual {v1, v13}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
  
      return-void
  
--    :cond_1b
+-    :cond_1d
 +    :cond_1a
      new-instance v0, Ljava/io/File;
  
-     invoke-direct {v0, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-@@ -1005,7 +992,7 @@
+     invoke-direct {v0, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+@@ -1064,7 +998,7 @@
  
-     cmp-long v3, v3, v6
+     cmp-long v2, v4, v6
  
--    if-lez v3, :cond_1c
-+    if-lez v3, :cond_1b
+-    if-lez v2, :cond_1e
++    if-lez v2, :cond_1b
  
      :try_start_a
-     new-instance v3, Ljava/io/FileOutputStream;
-@@ -1089,7 +1076,7 @@
+     new-instance v2, Ljava/io/FileOutputStream;
+@@ -1107,16 +1041,16 @@
  
-     invoke-virtual {v1, v13}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
+     invoke-static {v3, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
--    :cond_1c
+-    const/4 v12, 0x1
++    const/4 v4, 0x1
+ 
+-    invoke-virtual {v1, v12}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
++    invoke-virtual {v1, v4}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
+ 
+-    goto :goto_12
++    goto :goto_f
+ 
+     :catch_2
+     move-exception v0
+ 
+-    goto :goto_11
++    goto :goto_e
+ 
+     :catchall_2
+     move-exception v0
+@@ -1128,7 +1062,7 @@
+     :try_end_d
+     .catchall {:try_start_d .. :try_end_d} :catchall_3
+ 
+-    goto :goto_10
++    goto :goto_d
+ 
+     :catchall_3
+     move-exception v0
+@@ -1136,22 +1070,22 @@
+     :try_start_e
+     invoke-virtual {v4, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+ 
+-    :goto_10
++    :goto_d
+     throw v4
+     :try_end_e
+     .catch Ljava/io/IOException; {:try_start_e .. :try_end_e} :catch_2
+ 
+-    :goto_11
++    :goto_e
+     const-string v2, "err"
+ 
+     invoke-static {v3, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+ 
+-    const/4 v6, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-virtual {v1, v6}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
++    invoke-virtual {v1, v13}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
+ 
+-    :cond_1e
+-    :goto_12
 +    :cond_1b
-     :goto_f
++    :goto_f
      return-void
  .end method
-@@ -1312,7 +1299,7 @@
+ 
+@@ -1162,7 +1096,7 @@
+ 
+     move-result-object p0
+ 
+-    const p1, 0x7f151d50
++    const p1, 0x7f151d51
+ 
+     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+ 
+@@ -1178,7 +1112,7 @@
+ 
+     move-result-object p0
+ 
+-    const p1, 0x7f151d50
++    const p1, 0x7f151d51
+ 
+     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+ 
+@@ -1375,7 +1309,7 @@
  .end method
  
  .method public final restore(Landroid/content/Context;Landroid/os/ParcelFileDescriptor;Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;)V
--    .locals 44
-+    .locals 43
+-    .locals 42
++    .locals 41
  
      move-object/from16 v0, p0
  
-@@ -1324,205 +1311,201 @@
+@@ -1387,255 +1321,251 @@
  
-     const-string v8, "auto_connect_settings"
+     const-string v4, "auto_connect_settings"
  
--    const-string v9, "key_cloud_prioritize_real_time_traffic_state"
-+    const-string v9, "isOneTimePasswordEnabled"
+-    const-string v5, "key_cloud_prioritize_real_time_traffic_state"
++    const-string v5, "isOneTimePasswordEnabled"
  
--    const-string v10, "isOneTimePasswordEnabled"
-+    const-string v10, "dailyHotspotDataLimit"
+-    const-string v6, "isOneTimePasswordEnabled"
++    const-string v6, "dailyHotspotDataLimit"
  
--    const-string v11, "dailyHotspotDataLimit"
-+    const-string v11, "clientsDataUsageSettings"
+-    const-string v7, "dailyHotspotDataLimit"
++    const-string v7, "clientsDataUsageSettings"
  
--    const-string v12, "clientsDataUsageSettings"
-+    const-string v12, "11axWifi6"
+-    const-string v8, "clientsDataUsageSettings"
++    const-string v8, "11axWifi6"
  
--    const-string v13, "11axWifi6"
-+    const-string v13, "DisableRandomMac"
+-    const-string v9, "11axWifi6"
++    const-string v9, "DisableRandomMac"
  
--    const-string v14, "DisableRandomMac"
-+    const-string v14, "last2gChannel"
+-    const-string v10, "DisableRandomMac"
++    const-string v10, "last2gChannel"
  
--    const-string v15, "last2gChannel"
-+    const-string v15, "WifiSharing"
+-    const-string v11, "last2gChannel"
++    const-string v11, "WifiSharing"
  
--    const-string v4, "WifiSharing"
-+    const-string v4, "PSChecked"
+-    const-string v12, "WifiSharing"
++    const-string v12, "PSChecked"
  
--    const-string v3, "PSChecked"
-+    const-string v3, "PMFChecked"
+-    const-string v13, "PSChecked"
++    const-string v13, "PMFChecked"
  
--    const-string v6, "PMFChecked"
-+    const-string v6, "family_sharing_bnr_state"
+-    const-string v14, "PMFChecked"
++    const-string v14, "family_sharing_bnr_state"
  
--    const-string v5, "family_sharing_bnr_state"
-+    const-string v5, "autoHotspot_switch_bnr_state"
+-    const-string v15, "family_sharing_bnr_state"
++    const-string v15, "autoHotspot_switch_bnr_state"
  
-     move-object/from16 v17, v7
+     move-object/from16 v16, v3
  
--    const-string v7, "autoHotspot_switch_bnr_state"
-+    const-string/jumbo v7, "smartap_allowed_devicestype"
+-    const-string v3, "autoHotspot_switch_bnr_state"
++    const-string v3, "smartap_allowed_devicestype"
  
-     move-object/from16 v18, v8
+     move-object/from16 v17, v4
  
--    const-string/jumbo v8, "smartap_allowed_devicestype"
-+    const-string/jumbo v8, "smartap_allowed_devices_name"
+-    const-string v4, "smartap_allowed_devicestype"
++    const-string v4, "smartap_allowed_devices_name"
  
-     move-object/from16 v19, v9
+     move-object/from16 v18, v5
  
--    const-string/jumbo v9, "smartap_allowed_devices_name"
-+    const-string v9, "datalimite"
+-    const-string v5, "smartap_allowed_devices_name"
++    const-string v5, "datalimite"
  
-     move-object/from16 v20, v10
+     move-object/from16 v19, v6
  
--    const-string v10, "datalimite"
-+    const-string v10, "channel"
+-    const-string v6, "datalimite"
++    const-string v6, "channel"
  
-     move-object/from16 v21, v11
+     move-object/from16 v20, v7
  
--    const-string v11, "channel"
-+    const-string v11, "isDefaultSSID"
+-    const-string v7, "channel"
++    const-string v7, "isDefaultSSID"
  
-     move-object/from16 v22, v12
+     move-object/from16 v21, v8
  
--    const-string v12, "isDefaultSSID"
-+    const-string v12, "passphrase"
+-    const-string v8, "isDefaultSSID"
++    const-string v8, "passphrase"
  
-     move-object/from16 v23, v13
+     move-object/from16 v22, v9
  
--    const-string v13, "passphrase"
-+    const-string/jumbo v13, "smart_tethering_d2dfamilyid"
+-    const-string v9, "passphrase"
++    const-string v9, "smart_tethering_d2dfamilyid"
  
-     move-object/from16 v24, v14
+     move-object/from16 v23, v10
  
--    const-string/jumbo v14, "smart_tethering_d2dfamilyid"
-+    const-string/jumbo v14, "smart_tethering_d2d_Wifimac"
+-    const-string v10, "smart_tethering_d2dfamilyid"
++    const-string v10, "smart_tethering_d2d_Wifimac"
  
-     move-object/from16 v25, v15
+     move-object/from16 v24, v11
  
--    const-string/jumbo v15, "smart_tethering_d2d_Wifimac"
-+    const-string v15, "Restore data limite value : "
+-    const-string v11, "smart_tethering_d2d_Wifimac"
++    const-string v11, "Restore data limite value : "
  
-     move-object/from16 v26, v4
+     move-object/from16 v25, v12
  
--    const-string v4, "Restore data limite value : "
-+    const-string v4, "mBand is -1,apChannel:"
+-    const-string v12, "Restore data limite value : "
++    const-string v12, "mBand is -1,apChannel:"
  
-     move-object/from16 v27, v3
+     move-object/from16 v26, v13
  
--    const-string v3, "mBand is -1,apChannel:"
-+    const-string v3, "Restoring ==> "
+-    const-string v13, "mBand is -1,apChannel:"
++    const-string v13, "Restoring ==> "
  
--    move-object/from16 v28, v6
-+    move-object/from16 v28, v13
+-    move-object/from16 v27, v14
++    move-object/from16 v27, v9
  
--    const-string v6, "Restoring ==> "
-+    const-string v13, ", band: "
+-    const-string v14, "Restoring ==> "
++    const-string v9, ", band: "
  
-     move-object/from16 v29, v14
+     move-object/from16 v28, v10
  
--    const-string v14, ", band: "
-+    const-string v14, ", channel: "
+-    const-string v10, ", band: "
++    const-string v10, ", channel: "
  
--    move-object/from16 v30, v15
-+    move-object/from16 v30, v6
+-    move-object/from16 v29, v11
++    move-object/from16 v29, v14
  
--    const-string v15, ", channel: "
-+    const-string v6, ", isHiddenSSID: "
+-    const-string v11, ", channel: "
++    const-string v14, ", isHiddenSSID: "
  
-     move-object/from16 v31, v5
+     move-object/from16 v30, v15
  
--    const-string v5, ", isHiddenSSID: "
-+    const-string v5, ", SSID: "
+-    const-string v15, ", isHiddenSSID: "
++    const-string v15, ", SSID: "
  
-     move-object/from16 v32, v7
+     move-object/from16 v31, v3
  
--    const-string v7, ", SSID: "
-+    const-string v7, "Skipping Restoring SSID: "
+-    const-string v3, ", SSID: "
++    const-string v3, "Skipping Restoring SSID: "
  
-     move-object/from16 v33, v8
+     move-object/from16 v32, v4
  
--    const-string v8, "Skipping Restoring SSID: "
+-    const-string v4, "Skipping Restoring SSID: "
++    const-string v4, "isDefaultSSID: "
+ 
+-    move-object/from16 v33, v5
++    move-object/from16 v33, v11
+ 
+-    const-string v5, "isDefaultSSID: "
++    const-string v11, "Event =CloudRestore = ,, "
+ 
+-    move-object/from16 v34, v12
++    move-object/from16 v34, v5
+ 
+-    const-string v12, "Event =CloudRestore = ,, "
++    const-string v5, "Creating restore"
+ 
+-    move-object/from16 v35, v6
++    move-object/from16 v35, v12
+ 
+-    const-string v6, "Creating restore"
++    const-string v12, "WifiApCloudBackupRestore"
+ 
+-    move-object/from16 v36, v13
++    invoke-static {v12, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    const-string v13, "WifiApCloudBackupRestore"
++    const-string v5, "sem_wifi"
+ 
+-    invoke-static {v13, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-virtual {v1, v5}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+ 
+-    const-string v6, "sem_wifi"
 -
--    move-object/from16 v34, v9
+-    invoke-virtual {v1, v6}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 -
--    const-string v9, "isDefaultSSID: "
-+    const-string v8, "isDefaultSSID: "
+-    move-result-object v6
++    move-result-object v5
  
--    move-object/from16 v35, v4
-+    move-object/from16 v34, v15
- 
--    const-string v4, "Event =CloudRestore = ,, "
-+    const-string v15, "Event =CloudRestore = ,, "
- 
--    move-object/from16 v36, v10
-+    move-object/from16 v35, v9
- 
--    const-string v10, "WifiApCloudBackupRestore"
-+    const-string v9, "WifiApCloudBackupRestore"
- 
--    move-object/from16 v37, v3
-+    move-object/from16 v36, v4
- 
--    const-string v3, "Creating restore"
-+    const-string v4, "Creating restore"
- 
--    invoke-static {v10, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
- 
--    const-string/jumbo v3, "sem_wifi"
-+    const-string/jumbo v4, "sem_wifi"
- 
--    invoke-virtual {v1, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-+    invoke-virtual {v1, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
- 
--    move-result-object v3
-+    move-result-object v4
- 
--    check-cast v3, Lcom/samsung/android/wifi/SemWifiManager;
-+    check-cast v4, Lcom/samsung/android/wifi/SemWifiManager;
+-    check-cast v6, Lcom/samsung/android/wifi/SemWifiManager;
++    check-cast v5, Lcom/samsung/android/wifi/SemWifiManager;
  
      invoke-static {v1}, Lcom/android/settings/Utils;->initMHSFeature(Landroid/content/Context;)V
  
--    move-object/from16 v38, v3
-+    move-object/from16 v37, v4
+-    move-object/from16 v37, v6
++    move-object/from16 v36, v5
  
--    sget-boolean v3, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_5G_BASED_ON_COUNTRY:Z
-+    sget-boolean v4, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_5G_BASED_ON_COUNTRY:Z
+-    sget-boolean v6, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_5G_BASED_ON_COUNTRY:Z
++    sget-boolean v5, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_5G_BASED_ON_COUNTRY:Z
  
--    iput-boolean v3, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
-+    iput-boolean v4, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
+-    iput-boolean v6, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
++    iput-boolean v5, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
  
--    new-instance v3, Ljava/io/File;
-+    new-instance v4, Ljava/io/File;
+-    new-instance v6, Ljava/io/File;
++    new-instance v5, Ljava/io/File;
  
--    move-object/from16 v39, v6
-+    move-object/from16 v38, v3
+-    move-object/from16 v38, v14
++    move-object/from16 v37, v13
  
--    const-string v6, "/data/misc/wifi_hostapd/restore.conf"
-+    const-string v3, "/data/misc/wifi_hostapd/restore.conf"
+-    const-string v14, "/data/misc/wifi_hostapd/restore.conf"
++    const-string v13, "/data/misc/wifi_hostapd/restore.conf"
  
--    invoke-direct {v3, v6}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v4, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+-    invoke-direct {v6, v14}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++    invoke-direct {v5, v13}, Ljava/io/File;-><init>(Ljava/lang/String;)V
  
      :try_start_0
--    new-instance v6, Ljava/io/FileInputStream;
-+    new-instance v3, Ljava/io/FileInputStream;
+-    new-instance v14, Ljava/io/FileInputStream;
++    new-instance v13, Ljava/io/FileInputStream;
  
--    move-object/from16 v40, v3
-+    move-object/from16 v39, v4
+-    move-object/from16 v39, v6
++    move-object/from16 v38, v5
  
      invoke-virtual/range {p2 .. p2}, Landroid/os/ParcelFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
  
--    move-result-object v3
-+    move-result-object v4
+-    move-result-object v6
++    move-result-object v5
  
--    invoke-direct {v6, v3}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
-+    invoke-direct {v3, v4}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
+-    invoke-direct {v14, v6}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
++    invoke-direct {v13, v5}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
      :try_end_0
      .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_3
  
--    move-object v3, v14
-+    move-object v4, v13
- 
--    move-object/from16 v41, v15
-+    move-object/from16 v40, v14
- 
-     :try_start_1
-     invoke-virtual/range {p2 .. p2}, Landroid/os/ParcelFileDescriptor;->getStatSize()J
- 
--    move-result-wide v14
-+    move-result-wide v13
- 
--    move-object/from16 v42, v3
-+    move-object/from16 v41, v4
- 
--    invoke-virtual/range {v40 .. v40}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
-+    invoke-virtual/range {v39 .. v39}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
- 
--    move-result-object v3
-+    move-result-object v4
+-    move-object v6, v10
++    move-object v5, v9
  
 -    move-object/from16 v40, v11
 +    move-object/from16 v39, v10
  
--    new-instance v11, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;
-+    new-instance v10, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;
+     :try_start_1
+     invoke-virtual/range {p2 .. p2}, Landroid/os/ParcelFileDescriptor;->getStatSize()J
  
--    move-object/from16 v43, v5
-+    move-object/from16 v42, v6
+-    move-result-wide v10
++    move-result-wide v9
  
--    const/4 v5, 0x1
-+    const/4 v6, 0x1
+-    move-object/from16 v41, v6
++    move-object/from16 v40, v5
  
--    invoke-direct {v11, v5, v2}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;-><init>(ILjava/lang/Object;)V
-+    invoke-direct {v10, v6, v2}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;-><init>(ILjava/lang/Object;)V
+-    invoke-virtual/range {v39 .. v39}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
++    invoke-virtual/range {v38 .. v38}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
  
--    invoke-static {v6, v14, v15, v3, v11}, Lcom/samsung/android/scloud/oem/lib/utils/FileTool;->writeToFile(Ljava/io/InputStream;JLjava/lang/String;Lcom/samsung/android/scloud/oem/lib/utils/FileTool$PDMProgressListener;)V
-+    invoke-static {v3, v13, v14, v4, v10}, Lcom/samsung/android/scloud/oem/lib/utils/FileTool;->writeToFile(Ljava/io/InputStream;JLjava/lang/String;Lcom/samsung/android/scloud/oem/lib/utils/FileTool$PDMProgressListener;)V
+-    move-result-object v6
++    move-result-object v5
+ 
+-    move-object/from16 v39, v7
++    move-object/from16 v38, v6
+ 
+-    new-instance v7, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;
++    new-instance v6, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;
+ 
+-    invoke-direct {v7, v2}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;-><init>(Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;)V
++    invoke-direct {v6, v2}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$1;-><init>(Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;)V
+ 
+-    invoke-static {v14, v10, v11, v6, v7}, Lcom/samsung/android/scloud/oem/lib/utils/FileTool;->writeToFile(Ljava/io/InputStream;JLjava/lang/String;Lcom/samsung/android/scloud/oem/lib/utils/FileTool$PDMProgressListener;)V
++    invoke-static {v13, v9, v10, v5, v6}, Lcom/samsung/android/scloud/oem/lib/utils/FileTool;->writeToFile(Ljava/io/InputStream;JLjava/lang/String;Lcom/samsung/android/scloud/oem/lib/utils/FileTool$PDMProgressListener;)V
      :try_end_1
      .catchall {:try_start_1 .. :try_end_1} :catchall_0
  
      :try_start_2
--    invoke-virtual {v6}, Ljava/io/FileInputStream;->close()V
-+    invoke-virtual {v3}, Ljava/io/FileInputStream;->close()V
+-    invoke-virtual {v14}, Ljava/io/FileInputStream;->close()V
++    invoke-virtual {v13}, Ljava/io/FileInputStream;->close()V
      :try_end_2
      .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_3
  
--    invoke-virtual {v2, v5}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
-+    invoke-virtual {v2, v6}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
+-    const/4 v6, 0x1
++    const/4 v5, 0x1
+ 
+-    invoke-virtual {v2, v6}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
++    invoke-virtual {v2, v5}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
  
      invoke-virtual {v0}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->readJSON()Ljava/lang/String;
  
      move-result-object v2
  
--    if-eqz v2, :cond_2b
-+    if-eqz v2, :cond_2a
+-    if-eqz v2, :cond_2d
++    if-eqz v2, :cond_29
  
      :try_start_3
-     new-instance v3, Lorg/json/JSONObject;
+-    new-instance v7, Lorg/json/JSONObject;
++    new-instance v6, Lorg/json/JSONObject;
  
-     invoke-direct {v3, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+-    invoke-direct {v7, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++    invoke-direct {v6, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
  
--    invoke-virtual/range {v38 .. v38}, Lcom/samsung/android/wifi/SemWifiManager;->getSoftApConfiguration()Landroid/net/wifi/SoftApConfiguration;
-+    invoke-virtual/range {v37 .. v37}, Lcom/samsung/android/wifi/SemWifiManager;->getSoftApConfiguration()Landroid/net/wifi/SoftApConfiguration;
+-    invoke-virtual/range {v37 .. v37}, Lcom/samsung/android/wifi/SemWifiManager;->getSoftApConfiguration()Landroid/net/wifi/SoftApConfiguration;
++    invoke-virtual/range {v36 .. v36}, Lcom/samsung/android/wifi/SemWifiManager;->getSoftApConfiguration()Landroid/net/wifi/SoftApConfiguration;
  
      move-result-object v2
  
--    new-instance v5, Landroid/net/wifi/SoftApConfiguration$Builder;
-+    new-instance v4, Landroid/net/wifi/SoftApConfiguration$Builder;
+-    new-instance v10, Landroid/net/wifi/SoftApConfiguration$Builder;
++    new-instance v9, Landroid/net/wifi/SoftApConfiguration$Builder;
  
--    invoke-direct {v5, v2}, Landroid/net/wifi/SoftApConfiguration$Builder;-><init>(Landroid/net/wifi/SoftApConfiguration;)V
-+    invoke-direct {v4, v2}, Landroid/net/wifi/SoftApConfiguration$Builder;-><init>(Landroid/net/wifi/SoftApConfiguration;)V
+-    invoke-direct {v10, v2}, Landroid/net/wifi/SoftApConfiguration$Builder;-><init>(Landroid/net/wifi/SoftApConfiguration;)V
++    invoke-direct {v9, v2}, Landroid/net/wifi/SoftApConfiguration$Builder;-><init>(Landroid/net/wifi/SoftApConfiguration;)V
  
-     const-string/jumbo v2, "version"
+     const-string v2, "version"
  
-@@ -1542,11 +1525,11 @@
+-    invoke-virtual {v7, v2}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
++    invoke-virtual {v6, v2}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
  
-     invoke-direct {v3, v6}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+     const-string v2, "hotspot"
  
--    invoke-virtual {v3, v13}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
-+    invoke-virtual {v3, v12}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
+-    invoke-virtual {v7, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++    invoke-virtual {v6, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
  
-     new-instance v6, Ljava/lang/StringBuilder;
+     move-result-object v2
  
--    invoke-direct {v6, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v6, v15}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    new-instance v7, Lorg/json/JSONObject;
++    new-instance v6, Lorg/json/JSONObject;
  
-     invoke-virtual {v3}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+     invoke-virtual {v2}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
  
-@@ -1562,19 +1545,19 @@
+-    move-result-object v11
++    move-result-object v10
  
-     new-instance v3, Ljava/lang/StringBuilder;
+-    invoke-direct {v7, v11}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++    invoke-direct {v6, v10}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
  
--    const-string/jumbo v4, "softAp ==> "
-+    const-string/jumbo v6, "softAp ==> "
+-    invoke-virtual {v7, v9}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
++    invoke-virtual {v6, v8}, Lorg/json/JSONObject;->remove(Ljava/lang/String;)Ljava/lang/Object;
  
--    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v3, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    new-instance v11, Ljava/lang/StringBuilder;
++    new-instance v10, Ljava/lang/StringBuilder;
  
--    invoke-virtual {v2, v12}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
-+    invoke-virtual {v2, v11}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+-    invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v10, v11}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
--    move-result v4
-+    move-result v6
+-    invoke-virtual {v7}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
++    invoke-virtual {v6}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
  
--    if-eqz v4, :cond_0
-+    if-eqz v6, :cond_0
+-    move-result-object v7
++    move-result-object v6
  
--    invoke-virtual {v2, v12}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
-+    invoke-virtual {v2, v11}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
+-    invoke-virtual {v11, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
--    move-result v4
-+    move-result v6
+-    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    move-result-object v7
++    move-result-object v6
+ 
+-    invoke-static {v1, v7}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApLoggerUtils;->i(Landroid/content/Context;Ljava/lang/String;)V
++    invoke-static {v1, v6}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApLoggerUtils;->i(Landroid/content/Context;Ljava/lang/String;)V
+ 
+-    new-instance v7, Ljava/lang/StringBuilder;
++    new-instance v6, Ljava/lang/StringBuilder;
+ 
+-    const-string v11, "softAp ==> "
++    const-string v10, "softAp ==> "
+ 
+-    invoke-direct {v7, v11}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v6, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
++    invoke-virtual {v2, v7}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+ 
+-    move-result v11
++    move-result v10
+ 
+-    if-eqz v11, :cond_0
++    if-eqz v10, :cond_0
+ 
+-    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v2, v7}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
+ 
+-    move-result v8
++    move-result v7
  
      goto :goto_0
  
-@@ -1589,92 +1572,92 @@
+@@ -1650,61 +1580,61 @@
      goto/16 :goto_14
  
      :cond_0
--    const/4 v4, 0x0
-+    const/4 v6, 0x0
+-    const/4 v8, 0x0
++    const/4 v7, 0x0
  
      :goto_0
--    new-instance v6, Ljava/lang/StringBuilder;
+-    new-instance v11, Ljava/lang/StringBuilder;
 +    new-instance v10, Ljava/lang/StringBuilder;
  
--    invoke-direct {v6, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v10, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    invoke-direct {v11, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v10, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
--    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-+    invoke-virtual {v10, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-    invoke-virtual {v11, v8}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
  
--    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 +    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
--    move-result-object v6
-+    move-result-object v8
+-    move-result-object v5
++    move-result-object v4
  
--    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+    invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
--    const-string v6, "SSID"
-+    const-string v8, "SSID"
+-    const-string v5, "SSID"
++    const-string v4, "SSID"
  
--    invoke-virtual {v2, v6}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
-+    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
+-    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
++    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
  
--    move-result-object v6
-+    move-result-object v8
+-    move-result-object v5
++    move-result-object v4
  
--    invoke-virtual {v6}, Ljava/lang/Object;->toString()Ljava/lang/String;
-+    invoke-virtual {v8}, Ljava/lang/Object;->toString()Ljava/lang/String;
+-    invoke-virtual {v5}, Ljava/lang/Object;->toString()Ljava/lang/String;
++    invoke-virtual {v4}, Ljava/lang/Object;->toString()Ljava/lang/String;
  
--    move-result-object v6
-+    move-result-object v8
+-    move-result-object v5
++    move-result-object v4
  
--    if-eqz v4, :cond_1
-+    if-eqz v6, :cond_1
+-    if-eqz v8, :cond_1
++    if-eqz v7, :cond_1
  
--    new-instance v4, Ljava/lang/StringBuilder;
-+    new-instance v5, Ljava/lang/StringBuilder;
+-    new-instance v3, Ljava/lang/StringBuilder;
++    new-instance v7, Ljava/lang/StringBuilder;
  
--    invoke-direct {v4, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v5, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v7, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
--    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
--    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
--    move-result-object v4
-+    move-result-object v5
+     move-result-object v3
  
--    invoke-static {v10, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      goto :goto_1
  
      :cond_1
--    invoke-virtual {v5, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setSsid(Ljava/lang/String;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v8}, Landroid/net/wifi/SoftApConfiguration$Builder;->setSsid(Ljava/lang/String;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setSsid(Ljava/lang/String;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setSsid(Ljava/lang/String;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
 -    new-instance v4, Ljava/lang/StringBuilder;
-+    new-instance v6, Ljava/lang/StringBuilder;
++    new-instance v3, Ljava/lang/StringBuilder;
  
--    invoke-direct {v4, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v6, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    invoke-direct {v4, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v3, v15}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
--    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
 -    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
- 
--    move-result-object v4
-+    move-result-object v5
- 
--    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
- 
-     :goto_1
--    const-string v4, "hidden"
-+    const-string v5, "hidden"
- 
--    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
-+    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
- 
--    move-result v4
-+    move-result v5
- 
--    invoke-static {v4}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSettingsUtils;->convertIntToBoolean(I)Z
-+    invoke-static {v5}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSettingsUtils;->convertIntToBoolean(I)Z
- 
--    move-result v4
-+    move-result v5
- 
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setHiddenSsid(Z)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setHiddenSsid(Z)Landroid/net/wifi/SoftApConfiguration$Builder;
- 
-     new-instance v6, Ljava/lang/StringBuilder;
- 
--    move-object/from16 v7, v43
-+    move-object/from16 v7, v42
- 
-     invoke-direct {v6, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
- 
--    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
- 
-     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
- 
--    move-result-object v4
-+    move-result-object v5
- 
--    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
- 
--    move-object/from16 v4, v40
-+    move-object/from16 v5, v39
- 
--    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
-+    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
- 
-     move-result v6
- 
-@@ -1682,28 +1665,28 @@
- 
-     if-eqz v6, :cond_2
- 
--    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
-+    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
- 
--    move-result v4
-+    move-result v5
- 
-     goto :goto_2
- 
-     :cond_2
--    move v4, v7
-+    move v5, v7
- 
-     :goto_2
--    if-gez v4, :cond_3
-+    if-gez v5, :cond_3
- 
--    const/4 v4, 0x0
-+    const/4 v5, 0x0
- 
-     :cond_3
-     new-instance v6, Ljava/lang/StringBuilder;
- 
--    move-object/from16 v8, v41
-+    move-object/from16 v8, v40
- 
-     invoke-direct {v6, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
- 
--    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
- 
-     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
- 
-@@ -1733,9 +1716,9 @@
-     :try_start_5
-     new-instance v8, Ljava/lang/StringBuilder;
- 
--    move-object/from16 v9, v42
-+    move-object/from16 v10, v41
- 
--    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v8, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
- 
-     invoke-virtual {v8, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
- 
-@@ -1747,9 +1730,9 @@
- 
-     new-instance v8, Ljava/lang/StringBuilder;
- 
--    move-object/from16 v9, v39
-+    move-object/from16 v10, v38
- 
--    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v8, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
- 
-     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
- 
-@@ -1761,7 +1744,7 @@
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
      move-result-object v3
  
--    invoke-static {v10, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     :goto_1
+     const-string v3, "hidden"
+@@ -1717,11 +1647,11 @@
+ 
+     move-result v3
+ 
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setHiddenSsid(Z)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setHiddenSsid(Z)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     new-instance v4, Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {v4, v15}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v4, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+@@ -1729,15 +1659,15 @@
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    move-object/from16 v3, v39
++    move-object/from16 v3, v38
+ 
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+ 
+     move-result v4
+ 
+-    const/4 v5, -0x1
++    const/4 v7, -0x1
+ 
+     if-eqz v4, :cond_2
+ 
+@@ -1748,7 +1678,7 @@
+     goto :goto_2
+ 
+     :cond_2
+-    move v3, v5
++    move v3, v7
+ 
+     :goto_2
+     if-gez v3, :cond_3
+@@ -1758,9 +1688,9 @@
+     :cond_3
+     new-instance v4, Ljava/lang/StringBuilder;
+ 
+-    move-object/from16 v8, v40
++    move-object/from16 v10, v39
+ 
+-    invoke-direct {v4, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v4, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+@@ -1768,7 +1698,7 @@
+ 
+     move-result-object v4
+ 
+-    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     :try_end_3
+     .catch Lorg/json/JSONException; {:try_start_3 .. :try_end_3} :catch_1
+     .catch Ljava/lang/NullPointerException; {:try_start_3 .. :try_end_3} :catch_0
+@@ -1786,57 +1716,53 @@
+     goto :goto_3
+ 
+     :catch_2
+-    move v4, v5
++    move v4, v7
+ 
+     :goto_3
+     :try_start_5
+-    new-instance v8, Ljava/lang/StringBuilder;
++    new-instance v10, Ljava/lang/StringBuilder;
+ 
+-    move-object/from16 v11, v41
++    move-object/from16 v11, v40
+ 
+-    invoke-direct {v8, v11}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v10, v11}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    invoke-virtual {v8, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v10, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    move-result-object v8
++    move-result-object v10
+ 
+-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v6, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    move-result-object v7
++    move-result-object v6
+ 
+-    move-object/from16 v8, v38
++    move-object/from16 v10, v37
+ 
+-    invoke-virtual {v8, v7}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++    invoke-virtual {v10, v6}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+ 
+-    move-result-object v7
++    move-result-object v6
+ 
+-    invoke-static {v13, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
      :try_end_5
      .catch Lorg/json/JSONException; {:try_start_5 .. :try_end_5} :catch_1
      .catch Ljava/lang/NullPointerException; {:try_start_5 .. :try_end_5} :catch_0
-@@ -1773,42 +1756,42 @@
+ 
+-    const/4 v7, 0x4
++    const/4 v6, 0x3
+ 
+-    const/4 v8, 0x5
++    const/4 v10, 0x2
+ 
+-    const/4 v11, 0x2
++    const-string v11, "wifi_ap_last_2g_channel"
+ 
+-    const-string v12, "wifi_ap_last_2g_channel"
+-
+-    const/4 v14, 0x3
+-
+-    if-ne v4, v5, :cond_7
++    if-ne v4, v7, :cond_7
+ 
      :try_start_6
-     new-instance v6, Ljava/lang/StringBuilder;
+     new-instance v4, Ljava/lang/StringBuilder;
  
--    move-object/from16 v7, v37
-+    move-object/from16 v7, v36
+-    move-object/from16 v5, v36
++    move-object/from16 v7, v35
  
-     invoke-direct {v6, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v4, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
--    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
  
-     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@@ -1844,7 +1770,7 @@
  
-     move-result-object v6
+     move-result-object v4
  
--    invoke-static {v10, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-     const/16 v6, 0x95
+     const/16 v4, 0x95
  
--    if-ne v4, v6, :cond_4
-+    if-ne v5, v6, :cond_4
+@@ -1860,7 +1786,7 @@
  
-     iget-boolean v6, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
+     invoke-direct {v3, v4, v4}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
  
-     if-eqz v6, :cond_4
- 
--    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
-+    new-instance v5, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
- 
-     const/4 v6, 0x0
- 
--    invoke-direct {v4, v6, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
-+    invoke-direct {v5, v6, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
- 
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto/16 :goto_6
  
-     :cond_4
--    if-lez v4, :cond_6
-+    if-lez v5, :cond_6
+@@ -1876,20 +1802,20 @@
+     :cond_5
+     new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
  
-     const/16 v6, 0xb
+-    invoke-direct {v4, v3, v8}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
++    invoke-direct {v4, v3, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
  
--    if-le v4, v6, :cond_5
-+    if-le v5, v6, :cond_5
- 
-     goto :goto_5
- 
-@@ -1817,49 +1800,49 @@
- 
-     const/4 v7, 0x4
- 
--    invoke-direct {v6, v4, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
-+    invoke-direct {v6, v5, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
- 
--    invoke-virtual {v5, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     move-result-object v6
+     move-result-object v4
  
--    invoke-static {v6, v3, v4}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    invoke-static {v6, v3, v5}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    invoke-static {v4, v12, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v4, v11, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
      :goto_4
--    const/4 v4, 0x1
-+    const/4 v5, 0x1
+-    move v4, v6
++    move v4, v5
  
-     goto/16 :goto_7
+-    goto/16 :goto_7
++    goto :goto_7
  
      :cond_6
      :goto_5
--    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
-+    new-instance v5, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+@@ -1897,11 +1823,11 @@
  
-     const/4 v6, 0x0
+     const/4 v4, 0x0
  
-     const/4 v7, 0x3
+-    invoke-direct {v3, v4, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
++    invoke-direct {v3, v4, v10}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
  
--    invoke-direct {v4, v6, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
-+    invoke-direct {v5, v6, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
- 
-     goto :goto_6
+-    goto/16 :goto_6
++    goto :goto_6
  
      :cond_7
-     if-nez v6, :cond_9
+     if-nez v4, :cond_9
+@@ -1910,67 +1836,67 @@
  
--    if-nez v4, :cond_8
-+    if-nez v5, :cond_8
+     new-instance v3, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
  
--    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
-+    new-instance v5, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+-    const/4 v4, 0x6
++    const/4 v4, 0x4
  
-     const/4 v6, 0x5
+-    const/4 v5, 0x0
++    const/4 v7, 0x0
  
-     const/4 v7, 0x0
+-    invoke-direct {v3, v5, v4}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
++    invoke-direct {v3, v7, v4}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
  
--    invoke-direct {v4, v7, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
-+    invoke-direct {v5, v7, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
- 
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto :goto_6
  
-@@ -1868,15 +1851,15 @@
+     :cond_8
+     new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
  
-     const/4 v7, 0x6
+-    const/4 v5, 0x7
++    const/4 v7, 0x5
  
--    invoke-direct {v6, v4, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
-+    invoke-direct {v6, v5, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
+-    invoke-direct {v4, v3, v5}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
++    invoke-direct {v4, v3, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
  
--    invoke-virtual {v5, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     move-result-object v6
+     move-result-object v4
  
--    invoke-static {v6, v3, v4}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    invoke-static {v6, v3, v5}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    invoke-static {v4, v12, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v4, v11, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
      goto :goto_4
  
-@@ -1889,28 +1872,28 @@
+     :cond_9
+-    if-ne v4, v6, :cond_b
++    if-ne v4, v5, :cond_b
  
-     if-eqz v7, :cond_b
+-    iget-boolean v5, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
++    iget-boolean v7, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support5G:Z
  
--    if-nez v4, :cond_a
-+    if-nez v5, :cond_a
+-    if-eqz v5, :cond_b
++    if-eqz v7, :cond_b
  
-     new-instance v6, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+     if-nez v3, :cond_a
  
-     const/4 v7, 0x7
+     new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
  
--    invoke-direct {v6, v4, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
-+    invoke-direct {v6, v5, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
+-    const/16 v5, 0x8
++    const/4 v7, 0x6
  
--    invoke-virtual {v5, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-direct {v4, v3, v5}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
++    invoke-direct {v4, v3, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(II)V
+ 
+-    invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto :goto_6
  
      :cond_a
--    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
-+    new-instance v5, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+     new-instance v3, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
  
-     const/16 v6, 0x8
+-    const/16 v4, 0x9
++    const/4 v4, 0x7
  
-     const/4 v7, 0x0
+-    const/4 v5, 0x0
++    const/4 v7, 0x0
  
--    invoke-direct {v4, v7, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
-+    invoke-direct {v5, v7, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
+-    invoke-direct {v3, v5, v4}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
++    invoke-direct {v3, v7, v4}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
  
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto :goto_6
  
-@@ -1919,38 +1902,38 @@
+     :cond_b
+-    if-ne v4, v11, :cond_c
++    if-ne v4, v10, :cond_c
  
-     if-ne v6, v7, :cond_d
+     iget-boolean v3, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->support6G:Z
  
--    if-nez v4, :cond_c
-+    if-nez v5, :cond_c
+@@ -1980,43 +1906,15 @@
  
--    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
-+    new-instance v5, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+     const/4 v4, 0x0
  
-     const/4 v6, 0x0
+-    invoke-direct {v3, v4, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
++    invoke-direct {v3, v4, v5}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
  
-     const/4 v7, 0x1
- 
--    invoke-direct {v4, v6, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
-+    invoke-direct {v5, v6, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
- 
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto :goto_6
  
      :cond_c
--    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
-+    new-instance v5, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
- 
-     const/4 v6, 0x0
- 
-     const/4 v7, 0x2
- 
--    invoke-direct {v4, v6, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
-+    invoke-direct {v5, v6, v7}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
- 
--    invoke-virtual {v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
- 
-     goto :goto_6
- 
-     :cond_d
--    sget-object v4, Lcom/android/settings/Utils;->sBuilder:Ljava/lang/StringBuilder;
-+    sget-object v5, Lcom/android/settings/Utils;->sBuilder:Ljava/lang/StringBuilder;
- 
-     :goto_6
+-    sget-boolean v3, Lcom/android/settings/Utils;->SPF_SupportMobileApDualAp:Z
+-
+-    if-eqz v3, :cond_d
+-
+-    if-ne v4, v14, :cond_d
+-
+-    new-instance v3, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+-
 -    const/4 v4, 0x0
-+    const/4 v5, 0x0
+-
+-    invoke-direct {v3, v4, v11}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
+-
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-
+-    goto :goto_6
+-
+-    :cond_d
+-    if-eqz v3, :cond_e
+-
+-    if-ne v4, v7, :cond_e
+-
+-    new-instance v3, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;
+-
+-    const/4 v4, 0x0
+-
+-    invoke-direct {v3, v4, v14}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore$3;-><init>(CI)V
++    sget-object v3, Lcom/android/settings/Utils;->sBuilder:Ljava/lang/StringBuilder;
  
-     :goto_7
-     const-string/jumbo v6, "use_security"
-@@ -1959,7 +1942,7 @@
+-    invoke-virtual {v10, v3}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-
+-    :cond_e
+     :goto_6
+     const/4 v4, 0x0
  
-     move-result v6
+@@ -2027,197 +1925,190 @@
  
--    invoke-virtual {v2, v13}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
-+    invoke-virtual {v2, v12}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+     move-result v3
  
-     move-result-object v7
+-    invoke-virtual {v2, v9}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
  
-@@ -1967,46 +1950,46 @@
+-    move-result-object v5
++    move-result-object v7
  
-     if-nez v6, :cond_e
+-    const/4 v7, 0x0
++    const/4 v8, 0x0
+ 
+-    if-nez v3, :cond_f
++    if-nez v3, :cond_d
  
 -    const/4 v9, 0x0
-+    const/4 v10, 0x0
++    const/4 v13, 0x0
  
--    invoke-virtual {v5, v8, v9}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v8, v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
- 
-     goto :goto_8
- 
-     :cond_e
--    const/4 v9, 0x1
-+    const/4 v10, 0x1
- 
--    if-ne v6, v9, :cond_f
-+    if-ne v6, v10, :cond_f
- 
--    invoke-virtual {v5, v7, v9}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v7, v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v7, v9}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v8, v13}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto :goto_8
  
-     :cond_f
--    const/4 v9, 0x2
-+    const/4 v10, 0x2
+-    :cond_f
+-    if-ne v3, v6, :cond_10
++    :cond_d
++    if-ne v3, v5, :cond_e
  
--    if-ne v6, v9, :cond_10
-+    if-ne v6, v10, :cond_10
- 
--    invoke-virtual {v5, v7, v9}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v7, v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+-    invoke-virtual {v10, v5, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v7, v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
  
      goto :goto_8
  
-     :cond_10
+-    :cond_10
+-    if-ne v3, v11, :cond_11
++    :cond_e
++    if-ne v3, v10, :cond_f
+ 
+-    invoke-virtual {v10, v5, v11}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v7, v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_8
+ 
+-    :cond_11
++    :cond_f
      invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->getSemWifiManager(Landroid/content/Context;)Lcom/samsung/android/wifi/SemWifiManager;
  
 -    move-result-object v9
+-
+-    invoke-virtual {v9}, Lcom/samsung/android/wifi/SemWifiManager;->isWifiApWpa3Supported()Z
+-
+-    move-result v9
+-
+-    if-eqz v9, :cond_12
 +    move-result-object v10
  
--    invoke-virtual {v9}, Lcom/samsung/android/wifi/SemWifiManager;->isWifiApWpa3Supported()Z
+-    if-ne v3, v14, :cond_12
 +    invoke-virtual {v10}, Lcom/samsung/android/wifi/SemWifiManager;->isWifiApWpa3Supported()Z
  
--    move-result v9
+-    invoke-virtual {v10, v5, v14}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
 +    move-result v10
  
--    if-eqz v9, :cond_11
-+    if-eqz v10, :cond_11
+-    goto :goto_8
++    if-eqz v10, :cond_10
  
--    const/4 v9, 0x3
-+    const/4 v10, 0x3
+-    :cond_12
+-    if-ne v3, v8, :cond_13
++    if-ne v3, v6, :cond_10
  
--    if-ne v6, v9, :cond_11
-+    if-ne v6, v10, :cond_11
+-    invoke-virtual {v10, v7, v8}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v9, v7, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
  
--    invoke-virtual {v5, v7, v9}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
-+    invoke-virtual {v4, v7, v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
- 
-     :cond_11
+-    :cond_13
++    :cond_10
      :goto_8
-@@ -2016,15 +1999,15 @@
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     const-string/jumbo v7, "wifi_ap_timeout_setting"
+     move-result-object v3
  
--    const-string/jumbo v9, "timeout"
-+    const-string/jumbo v10, "timeout"
+-    const-string v5, "wifi_ap_timeout_setting"
++    const-string v7, "wifi_ap_timeout_setting"
  
--    invoke-virtual {v2, v9}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+-    const-string v8, "timeout"
++    const-string v10, "timeout"
+ 
+-    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
 +    invoke-virtual {v2, v10}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
  
--    move-result v9
+-    move-result v8
 +    move-result v10
  
--    invoke-static {v6, v7, v9}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    invoke-static {v6, v7, v10}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    invoke-static {v3, v5, v8}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v7, v10}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
--    move-object/from16 v6, v36
-+    move-object/from16 v6, v35
+-    move-object/from16 v3, v35
++    move-object/from16 v3, v34
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-@@ -2038,9 +2021,9 @@
+-    move-result v5
++    move-result v7
  
-     new-instance v7, Ljava/lang/StringBuilder;
+-    if-eqz v5, :cond_14
++    if-eqz v7, :cond_11
  
--    move-object/from16 v9, v35
-+    move-object/from16 v10, v34
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
  
--    invoke-direct {v7, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+     move-result-object v3
+ 
+-    new-instance v5, Ljava/lang/StringBuilder;
++    new-instance v7, Ljava/lang/StringBuilder;
+ 
+-    move-object/from16 v8, v34
++    move-object/from16 v10, v33
+ 
+-    invoke-direct {v5, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 +    invoke-direct {v7, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
-     invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
-@@ -2048,7 +2031,7 @@
+-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-     move-result-object v7
+-    move-result-object v5
++    move-result-object v7
  
--    invoke-static {v10, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-     const-string/jumbo v7, "unlimited"
+-    const-string v5, "unlimited"
++    const-string v7, "unlimited"
  
-@@ -2059,7 +2042,7 @@
+-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v3, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+-    move-result v5
++    move-result v7
+     :try_end_6
      .catch Lorg/json/JSONException; {:try_start_6 .. :try_end_6} :catch_1
      .catch Ljava/lang/NullPointerException; {:try_start_6 .. :try_end_6} :catch_0
  
--    const-string/jumbo v9, "wifi_ap_mobile_data_limit_value"
-+    const-string/jumbo v10, "wifi_ap_mobile_data_limit_value"
+-    const-string v8, "wifi_ap_mobile_data_limit_value"
++    const-string v10, "wifi_ap_mobile_data_limit_value"
  
-     const-string/jumbo v11, "wifi_ap_mobile_data_limit"
+-    const-string v9, "wifi_ap_mobile_data_limit"
++    const-string v13, "wifi_ap_mobile_data_limit"
  
-@@ -2078,11 +2061,11 @@
+-    if-eqz v5, :cond_15
++    if-eqz v7, :cond_12
  
-     move-result-object v6
+     :try_start_7
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
--    invoke-static {v6, v9, v8}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
-+    invoke-static {v6, v10, v8}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+     move-result-object v3
  
-     :cond_12
+-    const/4 v5, 0x0
++    const/4 v7, 0x0
+ 
+-    invoke-static {v3, v9, v5}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v13, v7}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object v3
+ 
+-    invoke-static {v3, v8, v7}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++    invoke-static {v3, v10, v8}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+ 
+-    :cond_14
++    :cond_11
      :goto_9
--    move-object/from16 v6, v34
-+    move-object/from16 v6, v33
+-    move-object/from16 v3, v33
++    move-object/from16 v3, v32
  
      goto :goto_a
  
-@@ -2099,7 +2082,7 @@
+-    :cond_15
++    :cond_12
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     move-result-object v7
+-    move-result-object v5
++    move-result-object v7
  
--    invoke-static {v7, v9, v6}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
-+    invoke-static {v7, v10, v6}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+-    invoke-static {v5, v9, v6}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v7, v13, v5}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    move-result-object v5
++    move-result-object v7
+ 
+-    invoke-static {v5, v8, v3}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++    invoke-static {v7, v10, v3}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
  
      goto :goto_9
  
-@@ -2120,22 +2103,22 @@
+     :goto_a
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-     move-result-object v7
+-    move-result v5
++    move-result v7
  
--    move-object/from16 v9, v33
-+    move-object/from16 v10, v32
+-    if-eqz v5, :cond_19
++    if-eqz v7, :cond_16
  
--    invoke-virtual {v2, v9}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+ 
+     move-result-object v3
+ 
+-    const-string v5, "smartap_allowed_devices"
++    const-string v7, "smartap_allowed_devices"
+ 
+-    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
++    invoke-virtual {v2, v7}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+ 
+-    move-result-object v5
++    move-result-object v7
+ 
+-    move-object/from16 v8, v32
++    move-object/from16 v10, v31
+ 
+-    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 +    invoke-virtual {v2, v10}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-     move-result v11
+-    move-result v9
++    move-result v13
  
-     if-eqz v11, :cond_14
+-    if-eqz v9, :cond_16
++    if-eqz v13, :cond_13
  
--    invoke-virtual {v2, v9}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+-    invoke-virtual {v2, v8}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 +    invoke-virtual {v2, v10}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
  
-     move-result-object v8
+-    move-result-object v7
++    move-result-object v8
  
-     :cond_14
+-    :cond_16
++    :cond_13
      invoke-static {}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;->getInstance()Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;
  
--    move-result-object v9
+-    move-result-object v8
 +    move-result-object v10
  
-     if-eqz v6, :cond_17
+-    if-eqz v3, :cond_19
++    if-eqz v3, :cond_16
  
-@@ -2181,7 +2164,7 @@
-     move-result v12
+-    const/4 v9, 0x0
++    const/4 v13, 0x0
  
-     :cond_15
--    invoke-virtual {v9, v14, v13, v12}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;->addWhiteList(Ljava/lang/String;Ljava/lang/String;I)I
-+    invoke-virtual {v10, v14, v13, v12}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;->addWhiteList(Ljava/lang/String;Ljava/lang/String;I)I
+-    const/4 v11, 0x0
++    const/4 v14, 0x0
  
-     move-result v13
+     :goto_b
+     invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
  
-@@ -2191,7 +2174,7 @@
+     move-result v15
+ 
+-    if-ge v9, v15, :cond_19
++    if-ge v13, v15, :cond_16
+ 
+-    invoke-virtual {v3, v9}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
++    invoke-virtual {v3, v13}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
+ 
+     move-result-object v15
+ 
+@@ -2225,62 +2116,62 @@
+ 
+     move-result-object v15
+ 
+-    invoke-virtual {v5, v9}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
++    invoke-virtual {v7, v13}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
+ 
+-    move-result-object v32
++    move-result-object v31
+ 
+-    invoke-virtual/range {v32 .. v32}, Ljava/lang/Object;->toString()Ljava/lang/String;
++    invoke-virtual/range {v31 .. v31}, Ljava/lang/Object;->toString()Ljava/lang/String;
+ 
+-    move-result-object v6
++    move-result-object v5
+ 
+-    if-eqz v7, :cond_17
++    if-eqz v8, :cond_14
+ 
+-    invoke-virtual {v7, v9}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
++    invoke-virtual {v8, v13}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
+ 
+-    move-result-object v11
++    move-result-object v14
+ 
+-    invoke-virtual {v11}, Ljava/lang/Object;->toString()Ljava/lang/String;
++    invoke-virtual {v14}, Ljava/lang/Object;->toString()Ljava/lang/String;
+ 
+-    move-result-object v11
++    move-result-object v14
+ 
+-    invoke-static {v11}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++    invoke-static {v14}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
+-    move-result v11
++    move-result v14
+ 
+-    :cond_17
+-    invoke-virtual {v8, v6, v15, v11}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;->addWhiteList(Ljava/lang/String;Ljava/lang/String;I)I
++    :cond_14
++    invoke-virtual {v10, v5, v15, v14}, Lcom/samsung/android/wifi/SemWifiApSmartWhiteList;->addWhiteList(Ljava/lang/String;Ljava/lang/String;I)I
+ 
+-    move-result v6
++    move-result v5
+ 
+-    if-ne v6, v14, :cond_18
++    if-ne v5, v6, :cond_15
  
      const-string v0, "Whitelist MAC invalid. QUIT!!"
  
--    invoke-static {v10, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      goto/16 :goto_15
  
-@@ -2209,7 +2192,7 @@
+-    :cond_18
+-    add-int/lit8 v9, v9, 0x1
++    :cond_15
++    add-int/lit8 v13, v13, 0x1
  
-     if-eqz v6, :cond_18
+-    const/4 v6, 0x1
++    const/4 v5, 0x1
  
--    move-object/from16 v6, v32
-+    move-object/from16 v6, v31
+     goto :goto_b
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+-    :cond_19
++    :cond_16
+     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->canAutoHotspotBeEnabled(Landroid/content/Context;)Z
  
-@@ -2235,20 +2218,20 @@
+     move-result v3
  
-     move-result-object v7
+-    if-eqz v3, :cond_1a
++    if-eqz v3, :cond_17
  
--    invoke-static {v10, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    move-object/from16 v3, v31
++    move-object/from16 v3, v30
  
-     invoke-static {v1, v6}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setAutoHotspotDB(Landroid/content/Context;Z)V
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-     :cond_18
+     move-result v5
+ 
+-    if-eqz v5, :cond_1b
++    if-eqz v5, :cond_18
+ 
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
+ 
+@@ -2290,9 +2181,9 @@
+ 
+     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v6, "Restoring autohotspot value: "
++    const-string v7, "Restoring autohotspot value: "
+ 
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+@@ -2300,20 +2191,20 @@
+ 
+     move-result-object v5
+ 
+-    invoke-static {v13, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     invoke-static {v1, v3}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setAutoHotspotDB(Landroid/content/Context;Z)V
+ 
+-    :cond_1a
++    :cond_17
      :goto_c
--    move-object/from16 v6, v31
-+    move-object/from16 v6, v30
+-    move-object/from16 v3, v30
++    move-object/from16 v3, v29
  
      goto :goto_d
  
-     :cond_19
-     const-string v6, "No autoHotspot_switch_bnr_state"
+-    :cond_1b
++    :cond_18
+     const-string v3, "No autoHotspot_switch_bnr_state"
  
--    invoke-static {v10, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      goto :goto_c
  
-@@ -2277,7 +2260,7 @@
+@@ -2322,7 +2213,7 @@
  
-     move-result-object v7
+     move-result v5
  
--    invoke-static {v10, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    if-eqz v5, :cond_1e
++    if-eqz v5, :cond_1b
  
-     if-eqz v6, :cond_1a
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
  
-@@ -2308,14 +2291,14 @@
+@@ -2332,9 +2223,9 @@
  
-     :cond_1b
-     :goto_e
--    move-object/from16 v6, v30
-+    move-object/from16 v6, v29
+     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
  
-     goto :goto_f
+-    const-string v6, "Restoring family sharing value: "
++    const-string v7, "Restoring family sharing value: "
  
-     :cond_1c
-     const-string v6, "No family_sharing_bnr_state"
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
--    invoke-static {v10, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+@@ -2342,9 +2233,9 @@
+ 
+     move-result-object v5
+ 
+-    invoke-static {v13, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    if-eqz v3, :cond_1c
++    if-eqz v3, :cond_19
+ 
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+@@ -2352,35 +2243,35 @@
+ 
+     const-string v5, "wifi_ap_smart_tethering_settings_with_family_restoring_required"
+ 
+-    const/4 v6, 0x1
++    const/4 v7, 0x1
+ 
+-    invoke-static {v3, v5, v6}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v5, v7}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->canFamilySharingBeEnabled(Landroid/content/Context;)Z
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_1d
++    if-eqz v3, :cond_1a
+ 
+-    invoke-static {v1, v6}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setFamilySharingDB(Landroid/content/Context;Z)V
++    invoke-static {v1, v7}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setFamilySharingDB(Landroid/content/Context;Z)V
  
      goto :goto_e
  
-@@ -2337,7 +2320,7 @@
-     invoke-static {v1, v6, v7}, Lcom/samsung/android/wifi/SemWifiApContentProviderHelper;->insert(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-    :cond_1c
+-    const/4 v5, 0x0
++    :cond_19
++    const/4 v7, 0x0
  
-     :cond_1d
--    move-object/from16 v6, v29
-+    move-object/from16 v6, v28
+-    invoke-static {v1, v5}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setFamilySharingDB(Landroid/content/Context;Z)V
++    invoke-static {v1, v7}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setFamilySharingDB(Landroid/content/Context;Z)V
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+-    :cond_1d
++    :cond_1a
+     :goto_e
+-    move-object/from16 v3, v29
++    move-object/from16 v3, v28
  
-@@ -2356,7 +2339,7 @@
-     invoke-static {v1, v6, v7}, Lcom/samsung/android/wifi/SemWifiApContentProviderHelper;->insert(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+     goto :goto_f
  
-     :cond_1e
--    move-object/from16 v6, v28
-+    move-object/from16 v6, v27
+-    :cond_1e
++    :cond_1b
+     const-string v3, "No family_sharing_bnr_state"
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+-    invoke-static {v13, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -2367,7 +2350,7 @@
+     goto :goto_e
  
-     const-string/jumbo v8, "wifi_ap_pmf_checked"
+@@ -2389,7 +2280,7 @@
  
--    const-string v9, " setPMFChecked "
-+    const-string v10, " setPMFChecked "
+     move-result v5
  
-     if-eqz v7, :cond_1f
+-    if-eqz v5, :cond_1f
++    if-eqz v5, :cond_1c
  
-@@ -2378,7 +2361,7 @@
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
  
-     new-instance v7, Ljava/lang/StringBuilder;
+@@ -2401,14 +2292,14 @@
  
--    invoke-direct {v7, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v7, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+     invoke-static {v1, v3, v5}, Lcom/samsung/android/wifi/SemWifiApContentProviderHelper;->insert(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
  
-     invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-    :cond_1f
+-    move-object/from16 v3, v28
++    :cond_1c
++    move-object/from16 v3, v27
  
-@@ -2386,7 +2369,7 @@
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-     move-result-object v7
+     move-result v5
  
--    invoke-static {v10, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    if-eqz v5, :cond_20
++    if-eqz v5, :cond_1d
+ 
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->get(Ljava/lang/String;)Ljava/lang/Object;
+ 
+@@ -2420,8 +2311,8 @@
+ 
+     invoke-static {v1, v3, v5}, Lcom/samsung/android/wifi/SemWifiApContentProviderHelper;->insert(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    :cond_20
+-    move-object/from16 v3, v27
++    :cond_1d
++    move-object/from16 v3, v26
+ 
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+ 
+@@ -2430,11 +2321,11 @@
+     .catch Lorg/json/JSONException; {:try_start_7 .. :try_end_7} :catch_1
+     .catch Ljava/lang/NullPointerException; {:try_start_7 .. :try_end_7} :catch_0
+ 
+-    const-string v6, "wifi_ap_pmf_checked"
++    const-string v7, "wifi_ap_pmf_checked"
+ 
+-    const-string v7, " setPMFChecked "
++    const-string v8, " setPMFChecked "
+ 
+-    if-eqz v5, :cond_21
++    if-eqz v5, :cond_1e
+ 
+     :try_start_8
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+@@ -2443,7 +2334,7 @@
+ 
+     new-instance v5, Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {v5, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v5, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+@@ -2451,47 +2342,47 @@
+ 
+     move-result-object v5
+ 
+-    invoke-static {v13, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-@@ -2399,11 +2382,11 @@
-     :cond_1f
-     const-string v6, "device dont have PMF"
+     move-result-object v5
  
--    invoke-static {v10, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v5, v6, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v5, v7, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
-     new-instance v6, Ljava/lang/StringBuilder;
+     goto :goto_10
  
--    invoke-direct {v6, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v6, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    :cond_21
++    :cond_1e
+     const-string v3, "device dont have PMF"
  
-     const/4 v7, 0x0
+-    invoke-static {v13, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -2413,7 +2396,7 @@
+     new-instance v3, Ljava/lang/StringBuilder;
  
-     move-result-object v6
+-    invoke-direct {v3, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    invoke-direct {v3, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
--    invoke-static {v10, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    const/4 v5, 0x0
++    const/4 v13, 0x0
+ 
+-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v3, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+     move-result-object v3
+ 
+-    invoke-static {v13, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-@@ -2441,30 +2424,30 @@
+     move-result-object v3
  
-     if-eqz v6, :cond_20
+-    invoke-static {v3, v6, v5}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v7, v13}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
--    move-object/from16 v6, v27
-+    move-object/from16 v6, v26
+     :goto_10
+     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->getSemWifiManager(Landroid/content/Context;)Lcom/samsung/android/wifi/SemWifiManager;
+ 
+     move-result-object v3
+ 
+-    invoke-virtual {v3, v14}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
++    invoke-virtual {v3, v6}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
+ 
+     move-result v3
+     :try_end_8
+@@ -2502,16 +2393,16 @@
+ 
+     const-string v6, "setPSChecked:"
+ 
+-    if-eqz v3, :cond_22
++    if-eqz v3, :cond_1f
+ 
+-    move-object/from16 v3, v26
++    move-object/from16 v3, v25
  
      :try_start_9
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
--    move-result v9
-+    move-result v10
+     move-result v7
  
--    if-eqz v9, :cond_20
-+    if-eqz v10, :cond_20
+-    if-eqz v7, :cond_22
++    if-eqz v7, :cond_1f
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
  
-     move-result v6
+@@ -2527,7 +2418,7 @@
  
--    new-instance v9, Ljava/lang/StringBuilder;
-+    new-instance v10, Ljava/lang/StringBuilder;
+     move-result-object v6
  
--    invoke-direct {v9, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+    invoke-direct {v10, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
- 
--    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-+    invoke-virtual {v10, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
- 
--    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
- 
-     move-result-object v8
- 
--    invoke-static {v10, v8}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v8}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-@@ -2477,34 +2460,34 @@
-     :cond_20
-     const-string v6, "device does\'t have PS"
+@@ -2537,43 +2428,43 @@
  
--    invoke-static {v10, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+     goto :goto_11
  
-     new-instance v6, Ljava/lang/StringBuilder;
+-    :cond_22
++    :cond_1f
+     const-string v3, "device does\'t have PS"
  
-     invoke-direct {v6, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-    invoke-static {v13, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     new-instance v3, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v3, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
 -    const/4 v9, 0x0
-+    const/4 v10, 0x0
++    const/4 v7, 0x0
  
--    invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-+    invoke-virtual {v6, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-    invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
  
-     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
  
-     move-result-object v6
+     move-result-object v3
  
--    invoke-static {v10, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     move-result-object v6
+     move-result-object v3
  
--    invoke-static {v6, v7, v9}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    invoke-static {v6, v7, v10}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    invoke-static {v3, v5, v9}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v5, v7}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
      :goto_11
-     sget-boolean v6, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_WIFISHARING:Z
+     sget-boolean v3, Lcom/android/settings/Utils;->SUPPORT_MOBILEAP_WIFISHARING:Z
  
-     if-eqz v6, :cond_21
+-    if-eqz v3, :cond_23
++    if-eqz v3, :cond_20
  
--    move-object/from16 v6, v26
-+    move-object/from16 v6, v25
+-    move-object/from16 v3, v25
++    move-object/from16 v3, v24
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-@@ -2519,7 +2502,7 @@
-     invoke-virtual {v0, v1, v6}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->setWIFISharing(Landroid/content/Context;I)V
+     move-result v5
  
-     :cond_21
--    move-object/from16 v6, v25
-+    move-object/from16 v6, v24
+-    if-eqz v5, :cond_23
++    if-eqz v5, :cond_20
  
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
  
-@@ -2527,26 +2510,26 @@
+@@ -2581,16 +2472,16 @@
  
-     if-eqz v7, :cond_22
+     invoke-virtual {v0, v1, v3}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->setWIFISharing(Landroid/content/Context;I)V
  
--    if-nez v4, :cond_22
-+    if-nez v5, :cond_22
- 
-     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
- 
--    move-result-object v4
-+    move-result-object v5
- 
-     invoke-virtual {v2, v6}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
- 
-     move-result v6
- 
--    invoke-static {v4, v3, v6}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
-+    invoke-static {v5, v3, v6}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
- 
-     :cond_22
+-    :cond_23
 -    move-object/from16 v3, v24
++    :cond_20
 +    move-object/from16 v3, v23
  
      invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
--    move-result v4
-+    move-result v5
+     move-result v5
  
--    if-eqz v4, :cond_23
-+    if-eqz v5, :cond_23
+-    if-eqz v5, :cond_24
++    if-eqz v5, :cond_21
  
-     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+-    if-nez v4, :cond_24
++    if-nez v4, :cond_21
  
-@@ -2555,25 +2538,25 @@
-     invoke-virtual {v0, v1, v3}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->setDisableRandomMac(Landroid/content/Context;I)V
+     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
-     :cond_23
+@@ -2600,16 +2491,16 @@
+ 
+     move-result v3
+ 
+-    invoke-static {v4, v12, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v4, v11, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+-    :cond_24
 -    move-object/from16 v3, v23
++    :cond_21
 +    move-object/from16 v3, v22
  
      invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
--    move-result v4
-+    move-result v5
+     move-result v4
  
--    if-eqz v4, :cond_24
-+    if-eqz v5, :cond_24
- 
-     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->getSemWifiManager(Landroid/content/Context;)Lcom/samsung/android/wifi/SemWifiManager;
- 
--    move-result-object v4
-+    move-result-object v5
- 
-     const/4 v12, 0x1
- 
--    invoke-virtual {v4, v12}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
-+    invoke-virtual {v5, v12}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
- 
--    move-result v4
-+    move-result v5
- 
--    if-eqz v4, :cond_24
-+    if-eqz v5, :cond_24
+-    if-eqz v4, :cond_25
++    if-eqz v4, :cond_22
  
      invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
  
-@@ -2582,7 +2565,7 @@
+@@ -2617,26 +2508,26 @@
+ 
+     invoke-virtual {v0, v1, v3}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->setDisableRandomMac(Landroid/content/Context;I)V
+ 
+-    :cond_25
+-    move-object/from16 v3, v22
++    :cond_22
++    move-object/from16 v3, v21
+ 
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_26
++    if-eqz v4, :cond_23
+ 
+     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->getSemWifiManager(Landroid/content/Context;)Lcom/samsung/android/wifi/SemWifiManager;
+ 
+     move-result-object v4
+ 
+-    const/4 v6, 0x1
++    const/4 v7, 0x1
+ 
+-    invoke-virtual {v4, v6}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
++    invoke-virtual {v4, v7}, Lcom/samsung/android/wifi/SemWifiManager;->isThisSoftApFeatureSupported(I)Z
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_26
++    if-eqz v4, :cond_23
+ 
+     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+ 
+@@ -2644,8 +2535,8 @@
+ 
      invoke-virtual {v0, v1, v3}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->set11axWifi6(Landroid/content/Context;I)V
  
-     :cond_24
--    invoke-virtual {v5}, Landroid/net/wifi/SoftApConfiguration$Builder;->build()Landroid/net/wifi/SoftApConfiguration;
-+    invoke-virtual {v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->build()Landroid/net/wifi/SoftApConfiguration;
+-    :cond_26
+-    invoke-virtual {v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->build()Landroid/net/wifi/SoftApConfiguration;
++    :cond_23
++    invoke-virtual {v9}, Landroid/net/wifi/SoftApConfiguration$Builder;->build()Landroid/net/wifi/SoftApConfiguration;
  
      move-result-object v3
  
-@@ -2596,7 +2579,7 @@
+@@ -2655,21 +2546,21 @@
  
-     invoke-static {v4, v5, v12}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+     const-string v5, "wifi_ap_settings_cloud_backup_restoring"
  
--    move-object/from16 v4, v38
-+    move-object/from16 v4, v37
+-    const/4 v6, 0x1
++    const/4 v7, 0x1
  
-     invoke-virtual {v4, v3}, Lcom/samsung/android/wifi/SemWifiManager;->setSoftApConfiguration(Landroid/net/wifi/SoftApConfiguration;)V
+-    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v4, v5, v7}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
-@@ -2614,7 +2597,7 @@
+-    move-object/from16 v6, v37
++    move-object/from16 v5, v36
+ 
+-    invoke-virtual {v6, v3}, Lcom/samsung/android/wifi/SemWifiManager;->setSoftApConfiguration(Landroid/net/wifi/SoftApConfiguration;)V
++    invoke-virtual {v5, v3}, Lcom/samsung/android/wifi/SemWifiManager;->setSoftApConfiguration(Landroid/net/wifi/SoftApConfiguration;)V
+ 
+     new-instance v4, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v5, "restored:"
++    const-string v6, "restored:"
+ 
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+ 
+@@ -2677,7 +2568,7 @@
  
      move-result-object v3
  
--    invoke-static {v10, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
      invoke-virtual/range {p0 .. p1}, Lcom/samsung/android/settings/wifi/mobileap/WifiApCloudBackupRestore;->sendConfigChangedBroadcastToSmartTethering(Landroid/content/Context;)V
  
-@@ -2624,7 +2607,7 @@
+@@ -2685,107 +2576,88 @@
  
-     if-eqz v0, :cond_26
+     move-result v0
  
--    move-object/from16 v0, v22
-+    move-object/from16 v0, v21
+-    if-eqz v0, :cond_28
++    if-eqz v0, :cond_25
  
-     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
- 
-@@ -2640,10 +2623,10 @@
- 
-     const-string v0, "restored client data usage settings"
- 
--    invoke-static {v10, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
- 
-     :cond_25
 -    move-object/from16 v0, v21
 +    move-object/from16 v0, v20
  
      invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-@@ -2659,7 +2642,7 @@
+     move-result v3
  
-     const-string v0, "restored hotspot daily data limit"
+-    if-eqz v3, :cond_27
++    if-eqz v3, :cond_24
  
--    invoke-static {v10, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
  
-     :cond_26
-     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isOneTimePasswordSupported(Landroid/content/Context;)Z
-@@ -2668,7 +2651,7 @@
+     move-result-object v0
  
-     if-eqz v0, :cond_28
+-    invoke-virtual {v6, v0}, Lcom/samsung/android/wifi/SemWifiManager;->wifiApRestoreClientDataUsageSettingsInfo(Ljava/lang/String;)V
++    invoke-virtual {v5, v0}, Lcom/samsung/android/wifi/SemWifiManager;->wifiApRestoreClientDataUsageSettingsInfo(Ljava/lang/String;)V
  
+     const-string v0, "restored client data usage settings"
+ 
+-    invoke-static {v13, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    :cond_27
 -    move-object/from16 v0, v20
++    :cond_24
 +    move-object/from16 v0, v19
  
      invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
-@@ -2697,32 +2680,13 @@
-     :cond_28
+     move-result v3
+ 
+-    if-eqz v3, :cond_28
++    if-eqz v3, :cond_25
+ 
+     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
+ 
+     move-result-wide v3
+ 
+-    invoke-virtual {v6, v3, v4}, Lcom/samsung/android/wifi/SemWifiManager;->wifiApRestoreDailyHotspotDataLimit(J)V
++    invoke-virtual {v5, v3, v4}, Lcom/samsung/android/wifi/SemWifiManager;->wifiApRestoreDailyHotspotDataLimit(J)V
+ 
+     const-string v0, "restored hotspot daily data limit"
+ 
+-    invoke-static {v13, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    :cond_28
++    :cond_25
+     invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isOneTimePasswordSupported(Landroid/content/Context;)Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_2a
++    if-eqz v0, :cond_27
+ 
+-    move-object/from16 v0, v19
++    move-object/from16 v0, v18
+ 
+     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_2a
++    if-eqz v3, :cond_27
+ 
+     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+ 
+     move-result v0
+ 
+-    const/4 v3, 0x1
++    const/4 v7, 0x1
+ 
+-    if-ne v0, v3, :cond_29
++    if-ne v0, v7, :cond_26
+ 
+-    move v14, v3
++    move v13, v7
+ 
+     goto :goto_12
+ 
+-    :cond_29
+-    const/4 v14, 0x0
++    :cond_26
++    const/4 v13, 0x0
+ 
+     :goto_12
+-    invoke-static {v1, v14}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setOtpPasswordEnabled(Landroid/content/Context;Z)V
++    invoke-static {v1, v13}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setOtpPasswordEnabled(Landroid/content/Context;Z)V
+ 
+-    :cond_2a
++    :cond_27
      invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
  
 -    move-result v0
 -
--    if-eqz v0, :cond_29
+-    if-eqz v0, :cond_2b
 -
--    move-object/from16 v0, v19
+-    move-object/from16 v0, v18
 -
 -    invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 -
 -    move-result v3
 -
--    if-eqz v3, :cond_29
+-    if-eqz v3, :cond_2b
 -
 -    invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getBoolean(Ljava/lang/String;)Z
 -
@@ -1420,150 +2633,213 @@ index 9595a78f1..3e99ee0d4 100644
 -
 -    invoke-static {v1, v0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->setPrioritizeRealTimeTrafficDB(Landroid/content/Context;Z)V
 -
--    :cond_29
-     move-object/from16 v0, v18
- 
-     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
- 
-     move-result v1
- 
--    if-eqz v1, :cond_2a
-+    if-eqz v1, :cond_29
- 
-     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
- 
-@@ -2742,18 +2706,18 @@
- 
-     move-result-object v1
- 
--    invoke-static {v10, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
- 
-     invoke-virtual {v4, v0}, Lcom/samsung/android/wifi/SemWifiManager;->setAdvancedAutohotspotConnectSettings(I)V
- 
--    :cond_2a
-+    :cond_29
+-    :cond_2b
      move-object/from16 v0, v17
  
      invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
  
      move-result v1
  
--    if-eqz v1, :cond_2b
-+    if-eqz v1, :cond_2a
+-    if-eqz v1, :cond_2c
++    if-eqz v1, :cond_28
  
      invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
  
-@@ -2773,7 +2737,7 @@
+@@ -2805,18 +2677,18 @@
  
      move-result-object v1
  
--    invoke-static {v10, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-     invoke-virtual {v4, v0}, Lcom/samsung/android/wifi/SemWifiManager;->setAdvancedAutohotspotLCDSettings(I)V
+-    invoke-virtual {v6, v0}, Lcom/samsung/android/wifi/SemWifiManager;->setAdvancedAutohotspotConnectSettings(I)V
++    invoke-virtual {v5, v0}, Lcom/samsung/android/wifi/SemWifiManager;->setAdvancedAutohotspotConnectSettings(I)V
+ 
+-    :cond_2c
++    :cond_28
+     move-object/from16 v0, v16
+ 
+     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2d
++    if-eqz v1, :cond_29
+ 
+     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+ 
+@@ -2836,9 +2708,9 @@
+ 
+     move-result-object v1
+ 
+-    invoke-static {v13, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    invoke-virtual {v6, v0}, Lcom/samsung/android/wifi/SemWifiManager;->setAdvancedAutohotspotLCDSettings(I)V
++    invoke-virtual {v5, v0}, Lcom/samsung/android/wifi/SemWifiManager;->setAdvancedAutohotspotLCDSettings(I)V
      :try_end_9
-@@ -2795,7 +2759,7 @@
+     .catch Lorg/json/JSONException; {:try_start_9 .. :try_end_9} :catch_1
+     .catch Ljava/lang/NullPointerException; {:try_start_9 .. :try_end_9} :catch_0
+@@ -2858,7 +2730,7 @@
  
      move-result-object v0
  
--    invoke-static {v10, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
  
      goto :goto_15
  
-@@ -2812,9 +2776,9 @@
+@@ -2875,14 +2747,14 @@
  
      move-result-object v0
  
--    invoke-static {v10, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
-+    invoke-static {v9, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-    invoke-static {v13, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v12, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
  
--    :cond_2b
-+    :cond_2a
+-    :cond_2d
++    :cond_29
      :goto_15
      return-void
  
-@@ -2829,7 +2793,7 @@
+     :catch_3
+-    const/4 v4, 0x0
++    const/4 v7, 0x0
+ 
+     goto :goto_17
+ 
+@@ -2892,7 +2764,7 @@
      move-object v1, v0
  
      :try_start_a
--    invoke-virtual {v6}, Ljava/io/FileInputStream;->close()V
-+    invoke-virtual {v3}, Ljava/io/FileInputStream;->close()V
+-    invoke-virtual {v14}, Ljava/io/FileInputStream;->close()V
++    invoke-virtual {v13}, Ljava/io/FileInputStream;->close()V
      :try_end_a
      .catchall {:try_start_a .. :try_end_a} :catchall_1
  
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali b/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali
-index 0374a51f7..51108eb00 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali
-@@ -88,7 +88,7 @@
+@@ -2910,7 +2782,7 @@
+     .catch Ljava/io/IOException; {:try_start_b .. :try_end_b} :catch_3
  
-     if-eqz v1, :cond_0
+     :goto_17
+-    invoke-virtual {v2, v4}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
++    invoke-virtual {v2, v7}, Lcom/samsung/android/scloud/oem/lib/qbnr/QBNRClientHelper$2$1$1;->complete(Z)V
  
--    return-object p0
-+    goto :goto_0
+     return-void
+ .end method
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali b/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali
+index 13f26a2..1cb0a41 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSettings$1.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/samsung/android/settings/wifi/mobileap/WifiApSettings$1;
+ .super Lcom/android/settings/search/BaseSearchIndexProvider;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
  
-     :cond_0
-     invoke-static {p1}, Lcom/android/settingslib/Utils;->isWifiOnly(Landroid/content/Context;)Z
-@@ -146,36 +146,7 @@
+ 
+ # virtual methods
+@@ -109,7 +109,7 @@
+ 
+     move-result v1
+ 
+-    const v2, 0x7f151d50
++    const v2, 0x7f151d51
+ 
+     if-nez v1, :cond_1
+ 
+@@ -121,7 +121,7 @@
  
      invoke-direct {v1, p1}, Landroid/provider/SearchIndexableData;-><init>(Landroid/content/Context;)V
  
--    const v3, 0x7f14360c
--
--    invoke-static {v3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
--
--    move-result-object v3
--
--    iput-object v3, v1, Lcom/android/settingslib/search/SearchIndexableRaw;->title:Ljava/lang/String;
--
--    invoke-static {v2}, Lcom/samsung/android/settings/WifiApUtils;->getStringID(I)I
--
+-    const v3, 0x7f153edd
++    const v3, 0x7f153ede
+ 
+     invoke-static {v3}, Lcom/samsung/android/settings/WifiApUtils;->getStringID(I)I
+ 
+@@ -160,7 +160,7 @@
+ 
+     invoke-direct {v1, p1}, Landroid/provider/SearchIndexableData;-><init>(Landroid/content/Context;)V
+ 
+-    const v3, 0x7f153e96
++    const v3, 0x7f153e97
+ 
+     invoke-static {v3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+ 
+@@ -170,56 +170,23 @@
+ 
+     invoke-static {v2}, Lcom/samsung/android/settings/WifiApUtils;->getStringID(I)I
+ 
 -    move-result v3
--
++    move-result v2
+ 
 -    invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
--
++    invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+ 
 -    move-result-object v3
--
++    move-result-object v0
+ 
 -    iput-object v3, v1, Lcom/android/settingslib/search/SearchIndexableRaw;->screenTitle:Ljava/lang/String;
--
++    iput-object v0, v1, Lcom/android/settingslib/search/SearchIndexableRaw;->screenTitle:Ljava/lang/String;
+ 
 -    const-string v3, "guest_mode_switch_preference"
--
++    const-string v0, "guest_mode_switch_preference"
+ 
 -    iput-object v3, v1, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
++    iput-object v0, v1, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
+ 
+     invoke-virtual {p0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+     :cond_2
+     invoke-static {p1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
+ 
+-    move-result v1
 -
--    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-    if-eqz v1, :cond_3
 -
--    :cond_2
 -    new-instance v1, Lcom/android/settingslib/search/SearchIndexableRaw;
 -
 -    invoke-direct {v1, p1}, Landroid/provider/SearchIndexableData;-><init>(Landroid/content/Context;)V
 -
--    const p1, 0x7f14363e
-+    const p1, 0x7f14360c
- 
-     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
- 
-@@ -193,11 +164,13 @@
- 
-     iput-object p1, v1, Lcom/android/settingslib/search/SearchIndexableRaw;->screenTitle:Ljava/lang/String;
- 
--    const-string/jumbo p1, "smart_priority_switch_preference"
-+    const-string p1, "guest_mode_switch_preference"
- 
-     iput-object p1, v1, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
- 
-     invoke-virtual {p0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
- 
-+    :cond_2
-+    :goto_0
+-    const p1, 0x7f153ece
+-
+-    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    iput-object p1, v1, Lcom/android/settingslib/search/SearchIndexableRaw;->title:Ljava/lang/String;
+-
+-    invoke-static {v2}, Lcom/samsung/android/settings/WifiApUtils;->getStringID(I)I
+-
+-    move-result p1
+-
+-    invoke-virtual {v0, p1}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    iput-object p1, v1, Lcom/android/settingslib/search/SearchIndexableRaw;->screenTitle:Ljava/lang/String;
+-
+-    const-string p1, "smart_priority_switch_preference"
+-
+-    iput-object p1, v1, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
+-
+-    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    :cond_3
      return-object p0
  .end method
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali b/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali
-index ca026d7cb..6ad952c77 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali
-@@ -987,7 +987,7 @@
+ 
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali b/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali
+index e6f8b70..5be3278 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;
+ .super Landroid/content/BroadcastReceiver;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # static fields
+@@ -1239,7 +1239,7 @@
  .end method
  
  .method public final loadOtherConf(Landroid/content/Context;Ljava/lang/String;)Z
@@ -1572,7 +2848,7 @@ index ca026d7cb..6ad952c77 100644
  
      move-object/from16 v1, p0
  
-@@ -1048,7 +1048,7 @@
+@@ -1302,7 +1302,7 @@
      .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_b
      .catchall {:try_start_2 .. :try_end_2} :catchall_0
  
@@ -1581,7 +2857,7 @@ index ca026d7cb..6ad952c77 100644
  
      if-ne v13, v12, :cond_1
  
-@@ -1073,7 +1073,7 @@
+@@ -1327,7 +1327,7 @@
  
      :cond_0
      :goto_1
@@ -1590,7 +2866,7 @@ index ca026d7cb..6ad952c77 100644
  
      move v15, v12
  
-@@ -1340,21 +1340,21 @@
+@@ -1594,21 +1594,21 @@
      :goto_3
      invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
  
@@ -1619,7 +2895,7 @@ index ca026d7cb..6ad952c77 100644
  
      add-int/lit8 v15, v15, 0x1
  
-@@ -1372,7 +1372,7 @@
+@@ -1626,7 +1626,7 @@
  
      move-result v15
  
@@ -1628,7 +2904,7 @@ index ca026d7cb..6ad952c77 100644
  
      const/4 v12, 0x2
  
-@@ -1395,7 +1395,7 @@
+@@ -1649,7 +1649,7 @@
      .catch Ljava/io/IOException; {:try_start_a .. :try_end_a} :catch_3
  
      :goto_5
@@ -1637,7 +2913,7 @@ index ca026d7cb..6ad952c77 100644
  
      goto/16 :goto_8
  
-@@ -1422,24 +1422,24 @@
+@@ -1676,24 +1676,24 @@
  
      add-int/lit8 v0, v0, 0x1
  
@@ -1667,7 +2943,7 @@ index ca026d7cb..6ad952c77 100644
  
      :try_start_b
      invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-@@ -1472,17 +1472,17 @@
+@@ -1726,17 +1726,17 @@
      if-le v7, v12, :cond_c
  
      :try_start_d
@@ -1690,7 +2966,7 @@ index ca026d7cb..6ad952c77 100644
  
      move-result v15
  
-@@ -1521,7 +1521,7 @@
+@@ -1775,7 +1775,7 @@
  
      :cond_c
      :try_start_f
@@ -1699,7 +2975,7 @@ index ca026d7cb..6ad952c77 100644
  
      const/4 v12, 0x0
  
-@@ -1561,7 +1561,7 @@
+@@ -1815,7 +1815,7 @@
      goto :goto_6
  
      :goto_8
@@ -1708,7 +2984,7 @@ index ca026d7cb..6ad952c77 100644
  
      :cond_d
      :try_start_11
-@@ -1616,11 +1616,11 @@
+@@ -1870,11 +1870,11 @@
  
      invoke-static {v15}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
  
@@ -1723,7 +2999,7 @@ index ca026d7cb..6ad952c77 100644
  
      new-instance v4, Ljava/lang/StringBuilder;
  
-@@ -1641,12 +1641,12 @@
+@@ -1895,12 +1895,12 @@
      goto :goto_a
  
      :cond_e
@@ -1738,7 +3014,7 @@ index ca026d7cb..6ad952c77 100644
  
      goto :goto_9
  
-@@ -1654,7 +1654,7 @@
+@@ -1908,7 +1908,7 @@
      move-object v0, v7
  
      :cond_10
@@ -1747,7 +3023,7 @@ index ca026d7cb..6ad952c77 100644
  
      new-instance v4, Ljava/lang/StringBuilder;
  
-@@ -1703,7 +1703,7 @@
+@@ -1957,7 +1957,7 @@
      goto/16 :goto_7
  
      :cond_12
@@ -1756,7 +3032,7 @@ index ca026d7cb..6ad952c77 100644
  
      :try_start_14
      const-string v4, "D2DFamilyId"
-@@ -2215,7 +2215,7 @@
+@@ -2469,7 +2469,7 @@
      .catch Ljava/io/IOException; {:try_start_23 .. :try_end_23} :catch_8
      .catchall {:try_start_23 .. :try_end_23} :catchall_0
  
@@ -1765,7 +3041,7 @@ index ca026d7cb..6ad952c77 100644
  
      if-ne v0, v7, :cond_1b
  
-@@ -2891,68 +2891,19 @@
+@@ -3143,68 +3143,19 @@
  
      invoke-static {v2}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
  
@@ -1836,7 +3112,7 @@ index ca026d7cb..6ad952c77 100644
  
      add-int/lit8 v4, v4, 0x1
  
-@@ -2990,20 +2941,20 @@
+@@ -3242,20 +3193,20 @@
  
      goto :goto_16
  
@@ -1860,7 +3136,7 @@ index ca026d7cb..6ad952c77 100644
  
      add-int/lit8 v4, v4, 0x1
  
-@@ -3041,7 +2992,7 @@
+@@ -3293,7 +3244,7 @@
  
      goto :goto_16
  
@@ -1869,7 +3145,7 @@ index ca026d7cb..6ad952c77 100644
      new-instance v4, Ljava/lang/StringBuilder;
  
      invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-@@ -3065,17 +3016,17 @@
+@@ -3317,17 +3268,17 @@
  
      move v14, v12
  
@@ -1890,7 +3166,7 @@ index ca026d7cb..6ad952c77 100644
      const/4 v12, 0x0
  
      :try_start_2e
-@@ -3105,7 +3056,7 @@
+@@ -3357,7 +3308,7 @@
  
      invoke-static {v6, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
@@ -1899,7 +3175,7 @@ index ca026d7cb..6ad952c77 100644
      :goto_18
      move v7, v12
  
-@@ -3209,7 +3160,7 @@
+@@ -3461,7 +3412,7 @@
      :try_end_2f
      .catchall {:try_start_2f .. :try_end_2f} :catchall_3
  
@@ -1908,7 +3184,7 @@ index ca026d7cb..6ad952c77 100644
  
      :try_start_30
      invoke-virtual {v8}, Ljava/io/BufferedReader;->close()V
-@@ -3221,9 +3172,9 @@
+@@ -3473,9 +3424,9 @@
  
      goto :goto_1b
  
@@ -1920,7 +3196,7 @@ index ca026d7cb..6ad952c77 100644
  
      invoke-virtual {v9}, Ljava/io/InputStream;->close()V
      :try_end_30
-@@ -3265,7 +3216,7 @@
+@@ -3517,7 +3468,7 @@
      :try_end_31
      .catchall {:try_start_31 .. :try_end_31} :catchall_3
  
@@ -1929,7 +3205,7 @@ index ca026d7cb..6ad952c77 100644
  
      :try_start_32
      invoke-virtual {v8}, Ljava/io/BufferedReader;->close()V
-@@ -3277,9 +3228,9 @@
+@@ -3529,9 +3480,9 @@
  
      goto :goto_1e
  
@@ -1941,7 +3217,7 @@ index ca026d7cb..6ad952c77 100644
  
      invoke-virtual {v9}, Ljava/io/InputStream;->close()V
      :try_end_32
-@@ -3314,7 +3265,7 @@
+@@ -3566,7 +3517,7 @@
      :try_end_33
      .catchall {:try_start_33 .. :try_end_33} :catchall_3
  
@@ -1950,7 +3226,7 @@ index ca026d7cb..6ad952c77 100644
  
      :try_start_34
      invoke-virtual {v8}, Ljava/io/BufferedReader;->close()V
-@@ -3326,9 +3277,9 @@
+@@ -3578,9 +3529,9 @@
  
      goto :goto_21
  
@@ -1962,7 +3238,7 @@ index ca026d7cb..6ad952c77 100644
  
      invoke-virtual {v9}, Ljava/io/InputStream;->close()V
      :try_end_34
-@@ -3347,7 +3298,7 @@
+@@ -3599,7 +3550,7 @@
      return v7
  
      :goto_23
@@ -1971,7 +3247,7 @@ index ca026d7cb..6ad952c77 100644
  
      :try_start_35
      invoke-virtual {v8}, Ljava/io/BufferedReader;->close()V
-@@ -3359,9 +3310,9 @@
+@@ -3611,9 +3562,9 @@
  
      goto :goto_25
  
@@ -1983,7 +3259,7 @@ index ca026d7cb..6ad952c77 100644
  
      invoke-virtual {v9}, Ljava/io/InputStream;->close()V
      :try_end_35
-@@ -3382,7 +3333,7 @@
+@@ -3634,7 +3585,7 @@
  
      invoke-static {v6, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
@@ -1992,172 +3268,542 @@ index ca026d7cb..6ad952c77 100644
      :goto_26
      throw v1
  .end method
-@@ -5280,41 +5231,6 @@
-     :try_start_14
+@@ -3980,33 +3931,31 @@
+     const/4 v9, 0x0
+ 
+     :cond_2
+-    sget-boolean v4, Lcom/android/settings/Utils;->SPF_SupportMobileApDualAp:Z
+-
+-    const/16 v6, 0x95
++    iget-boolean v4, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->support6G:Z
+ 
+-    const/4 v8, 0x3
++    const/4 v6, 0x2
+ 
+-    const/4 v11, 0x2
++    const/4 v8, 0x1
+ 
+-    const/4 v12, 0x1
++    if-eqz v4, :cond_4
+ 
+-    if-eqz v4, :cond_3
++    if-ne v14, v6, :cond_4
+ 
+-    if-ne v14, v8, :cond_3
++    if-nez v9, :cond_3
+ 
+-    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
++    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$3;
+ 
+     invoke-direct {v4}, Landroid/util/SparseIntArray;-><init>()V
+ 
+-    const/4 v13, 0x0
++    const/4 v11, 0x4
+ 
+-    invoke-virtual {v4, v12, v13}, Landroid/util/SparseIntArray;->put(II)V
++    const/4 v12, 0x0
+ 
+-    invoke-virtual {v4, v11, v6}, Landroid/util/SparseIntArray;->put(II)V
++    invoke-virtual {v4, v11, v12}, Landroid/util/SparseIntArray;->put(II)V
+ 
+     invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+-    goto/16 :goto_6
++    goto :goto_6
+ 
+     :catchall_1
+     move-exception v0
+@@ -4033,153 +3982,107 @@
+     goto/16 :goto_c
+ 
+     :cond_3
+-    if-eqz v4, :cond_4
+-
+-    const/4 v4, 0x4
+-
+-    if-ne v14, v4, :cond_4
+-
+-    new-instance v6, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
+-
+-    invoke-direct {v6}, Landroid/util/SparseIntArray;-><init>()V
+-
+-    const/4 v13, 0x0
+-
+-    invoke-virtual {v6, v12, v13}, Landroid/util/SparseIntArray;->put(II)V
+-
+-    invoke-virtual {v6, v4, v13}, Landroid/util/SparseIntArray;->put(II)V
+-
+-    invoke-virtual {v10, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-
+-    goto :goto_6
+-
+-    :cond_4
+-    iget-boolean v4, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->support6G:Z
+-
+-    if-eqz v4, :cond_6
+-
+-    if-ne v14, v11, :cond_6
+-
+-    if-nez v9, :cond_5
+-
+-    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
+-
+-    invoke-direct {v4}, Landroid/util/SparseIntArray;-><init>()V
+-
+-    const/4 v6, 0x4
+-
+-    const/4 v13, 0x0
+-
+-    invoke-virtual {v4, v6, v13}, Landroid/util/SparseIntArray;->put(II)V
+-
+-    invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+-
+-    goto :goto_6
+-
+-    :cond_5
+-    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
++    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$3;
+ 
+     invoke-direct {v4}, Landroid/util/SparseIntArray;-><init>()V
+ 
+-    const/4 v6, 0x4
++    const/4 v11, 0x4
+ 
+-    invoke-virtual {v4, v6, v9}, Landroid/util/SparseIntArray;->put(II)V
++    invoke-virtual {v4, v11, v9}, Landroid/util/SparseIntArray;->put(II)V
+ 
+     invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_6
+ 
+-    :cond_6
++    :cond_4
+     const/16 v4, 0xb
+ 
+-    if-le v9, v4, :cond_7
++    if-le v9, v4, :cond_5
+ 
+-    iget-boolean v13, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->support5G:Z
++    iget-boolean v11, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->support5G:Z
+ 
+-    if-eqz v13, :cond_7
++    if-eqz v11, :cond_5
+ 
+     const-string v4, "setting 5Ghz band"
+ 
+     invoke-static {v7, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
++    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$3;
+ 
+     invoke-direct {v4}, Landroid/util/SparseIntArray;-><init>()V
+ 
+-    invoke-virtual {v4, v11, v6}, Landroid/util/SparseIntArray;->put(II)V
++    const/16 v11, 0x95
++
++    invoke-virtual {v4, v6, v11}, Landroid/util/SparseIntArray;->put(II)V
+ 
+     invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_6
+ 
+-    :cond_7
+-    if-gt v9, v4, :cond_9
++    :cond_5
++    if-gt v9, v4, :cond_7
+ 
+-    if-nez v9, :cond_8
++    if-nez v9, :cond_6
+ 
+-    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
++    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$3;
+ 
+     invoke-direct {v4}, Landroid/util/SparseIntArray;-><init>()V
+ 
+-    const/4 v13, 0x0
++    const/4 v12, 0x0
+ 
+-    invoke-virtual {v4, v12, v13}, Landroid/util/SparseIntArray;->put(II)V
++    invoke-virtual {v4, v8, v12}, Landroid/util/SparseIntArray;->put(II)V
+ 
+     invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_6
+ 
+-    :cond_8
+-    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$1;
++    :cond_6
++    new-instance v4, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore$3;
+ 
+     invoke-direct {v4}, Landroid/util/SparseIntArray;-><init>()V
+ 
+-    invoke-virtual {v4, v12, v9}, Landroid/util/SparseIntArray;->put(II)V
++    invoke-virtual {v4, v8, v9}, Landroid/util/SparseIntArray;->put(II)V
+ 
+     invoke-virtual {v10, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setChannels(Landroid/util/SparseIntArray;)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+-    :cond_9
++    :cond_7
+     :goto_6
+-    if-nez v15, :cond_a
++    if-nez v15, :cond_8
+ 
+     const/4 v4, 0x0
+ 
+-    const/4 v13, 0x0
++    const/4 v12, 0x0
+ 
+-    invoke-virtual {v10, v4, v13}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v10, v4, v12}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_7
+ 
+-    :cond_a
+-    const/4 v4, 0x0
+-
+-    const/4 v6, 0x5
+-
+-    if-ne v15, v6, :cond_b
++    :cond_8
++    const/4 v4, 0x5
+ 
+-    invoke-virtual {v10, v4, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    if-ne v15, v4, :cond_9
+ 
+     goto :goto_7
+ 
+-    :cond_b
++    :cond_9
+     invoke-static {v15}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->checkIfSecurityTypeIsAnyOpenVariant(I)Z
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_f
++    if-nez v4, :cond_d
+ 
+-    const/4 v6, 0x4
++    const/4 v11, 0x4
+ 
+-    if-ne v15, v6, :cond_c
++    if-ne v15, v11, :cond_a
+ 
+-    invoke-virtual {v10, v5, v12}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v10, v5, v8}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_7
+ 
+-    :cond_c
++    :cond_a
+     const/16 v4, 0x19
+ 
+-    if-ne v15, v4, :cond_d
++    if-ne v15, v4, :cond_b
+ 
+     iget-object v4, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->mSemWifiManager:Lcom/samsung/android/wifi/SemWifiManager;
+ 
+@@ -4187,16 +4090,18 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_d
++    if-eqz v4, :cond_b
+ 
+-    invoke-virtual {v10, v5, v8}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    const/4 v4, 0x3
++
++    invoke-virtual {v10, v5, v4}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_7
+ 
+-    :cond_d
++    :cond_b
+     const/16 v4, 0x1a
+ 
+-    if-ne v15, v4, :cond_e
++    if-ne v15, v4, :cond_c
+ 
+     iget-object v4, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->mSemWifiManager:Lcom/samsung/android/wifi/SemWifiManager;
+ 
+@@ -4204,16 +4109,16 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_e
++    if-eqz v4, :cond_c
+ 
+-    invoke-virtual {v10, v5, v11}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    invoke-virtual {v10, v5, v6}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+     goto :goto_7
+ 
+-    :cond_e
+-    invoke-virtual {v10, v5, v12}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
++    :cond_c
++    invoke-virtual {v10, v5, v8}, Landroid/net/wifi/SoftApConfiguration$Builder;->setPassphrase(Ljava/lang/String;I)Landroid/net/wifi/SoftApConfiguration$Builder;
+ 
+-    :cond_f
++    :cond_d
+     :goto_7
+     iget-object v4, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->xmlModel:Ljava/lang/String;
+ 
+@@ -4225,13 +4130,13 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_10
++    if-eqz v4, :cond_e
+ 
+     const-string v4, "Both models are same"
+ 
+     invoke-static {v7, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    :cond_10
++    :cond_e
+     invoke-virtual {v10}, Landroid/net/wifi/SoftApConfiguration$Builder;->build()Landroid/net/wifi/SoftApConfiguration;
+ 
+     move-result-object v4
+@@ -4276,7 +4181,7 @@
+ 
+     const-string v3, "wifi_ap_settings_smart_switch_restoring"
+ 
+-    invoke-static {v2, v3, v12}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v2, v3, v8}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     iget-object v2, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->mSemWifiManager:Lcom/samsung/android/wifi/SemWifiManager;
+ 
+@@ -4284,7 +4189,7 @@
+ 
+     const/16 v2, 0xe
+ 
+-    if-ge v9, v2, :cond_11
++    if-ge v9, v2, :cond_f
+ 
+     iget-object v2, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->mContext:Landroid/content/Context;
+ 
+@@ -4296,7 +4201,7 @@
+ 
+     invoke-static {v2, v3, v9}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+-    :cond_11
++    :cond_f
+     iget-object v0, v0, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->mContext:Landroid/content/Context;
+ 
+     invoke-static {v0}, Lcom/samsung/android/settings/wifi/mobileap/WifiApSmartSwitchBackupRestore;->sendConfigChangedBroadcastToSmartTethering(Landroid/content/Context;)V
+@@ -4310,14 +4215,14 @@
+     :try_end_7
+     .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_4
+ 
+-    return v12
++    return v8
+ 
+     :catch_4
+     move-exception v0
+ 
+     invoke-static {v1, v0, v7}, Lcom/android/settingslib/qrcode/QrCamera$DecodingTask$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/io/IOException;Ljava/lang/String;)V
+ 
+-    :cond_12
++    :cond_10
+     :goto_8
+     const/16 v16, 0x0
+ 
+@@ -4385,7 +4290,7 @@
+     move-object v2, v0
+ 
+     :goto_a
+-    if-eqz v8, :cond_13
++    if-eqz v8, :cond_11
+ 
+     :try_start_9
+     invoke-virtual {v8}, Ljava/io/DataInputStream;->close()V
+@@ -4399,12 +4304,12 @@
+ 
+     invoke-static {v1, v0, v7}, Lcom/android/settingslib/qrcode/QrCamera$DecodingTask$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/io/IOException;Ljava/lang/String;)V
+ 
+-    :cond_13
++    :cond_11
+     :goto_b
+     throw v2
+ 
+     :goto_c
+-    if-eqz v8, :cond_12
++    if-eqz v8, :cond_10
+ 
+     :try_start_a
+     invoke-virtual {v8}, Ljava/io/DataInputStream;->close()V
+@@ -5856,41 +5761,6 @@
+     :try_start_11
      invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
  
 -    move-result v0
--    :try_end_14
--    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_14} :catch_2
--    .catchall {:try_start_14 .. :try_end_14} :catchall_1
+-    :try_end_11
+-    .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_11} :catch_2
+-    .catchall {:try_start_11 .. :try_end_11} :catchall_1
 -
 -    if-eqz v0, :cond_c
 -
--    :try_start_15
+-    :try_start_12
 -    invoke-static {v1}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->isPrioritizeRealTimeTrafficOn(Landroid/content/Context;)Z
 -
 -    move-result v0
 -
--    new-instance v3, Ljava/lang/StringBuilder;
+-    new-instance v2, Ljava/lang/StringBuilder;
 -
--    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 -
--    const-string v4, "key_smart_prioritize_real_time_traffic_state="
+-    const-string v3, "key_smart_prioritize_real_time_traffic_state="
 -
--    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 -
--    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 -
--    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 -
 -    move-result-object v0
 -
--    invoke-virtual {v2, v0}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
+-    invoke-virtual {v9, v0}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
 -
--    invoke-virtual {v2, v12}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
--    :try_end_15
--    .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_15} :catch_0
--    .catchall {:try_start_15 .. :try_end_15} :catchall_0
+-    invoke-virtual {v9, v11}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
+-    :try_end_12
+-    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_12} :catch_0
+-    .catchall {:try_start_12 .. :try_end_12} :catchall_0
 -
 -    :cond_c
--    :try_start_16
+-    :try_start_13
      invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
  
      move-result-object v0
-@@ -5336,13 +5252,13 @@
-     invoke-static {v1, v3, v4}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+@@ -5912,13 +5782,13 @@
+     invoke-static {v1, v2, v3}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
  
      move-result v1
--    :try_end_16
--    .catch Ljava/lang/Exception; {:try_start_16 .. :try_end_16} :catch_2
--    .catchall {:try_start_16 .. :try_end_16} :catchall_1
-+    :try_end_14
-+    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_14} :catch_2
-+    .catchall {:try_start_14 .. :try_end_14} :catchall_1
+-    :try_end_13
+-    .catch Ljava/lang/Exception; {:try_start_13 .. :try_end_13} :catch_2
+-    .catchall {:try_start_13 .. :try_end_13} :catchall_1
++    :try_end_11
++    .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_11} :catch_2
++    .catchall {:try_start_11 .. :try_end_11} :catchall_1
  
--    if-eq v0, v4, :cond_d
-+    if-eq v0, v4, :cond_c
+-    if-eq v0, v3, :cond_d
++    if-eq v0, v3, :cond_c
  
--    :try_start_17
-+    :try_start_15
-     const-string v3, "backup auto_connect_settings"
+-    :try_start_14
++    :try_start_12
+     const-string v2, "backup auto_connect_settings"
  
-     invoke-static {v11, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-@@ -5365,8 +5281,8 @@
+     invoke-static {v10, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+@@ -5941,8 +5811,8 @@
  
-     invoke-virtual {v2, v12}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
+     invoke-virtual {v9, v11}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
  
 -    :cond_d
--    if-eq v1, v4, :cond_e
+-    if-eq v1, v3, :cond_e
 +    :cond_c
-+    if-eq v1, v4, :cond_d
++    if-eq v1, v3, :cond_d
  
      const-string v0, "backup auto_connect_lcd_off_settings"
  
-@@ -5389,15 +5305,15 @@
-     invoke-virtual {v2, v0}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
+@@ -5965,15 +5835,15 @@
+     invoke-virtual {v9, v0}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
  
-     invoke-virtual {v2, v12}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
--    :try_end_17
--    .catch Ljava/lang/Exception; {:try_start_17 .. :try_end_17} :catch_0
--    .catchall {:try_start_17 .. :try_end_17} :catchall_0
-+    :try_end_15
-+    .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_15} :catch_0
-+    .catchall {:try_start_15 .. :try_end_15} :catchall_0
+     invoke-virtual {v9, v11}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
+-    :try_end_14
+-    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_14} :catch_0
+-    .catchall {:try_start_14 .. :try_end_14} :catchall_0
++    :try_end_12
++    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_12} :catch_0
++    .catchall {:try_start_12 .. :try_end_12} :catchall_0
  
 -    :cond_e
--    :try_start_18
+-    :try_start_15
 +    :cond_d
-+    :try_start_16
-     invoke-virtual {v2}, Ljava/io/FileWriter;->close()V
--    :try_end_18
--    .catch Ljava/io/IOException; {:try_start_18 .. :try_end_18} :catch_1
-+    :try_end_16
-+    .catch Ljava/io/IOException; {:try_start_16 .. :try_end_16} :catch_1
++    :try_start_13
+     invoke-virtual {v9}, Ljava/io/FileWriter;->close()V
+-    :try_end_15
+-    .catch Ljava/io/IOException; {:try_start_15 .. :try_end_15} :catch_1
++    :try_end_13
++    .catch Ljava/io/IOException; {:try_start_13 .. :try_end_13} :catch_1
  
      return-void
  
-@@ -5479,7 +5395,7 @@
+@@ -6033,7 +5903,7 @@
      goto/16 :goto_1
  
-     :goto_9
--    :try_start_19
-+    :try_start_17
+     :goto_7
+-    :try_start_16
++    :try_start_14
      new-instance v1, Ljava/lang/StringBuilder;
  
      invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-@@ -5495,15 +5411,15 @@
+@@ -6049,15 +5919,15 @@
      move-result-object v0
  
-     invoke-static {v11, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
--    :try_end_19
--    .catchall {:try_start_19 .. :try_end_19} :catchall_5
-+    :try_end_17
-+    .catchall {:try_start_17 .. :try_end_17} :catchall_5
+     invoke-static {v10, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_16
+-    .catchall {:try_start_16 .. :try_end_16} :catchall_3
++    :try_end_14
++    .catchall {:try_start_14 .. :try_end_14} :catchall_3
  
--    if-eqz v17, :cond_f
-+    if-eqz v17, :cond_e
+-    if-eqz v16, :cond_f
++    if-eqz v16, :cond_e
  
--    :try_start_1a
-+    :try_start_18
-     invoke-virtual/range {v17 .. v17}, Ljava/io/FileWriter;->close()V
--    :try_end_1a
--    .catch Ljava/io/IOException; {:try_start_1a .. :try_end_1a} :catch_6
-+    :try_end_18
-+    .catch Ljava/io/IOException; {:try_start_18 .. :try_end_18} :catch_6
+-    :try_start_17
++    :try_start_15
+     invoke-virtual/range {v16 .. v16}, Ljava/io/FileWriter;->close()V
+-    :try_end_17
+-    .catch Ljava/io/IOException; {:try_start_17 .. :try_end_17} :catch_4
++    :try_end_15
++    .catch Ljava/io/IOException; {:try_start_15 .. :try_end_15} :catch_4
  
-     goto :goto_a
+     goto :goto_8
  
-@@ -5516,7 +5432,7 @@
+@@ -6070,7 +5940,7 @@
  
      goto :goto_5
  
 -    :cond_f
 +    :cond_e
-     :goto_a
+     :goto_8
      return-void
  
-@@ -5526,12 +5442,12 @@
-     goto :goto_8
+@@ -6080,12 +5950,12 @@
+     goto :goto_6
  
-     :goto_b
--    if-eqz v17, :cond_10
-+    if-eqz v17, :cond_f
+     :goto_9
+-    if-eqz v16, :cond_10
++    if-eqz v16, :cond_f
  
--    :try_start_1b
-+    :try_start_19
-     invoke-virtual/range {v17 .. v17}, Ljava/io/FileWriter;->close()V
--    :try_end_1b
--    .catch Ljava/io/IOException; {:try_start_1b .. :try_end_1b} :catch_7
-+    :try_end_19
-+    .catch Ljava/io/IOException; {:try_start_19 .. :try_end_19} :catch_7
+-    :try_start_18
++    :try_start_16
+     invoke-virtual/range {v16 .. v16}, Ljava/io/FileWriter;->close()V
+-    :try_end_18
+-    .catch Ljava/io/IOException; {:try_start_18 .. :try_end_18} :catch_5
++    :try_end_16
++    .catch Ljava/io/IOException; {:try_start_16 .. :try_end_16} :catch_5
  
-     goto :goto_c
+     goto :goto_a
  
-@@ -5550,7 +5466,7 @@
+@@ -6104,7 +5974,7 @@
  
-     invoke-static {v11, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+     invoke-static {v10, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
 -    :cond_10
 +    :cond_f
-     :goto_c
+     :goto_a
      throw v1
  .end method
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali b/smali_classes3/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali
-index 7f1b83c95..079ce2b11 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali
-@@ -45,15 +45,6 @@
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali b/smali_classes4/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali
+index 78fc3ae..34713b7 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController;
+ .super Lcom/android/settings/core/TogglePreferenceController;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # static fields
+@@ -91,15 +91,6 @@
  
      invoke-static {p0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFeatureUtils;->isMobileDataUsageSupported(Landroid/content/Context;)Z
  
@@ -2173,7 +3819,7 @@ index 7f1b83c95..079ce2b11 100644
      const/4 p0, 0x3
  
      return p0
-@@ -238,7 +229,27 @@
+@@ -292,7 +283,27 @@
  
      iget-object p0, p0, Lcom/samsung/android/settings/wifi/mobileap/smartpriority/WifiApSmartPrioritySwitchController;->mContext:Landroid/content/Context;
  
@@ -2202,11 +3848,71 @@ index 7f1b83c95..079ce2b11 100644
  
      const/4 p0, 0x1
  
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali b/smali_classes3/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali
-index 071e5fc89..e84c74b6f 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali
-@@ -782,50 +782,6 @@
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali b/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali
+index 9e3e1d4..6e6548b 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali
+@@ -1,6 +1,6 @@
+ .class public abstract Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # direct methods
+@@ -627,7 +627,7 @@
+ .end method
+ 
+ .method public static isBandSeekBarUxSupported(Landroid/content/Context;)Z
+-    .locals 5
++    .locals 4
+ 
+     invoke-static {p0}, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils;->getSemWifiManager(Landroid/content/Context;)Lcom/samsung/android/wifi/SemWifiManager;
+ 
+@@ -655,21 +655,6 @@
+ 
+     invoke-virtual {p0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+ 
+-    move-result-object v4
+-
+-    check-cast v4, Lcom/samsung/android/wifi/SemWifiManager;
+-
+-    invoke-virtual {v4}, Lcom/samsung/android/wifi/SemWifiManager;->supportWifiAp5GBasedOnCountry()Z
+-
+-    move-result v4
+-
+-    if-eqz v4, :cond_1
+-
+-    add-int/lit8 v0, v0, 0x1
+-
+-    :cond_1
+-    invoke-virtual {p0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+     move-result-object p0
+ 
+     check-cast p0, Lcom/samsung/android/wifi/SemWifiManager;
+@@ -678,16 +663,16 @@
+ 
+     move-result p0
+ 
+-    if-eqz p0, :cond_2
++    if-eqz p0, :cond_1
+ 
+     add-int/lit8 v0, v0, 0x1
+ 
+-    :cond_2
+-    if-le v0, v1, :cond_3
++    :cond_1
++    if-le v0, v1, :cond_2
+ 
+     return v2
+ 
+-    :cond_3
++    :cond_2
+     const/4 p0, 0x0
+ 
+     return p0
+@@ -815,50 +800,6 @@
      return p0
  .end method
  
@@ -2227,7 +3933,7 @@ index 071e5fc89..e84c74b6f 100644
 -
 -    move-result-object p0
 -
--    const-string/jumbo v0, "wifi_ap_smart_priority_enable"
+-    const-string v0, "wifi_ap_smart_priority_enable"
 -
 -    invoke-static {p0, v0, v2}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 -
@@ -2242,7 +3948,7 @@ index 071e5fc89..e84c74b6f 100644
 -    :cond_0
 -    const-string p0, "Getting(DB) Prioritize Real-Time Traffic: "
 -
--    invoke-static {p0, v1, v2}, Landroidx/apppickerview/widget/AbsAdapter$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/String;Z)V
+-    invoke-static {p0, v1, v2}, Lcom/android/settings/Utils$$ExternalSyntheticOutline1;->m$1(Ljava/lang/String;Ljava/lang/String;Z)V
 -
 -    return v2
 -
@@ -2257,7 +3963,7 @@ index 071e5fc89..e84c74b6f 100644
  .method public static isWiFiStateDisablingOrDisabled(Landroid/content/Context;)Z
      .locals 1
  
-@@ -1088,49 +1044,6 @@
+@@ -1125,49 +1066,6 @@
      return-void
  .end method
  
@@ -2290,7 +3996,7 @@ index 071e5fc89..e84c74b6f 100644
 -
 -    move-result-object p0
 -
--    const-string/jumbo v0, "wifi_ap_smart_priority_enable"
+-    const-string v0, "wifi_ap_smart_priority_enable"
 -
 -    invoke-static {p0, v0, p1}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 -
@@ -2307,6 +4013,3 @@ index 071e5fc89..e84c74b6f 100644
  .method public static setWiFiEnabledWithAutoRestoreDB(Landroid/content/Context;Z)V
      .locals 8
  
--- 
-2.53.0
-

@@ -1,20 +1,12 @@
-From d650ecd11fdd97d82f6ed9efda09268bf94015e6 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sat, 30 Aug 2025 16:15:16 +0200
-Subject: [PATCH] Add side fingerprint sensor support
-
+Subject: [PATCH] Rebased for One UI 9
 ---
- .../hardware/fingerprint/FingerprintManager.smali  |  2 +-
- .../fingerprint/HidlFingerprintSensorConfig.smali  | 14 +++++---------
- .../SemFingerprintManager$Characteristics.smali    |  2 +-
- .../com/samsung/android/rune/InputRune.smali       |  4 ++--
- 4 files changed, 9 insertions(+), 13 deletions(-)
-
 diff --git a/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali b/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
-index 1ee678cf..764542ec 100644
+index f945d59..87a31e4 100644
 --- a/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
 +++ b/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
-@@ -1193,7 +1193,7 @@
+@@ -1302,7 +1302,7 @@
  .method public static blacklist semGetSensorPosition()I
      .locals 1
  
@@ -24,10 +16,10 @@ index 1ee678cf..764542ec 100644
      return v0
  .end method
 diff --git a/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali b/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali
-index 6a53a376..8c3835ca 100644
+index 5beffc8..e75b28a 100644
 --- a/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali
 +++ b/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali
-@@ -140,13 +140,13 @@
+@@ -141,13 +141,13 @@
  
      move-result v1
  
@@ -44,9 +36,11 @@ index 6a53a376..8c3835ca 100644
  
      const/4 v2, 0x3
  
-@@ -169,20 +169,16 @@
+@@ -171,13 +171,7 @@
+ 
      goto :goto_0
  
+-    .line 88
      :cond_2
 -    iput-byte v2, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
 -
@@ -55,23 +49,34 @@ index 6a53a376..8c3835ca 100644
 -    :cond_3
      const/4 v0, 0x5
  
-     iput-byte v0, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
- 
+     .line 100
+@@ -186,10 +180,11 @@
      goto :goto_0
  
+     .line 103
 -    :cond_4
 +    :cond_3
      iput-byte p1, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
  
+     .line 106
 +    :cond_4
      :goto_0
      invoke-direct {p0, p1, p1, p1}, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->setSensorLocation(III)V
  
 diff --git a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
-index 43149059..9824b830 100644
+index 23ac24c..84d3959 100644
 --- a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
 +++ b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
-@@ -94,7 +94,7 @@
+@@ -29,7 +29,7 @@
+ 
+ .field public static final whitelist SENSOR_TYPE_ULTRASONIC:I = 0x3
+ 
+-.field private static final blacklist mConfig:Ljava/lang/String; = "google_touch_display_ultrasonic"
++.field private static final blacklist mConfig:Ljava/lang/String; = "google_touch_side,settings=3"
+ 
+ 
+ # instance fields
+@@ -99,7 +99,7 @@
  .method public whitelist getSensorType()I
      .locals 0
  
@@ -81,27 +86,51 @@ index 43149059..9824b830 100644
      return p0
  .end method
 diff --git a/smali_classes6/com/samsung/android/rune/InputRune.smali b/smali_classes6/com/samsung/android/rune/InputRune.smali
-index c080ce4b..7fece207 100644
+index 3a578f5..13f8373 100644
 --- a/smali_classes6/com/samsung/android/rune/InputRune.smali
 +++ b/smali_classes6/com/samsung/android/rune/InputRune.smali
-@@ -649,7 +649,7 @@
+@@ -358,13 +358,13 @@
  
-     sput-boolean v1, Lcom/samsung/android/rune/InputRune;->PWM_SKT_PHONE_RELAX_MODE:Z
+ .field public static final blacklist PWM_SUPPORT_BIXBY_TOUCH_CHN:Z
  
--    sput-boolean v0, Lcom/samsung/android/rune/InputRune;->PWM_FINGERPRINT_SIDE_TOUCH:Z
-+    sput-boolean v4, Lcom/samsung/android/rune/InputRune;->PWM_FINGERPRINT_SIDE_TOUCH:Z
+-.field public static final blacklist PWM_SUPPORT_DESKTOP_WINDOWING_MODE:Z = true
++.field public static final blacklist PWM_SUPPORT_DESKTOP_WINDOWING_MODE:Z = false
  
+ .field public static final blacklist PWM_SUPPORT_DICTATION_SAMSUNG_KEYBOARD:Z = true
+ 
+ .field public static final blacklist PWM_SUPPORT_DOWNLOADABLE_RESERVE_BATTERY_MODE:Z = false
+ 
+-.field public static final blacklist PWM_SUPPORT_EMBEDDED_SIM:Z = true
++.field public static final blacklist PWM_SUPPORT_EMBEDDED_SIM:Z = false
+ 
+ .field public static blacklist PWM_SUPPORT_HSUM:Z = false
+ 
+@@ -684,9 +684,7 @@
+ 
+     invoke-virtual {v8, v7}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+ 
+-    move-result v7
+-
+-    sput-boolean v7, Lcom/samsung/android/rune/InputRune;->PWM_DEVICE_SHUTDOWN_VOLUP_POWER_CHN:Z
++    sput-boolean v2, Lcom/samsung/android/rune/InputRune;->PWM_DEVICE_SHUTDOWN_VOLUP_POWER_CHN:Z
+ 
+     .line 462
+     sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_VOLUP_POWER:Z
+@@ -730,7 +728,7 @@
+     sput-boolean v3, Lcom/samsung/android/rune/InputRune;->PWM_SKT_PHONE_RELAX_MODE:Z
+ 
+     .line 573
+-    sput-boolean v2, Lcom/samsung/android/rune/InputRune;->PWM_FINGERPRINT_SIDE_TOUCH:Z
++    sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_FINGERPRINT_SIDE_TOUCH:Z
+ 
+     .line 584
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+@@ -879,7 +877,7 @@
+     sput-boolean v0, Lcom/samsung/android/rune/InputRune;->PWM_QUICK_LAUNCH_CAMERA:Z
  
-@@ -773,7 +773,7 @@
+     .line 715
+-    sput-boolean v2, Lcom/samsung/android/rune/InputRune;->PWM_SKIP_TOO_FAST_DOUBLE_PRESS:Z
++    sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_SKIP_TOO_FAST_DOUBLE_PRESS:Z
  
-     sput-boolean v1, Lcom/samsung/android/rune/InputRune;->PWM_QUICK_LAUNCH_CAMERA:Z
- 
--    sput-boolean v0, Lcom/samsung/android/rune/InputRune;->PWM_SKIP_TOO_FAST_DOUBLE_PRESS:Z
-+    sput-boolean v4, Lcom/samsung/android/rune/InputRune;->PWM_SKIP_TOO_FAST_DOUBLE_PRESS:Z
- 
-     sput-boolean v0, Lcom/samsung/android/rune/InputRune;->KNOX_CAPTURE_XCOVER_OR_TOP_KEY:Z
- 
--- 
-2.51.0
-
+     .line 773
+     sput-boolean v1, Lcom/samsung/android/rune/InputRune;->SYSPERF_INPUT_CMD_SUPPORT:Z

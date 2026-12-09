@@ -1,57 +1,185 @@
-From 593ca190c98657a043dc0b4de97c26a89235de49 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sat, 11 Oct 2025 02:07:54 +0200
-Subject: [PATCH] Remove brightness threshold values
-
+Subject: [PATCH] Rebased for One UI 9
 ---
- .../android/hardware/display/RefreshRateConfig.smali | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
 diff --git a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-index 7d9182d5..c4340ef7 100644
+index 8bad0cb..598779f 100644
 --- a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
 +++ b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-@@ -386,7 +386,7 @@
+@@ -137,7 +137,7 @@
+ .end method
  
-     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ .method public static blacklist dumpProductFeature(Ljava/io/PrintWriter;Ljava/lang/String;Z)V
+-    .locals 2
++    .locals 3
  
--    const-string v0, "SEAMLESS_BRT: 84,85"
-+    const-string v0, "SEAMLESS_BRT: "
+     .line 307
+     new-instance v0, Ljava/lang/StringBuilder;
+@@ -203,7 +203,7 @@
+     if-eqz p2, :cond_1
  
-     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     .line 314
+-    const-string v1, "3"
++    const-string v1, "2"
  
-@@ -441,7 +441,7 @@
+     goto :goto_0
  
-     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@@ -237,81 +237,98 @@
+     if-eqz p2, :cond_2
  
--    const-string v0, "SEAMLESS_LUX: 200,1500"
-+    const-string v0, "SEAMLESS_LUX: "
+     .line 317
+-    const-string p2, "24,10,30,48,60,80,120"
++    const-string v2, "60,120"
  
-     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     goto :goto_1
  
-@@ -584,7 +584,7 @@
+     :cond_2
+-    move-object p2, v1
++    move-object v2, v1
+ 
+     .line 318
+     :goto_1
+-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    move-result-object p2
++    move-result-object v0
+ 
+     .line 316
+-    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
++    invoke-virtual {p0, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+ 
+     .line 319
+-    new-instance p2, Ljava/lang/StringBuilder;
++    new-instance v0, Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    const-string v0, "HFR_SUPPORTED_REFRESH_RATE_NS: "
++    const-string v2, "HFR_SUPPORTED_REFRESH_RATE_NS: "
+ 
+-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     .line 321
+-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    move-result-object p2
++    move-result-object v0
+ 
+     .line 319
+-    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
++    invoke-virtual {p0, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+ 
+     .line 322
+-    new-instance p2, Ljava/lang/StringBuilder;
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v2, "SEAMLESS_BRT: "
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
++    if-eqz p2, :cond_3
+ 
+-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    .line 323
++    const-string v2, "84,84"
+ 
+-    const-string v0, "SEAMLESS_BRT: "
++    goto :goto_2
+ 
+-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :cond_3
++    move-object v2, v1
+ 
+     .line 324
+-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :goto_2
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    move-result-object p2
++    move-result-object v0
+ 
+     .line 322
+-    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
++    invoke-virtual {p0, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+ 
+     .line 325
+-    new-instance p2, Ljava/lang/StringBuilder;
++    new-instance v0, Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     const-string p1, "SEAMLESS_LUX: "
+ 
+-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    if-eqz p2, :cond_4
++
++    .line 326
++    const-string v1, "200,3500"
+ 
+     .line 327
+-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :cond_4
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+     move-result-object p1
+ 
+@@ -520,7 +537,7 @@
  .end method
  
  .method public static blacklist getMainInstance()Lcom/samsung/android/hardware/display/RefreshRateConfig;
--    .locals 5
-+    .locals 4
+-    .locals 4
++    .locals 5
  
+     .line 107
      sget-object v0, Lcom/samsung/android/hardware/display/RefreshRateConfig;->sInstance:Lcom/samsung/android/hardware/display/RefreshRateConfig;
- 
-@@ -596,11 +596,9 @@
+@@ -534,13 +551,17 @@
  
      const-string/jumbo v2, "persist.dm.passive.ambient_brightness"
  
--    const-string v3, "84,85"
--
--    const-string v4, "200,1500"
+-    const-string v3, ""
++    const-string v3, "84,84"
+ 
+-    invoke-direct {v0, v3, v3, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    const-string v4, "200,3500"
++
++    invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    const-string v1, "3"
++    const-string v1, "2"
+ 
+-    const-string v2, "24,10,30,48,60,80,120"
++    const-string v2, "60,120"
++
 +    const-string v3, ""
  
--    invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-+    invoke-direct {v0, v3, v3, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+     invoke-static {v1, v2, v3, v0}, Lcom/samsung/android/hardware/display/RefreshRateConfig;->createRefreshRateConfig(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;)Lcom/samsung/android/hardware/display/RefreshRateConfig;
  
-     const-string v1, "2"
- 
--- 
-2.51.0
-

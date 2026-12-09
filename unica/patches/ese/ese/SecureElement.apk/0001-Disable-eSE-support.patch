@@ -1,48 +1,49 @@
-From 5190f7e8b485764a26118956ea30174eb1a33e25 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Mon, 10 Nov 2025 15:11:33 +0100
-Subject: [PATCH] Disable eSE support
-
+Subject: [PATCH] Disable eSE support (One UI 9)
 ---
- .../android/se/internal/UtilExtension.smali   | 39 +++++++------------
- 1 file changed, 15 insertions(+), 24 deletions(-)
-
 diff --git a/smali/com/android/se/internal/UtilExtension.smali b/smali/com/android/se/internal/UtilExtension.smali
-index 8b4a4c9..ebcd36e 100644
+index eb6eff6..8f5b37a 100644
 --- a/smali/com/android/se/internal/UtilExtension.smali
 +++ b/smali/com/android/se/internal/UtilExtension.smali
-@@ -31,15 +31,7 @@
+@@ -31,19 +31,11 @@
  
-     sput-object v1, Lcom/android/se/internal/UtilExtension;->DUMP_ID:[B
+     sput-object v0, Lcom/android/se/internal/UtilExtension;->DUMP_ID:[B
  
--    const-string v1, "JCOP6.2U"
+-    .line 53
+-    const-string v0, "UT8.2U"
 -
--    invoke-virtual {v1}, Ljava/lang/String;->isBlank()Z
+-    invoke-virtual {v0}, Ljava/lang/String;->isBlank()Z
 -
--    move-result v1
+-    move-result v0
 -
--    xor-int/lit8 v1, v1, 0x1
--
--    sput-boolean v1, Lcom/android/se/internal/UtilExtension;->mSupportEseHal:Z
-+    sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mSupportEseHal:Z
+-    xor-int/lit8 v0, v0, 0x1
++    const/4 v0, 0x0
  
++    .line 53
+     sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mSupportEseHal:Z
+ 
+-    const/4 v0, 0x0
+-
+     .line 55
      sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mEsimEnabled:Z
  
-@@ -830,11 +822,11 @@
- 
+@@ -860,12 +852,12 @@
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
--    const-string v3, "eSE_COS: JCOP6.2U"
+     .line 81
+-    const-string v3, "eSE_COS: UT8.2U"
 +    const-string v3, "eSE_COS: "
  
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
--    const-string v3, "eSE_Vendor: NXP"
+     .line 82
+-    const-string v3, "eSE_Vendor: GEMALTO"
 +    const-string v3, "eSE_Vendor: "
  
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -854,14 +846,13 @@
+@@ -887,14 +879,13 @@
  
      move-result v2
  
@@ -58,8 +59,8 @@ index 8b4a4c9..ebcd36e 100644
 +    :cond_1
      move v2, v1
  
-     :goto_0
-@@ -893,7 +884,7 @@
+     .line 95
+@@ -929,7 +920,7 @@
  
      move-result v5
  
@@ -68,7 +69,7 @@ index 8b4a4c9..ebcd36e 100644
  
      const-string v5, "JP"
  
-@@ -901,16 +892,16 @@
+@@ -937,16 +928,16 @@
  
      move-result v5
  
@@ -88,7 +89,7 @@ index 8b4a4c9..ebcd36e 100644
      :goto_1
      move v5, v4
  
-@@ -947,16 +938,16 @@
+@@ -981,17 +972,17 @@
  
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
@@ -105,20 +106,18 @@ index 8b4a4c9..ebcd36e 100644
 +    :cond_4
      move v1, v4
  
+     .line 102
 -    :cond_6
 +    :cond_5
      new-instance p0, Ljava/lang/StringBuilder;
  
-     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
-@@ -999,7 +990,7 @@
+     const-string v2, "support eSE on SecureElementService: "
+@@ -1028,7 +1019,7 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    const-string v1, ", eSE_COS: UT8.2U"
++    const-string v1, ", eSE_COS: "
  
      invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
--    const-string v1, "JCOP6.2U"
-+    const-string v1, ""
- 
-     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
- 
--- 
-2.51.2
-

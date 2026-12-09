@@ -651,7 +651,8 @@ if $SOURCE_LCD_SUPPORT_MDNIE_HW && [[ "$SOURCE_LCD_CONFIG_COLOR_WEAKNESS_SOLUTIO
 
         APPLY_PATCH "system" "system/framework/framework.jar" \
             "$MODPATH/mdnie/hw/framework.jar/0001-Disable-HW-mDNIe.patch"
-        if [[ "$TARGET_LCD_CONFIG_COLOR_WEAKNESS_SOLUTION" == "0" ]]; then
+        if [[ "$TARGET_LCD_CONFIG_COLOR_WEAKNESS_SOLUTION" == "0" ]] && \
+                grep -q "const/4 v0, 0x1" "$APKTOOL_DIR/system/framework/framework.jar/smali_classes4/android/view/accessibility/A11yRune.smali"; then
             APPLY_PATCH "system" "system/framework/framework.jar" \
                 "$MODPATH/mdnie/hw/framework.jar/0002-Disable-A11Y_COLOR_BOOL_SUPPORT_DMC_COLORWEAKNESS.patch"
         fi
@@ -829,7 +830,7 @@ if $SOURCE_WLAN_SUPPORT_80211AX; then
         else
             if ! $TARGET_WLAN_SUPPORT_80211AX_6GHZ; then
                 # TODO handle this condition
-                LOG_MISSING_PATCHES "SOURCE_WLAN_SUPPORT_80211AX_6GHZ" "TARGET_WLAN_SUPPORT_80211AX_6GHZ"
+                LOGW "Missing SPF patches for condition (SOURCE_WLAN_SUPPORT_80211AX_6GHZ: [$SOURCE_WLAN_SUPPORT_80211AX_6GHZ], TARGET_WLAN_SUPPORT_80211AX_6GHZ: [$TARGET_WLAN_SUPPORT_80211AX_6GHZ])"
             fi
         fi
     else

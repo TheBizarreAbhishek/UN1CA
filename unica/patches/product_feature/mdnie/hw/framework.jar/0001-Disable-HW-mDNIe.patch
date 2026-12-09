@@ -1,17 +1,12 @@
-From acb5eda4a62e35219857e1165259c74d9c2a8db1 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sat, 30 Aug 2025 15:31:51 +0200
-Subject: [PATCH] Disable HW mDNIe
-
+Subject: [PATCH] Rebased for One UI 9
 ---
- .../android/view/accessibility/A11yRune.smali | 57 ++++++++-----------
- 1 file changed, 24 insertions(+), 33 deletions(-)
-
 diff --git a/smali_classes4/android/view/accessibility/A11yRune.smali b/smali_classes4/android/view/accessibility/A11yRune.smali
-index 8f3a8d28..e59783dd 100644
+index 86d5f92..99ee462 100644
 --- a/smali_classes4/android/view/accessibility/A11yRune.smali
 +++ b/smali_classes4/android/view/accessibility/A11yRune.smali
-@@ -18,7 +18,7 @@
+@@ -20,7 +20,7 @@
  
  .field public static final blacklist A11Y_COLOR_BOOL_SUPPORT_DMC_COLORWEAKNESS:Z
  
@@ -20,17 +15,18 @@ index 8f3a8d28..e59783dd 100644
  
  .field public static final blacklist A11Y_COLOR_BOOL_SUPPORT_MDNIE_SW:Z = false
  
-@@ -159,60 +159,51 @@
+@@ -173,64 +173,55 @@
  
      sput v0, Landroid/view/accessibility/A11yRune;->FIRST_API_LEVEL:I
  
 -    const/4 v1, 0x0
--
++    const/4 v0, 0x1
+ 
+     .line 133
 -    sput-boolean v1, Landroid/view/accessibility/A11yRune;->A11Y_COLOR_BOOL_SUPPORT_DMC_COLORWEAKNESS:Z
 -
 -    const/16 v2, 0x23
-+    const/4 v0, 0x1
- 
+-
 -    const/4 v3, 0x1
 +    sput-boolean v0, Landroid/view/accessibility/A11yRune;->A11Y_COLOR_BOOL_SUPPORT_DMC_COLORWEAKNESS:Z
  
@@ -44,10 +40,12 @@ index 8f3a8d28..e59783dd 100644
 -    move v0, v1
 +    const/4 v1, 0x0
  
+     .line 156
 -    :goto_0
 -    sput-boolean v0, Landroid/view/accessibility/A11yRune;->A11Y_COLOR_BOOL_SUPPORT_COLOR_FILTER_MDNIE_HW:Z
 +    sput-boolean v1, Landroid/view/accessibility/A11yRune;->A11Y_COLOR_BOOL_SUPPORT_COLOR_FILTER_MDNIE_HW:Z
  
+     .line 185
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
  
 -    move-result-object v0
@@ -65,6 +63,7 @@ index 8f3a8d28..e59783dd 100644
 -    if-eqz v0, :cond_1
 +    if-eqz v2, :cond_0
  
+     .line 186
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
  
 -    move-result-object v0
@@ -102,8 +101,5 @@ index 8f3a8d28..e59783dd 100644
 +    :goto_0
 +    sput-boolean v0, Landroid/view/accessibility/A11yRune;->A11Y_COMMON_BOOL_SUPPORT_LARGE_COVER_SCREEN_FLIP:Z
  
+     .line 236
      const-string v0, "content://com.samsung.accessibility.provider/a11ysettings"
- 
--- 
-2.51.0
-
