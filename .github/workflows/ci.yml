@@ -133,13 +133,21 @@ jobs:
       - name: Build dependencies
         run: ./scripts/build_dependencies.sh
 
-      - name: Download stock firmwares
+      - name: Download source firmware
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 90
+          max_attempts: 3
+          retry_on: error
+          command: ./scripts/download_fw.sh --ignore-target
+
+      - name: Download target firmware
         uses: nick-fields/retry@v4
         with:
           timeout_minutes: 60
           max_attempts: 3
           retry_on: error
-          command: ./scripts/download_fw.sh
+          command: ./scripts/download_fw.sh --ignore-source
 
       - name: Extract stock firmwares
         run: ./scripts/extract_fw.sh
