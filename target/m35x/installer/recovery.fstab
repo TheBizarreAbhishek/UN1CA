@@ -1,0 +1,20 @@
+#<src>                                    <mnt_point>    <type>    <mnt_flags and options>    <fs_mgr_flags>
+system	/system	erofs	ro	avb=vbmeta,logical,first_stage_mount
+system	/system	f2fs	ro	avb=vbmeta,logical,first_stage_mount
+system	/system	ext4	ro	avb=vbmeta,logical,first_stage_mount
+vendor	/vendor	erofs	ro	avb,logical,first_stage_mount
+product	/product	erofs	ro	avb,logical,first_stage_mount
+odm	/odm	erofs	ro	avb,logical,first_stage_mount
+system_dlkm	/system_dlkm	erofs	ro	avb,logical,first_stage_mount
+vendor_dlkm	/vendor_dlkm	erofs	ro	avb,logical,first_stage_mount
+/dev/block/by-name/boot        /boot           emmc        defaults                  recoveryonly
+/dev/block/by-name/init_boot   /init_boot      emmc        defaults                  recoveryonly
+/dev/block/by-name/vendor_boot /vendor_boot    emmc        defaults                  recoveryonly
+/dev/block/by-name/dtbo        /dtbo           emmc        defaults                  recoveryonly
+/dev/block/by-name/recovery    /recovery       emmc        defaults                  recoveryonly
+/dev/block/by-name/metadata    /metadata       ext4        defaults                  first_stage_mount,formattable,check
+/dev/block/by-name/userdata    /data           f2fs        defaults                  recoveryonly
+/dev/block/by-name/cache       /cache          ext4        defaults                  recoveryonly
+/dev/block/by-name/vbmeta      /vbmeta         emmc        defaults                  recoveryonly
+/dev/block/by-name/vbmeta_system /vbmeta_system emmc       defaults                  recoveryonly
+/dev/block/by-name/vbmeta_samsung /vbmeta_samsung emmc     defaults                  recoveryonly

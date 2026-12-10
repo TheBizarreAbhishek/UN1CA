@@ -13,10 +13,12 @@ if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
     APPLY_PATCH "system" "system/framework/framework.jar" \
         "$MODPATH/kmxai/framework.jar/0001-Nuke-Knox-Matrix-AI-Privacy.patch"
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_BLOCKCHAIN_SERVICE" --delete
-    SMALI_PATCH "system" "system/framework/framework.jar" \
-        "smali_classes6/com/samsung/android/ProductPackagesRune.smali" "replaceall" \
-        "SERVICE_SAMSUNG_BLOCKCHAIN:Z = true" \
-        "SERVICE_SAMSUNG_BLOCKCHAIN:Z = false"
+    if grep -q "SERVICE_SAMSUNG_BLOCKCHAIN:Z = true" "$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/com/samsung/android/ProductPackagesRune.smali"; then
+        SMALI_PATCH "system" "system/framework/framework.jar" \
+            "smali_classes6/com/samsung/android/ProductPackagesRune.smali" "replaceall" \
+            "SERVICE_SAMSUNG_BLOCKCHAIN:Z = true" \
+            "SERVICE_SAMSUNG_BLOCKCHAIN:Z = false"
+    fi
     if [[ "$TARGET_SECURITY_CONFIG_ESE_CHIP_VENDOR" == "none" ]] && [[ "$TARGET_SECURITY_CONFIG_ESE_COS_NAME" == "none" ]]; then
         APPLY_PATCH "system" "system/framework/services.jar" \
             "$MODPATH/ese+blockchain/services.jar/0001-Nuke-BlockchainTZService.patch"

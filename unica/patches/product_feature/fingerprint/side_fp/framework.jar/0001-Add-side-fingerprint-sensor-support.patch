@@ -36,11 +36,10 @@ index 5beffc8..e75b28a 100644
  
      const/4 v2, 0x3
  
-@@ -171,13 +171,7 @@
+@@ -171,11 +171,6 @@
  
      goto :goto_0
  
--    .line 88
      :cond_2
 -    iput-byte v2, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
 -
@@ -49,16 +48,13 @@ index 5beffc8..e75b28a 100644
 -    :cond_3
      const/4 v0, 0x5
  
-     .line 100
-@@ -186,10 +180,11 @@
+@@ -186,8 +180,9 @@
      goto :goto_0
  
-     .line 103
 -    :cond_4
 +    :cond_3
      iput-byte p1, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
  
-     .line 106
 +    :cond_4
      :goto_0
      invoke-direct {p0, p1, p1, p1}, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->setSensorLocation(III)V
@@ -67,15 +63,6 @@ diff --git a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintMa
 index 23ac24c..84d3959 100644
 --- a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
 +++ b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
-@@ -29,7 +29,7 @@
- 
- .field public static final whitelist SENSOR_TYPE_ULTRASONIC:I = 0x3
- 
--.field private static final blacklist mConfig:Ljava/lang/String; = "google_touch_display_ultrasonic"
-+.field private static final blacklist mConfig:Ljava/lang/String; = "google_touch_side,settings=3"
- 
- 
- # instance fields
 @@ -99,7 +99,7 @@
  .method public whitelist getSensorType()I
      .locals 0
@@ -105,7 +92,7 @@ index 3a578f5..13f8373 100644
  
  .field public static blacklist PWM_SUPPORT_HSUM:Z = false
  
-@@ -684,9 +684,7 @@
+@@ -684,8 +684,6 @@
  
      invoke-virtual {v8, v7}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
  
@@ -114,23 +101,18 @@ index 3a578f5..13f8373 100644
 -    sput-boolean v7, Lcom/samsung/android/rune/InputRune;->PWM_DEVICE_SHUTDOWN_VOLUP_POWER_CHN:Z
 +    sput-boolean v2, Lcom/samsung/android/rune/InputRune;->PWM_DEVICE_SHUTDOWN_VOLUP_POWER_CHN:Z
  
-     .line 462
      sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_VOLUP_POWER:Z
-@@ -730,7 +728,7 @@
+@@ -730,5 +728,5 @@
      sput-boolean v3, Lcom/samsung/android/rune/InputRune;->PWM_SKT_PHONE_RELAX_MODE:Z
  
-     .line 573
 -    sput-boolean v2, Lcom/samsung/android/rune/InputRune;->PWM_FINGERPRINT_SIDE_TOUCH:Z
 +    sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_FINGERPRINT_SIDE_TOUCH:Z
  
-     .line 584
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
-@@ -879,7 +877,7 @@
+@@ -879,5 +877,5 @@
      sput-boolean v0, Lcom/samsung/android/rune/InputRune;->PWM_QUICK_LAUNCH_CAMERA:Z
  
-     .line 715
 -    sput-boolean v2, Lcom/samsung/android/rune/InputRune;->PWM_SKIP_TOO_FAST_DOUBLE_PRESS:Z
 +    sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_SKIP_TOO_FAST_DOUBLE_PRESS:Z
  
-     .line 773
      sput-boolean v1, Lcom/samsung/android/rune/InputRune;->SYSPERF_INPUT_CMD_SUPPORT:Z

@@ -6,8 +6,7 @@ diff --git a/smali/com/android/internal/telephony/uicc/UiccController.smali b/sm
 index 1542b53..76730d0 100644
 --- a/smali/com/android/internal/telephony/uicc/UiccController.smali
 +++ b/smali/com/android/internal/telephony/uicc/UiccController.smali
-@@ -6047,7 +6047,7 @@
-     .line 2364
+@@ -6047,6 +6047,6 @@
      const-string v2, "waterproof"
  
 -    const/4 v3, 0x1

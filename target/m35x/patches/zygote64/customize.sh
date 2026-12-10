@@ -1,0 +1,6 @@
+LOG "- Patching vendor and odm for 64-bit only system (zygote64)"
+sed -i "s/^ro.zygote=.*/ro.zygote=zygote64/" "$WORK_DIR/vendor/build.prop"
+sed -i "s/^ro.vendor.product.cpu.abilist=.*/ro.vendor.product.cpu.abilist=arm64-v8a/" "$WORK_DIR/vendor/build.prop"
+sed -i "s/^ro.vendor.product.cpu.abilist32=.*/ro.vendor.product.cpu.abilist32=/" "$WORK_DIR/vendor/build.prop"
+sed -i "s/^ro.odm.product.cpu.abilist=.*/ro.odm.product.cpu.abilist=arm64-v8a/" "$WORK_DIR/odm/etc/build.prop"
+sed -i "s/^ro.odm.product.cpu.abilist32=.*/ro.odm.product.cpu.abilist32=/" "$WORK_DIR/odm/etc/build.prop"

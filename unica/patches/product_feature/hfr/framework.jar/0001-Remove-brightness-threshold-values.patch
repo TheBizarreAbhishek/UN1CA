@@ -6,28 +6,25 @@ diff --git a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConf
 index 8bad0cb..598779f 100644
 --- a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
 +++ b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-@@ -137,7 +137,7 @@
+@@ -137,6 +137,6 @@
  .end method
  
  .method public static blacklist dumpProductFeature(Ljava/io/PrintWriter;Ljava/lang/String;Z)V
 -    .locals 2
 +    .locals 3
  
-     .line 307
      new-instance v0, Ljava/lang/StringBuilder;
-@@ -203,7 +203,7 @@
+@@ -203,6 +203,6 @@
      if-eqz p2, :cond_1
  
-     .line 314
 -    const-string v1, "3"
 +    const-string v1, "2"
  
      goto :goto_0
  
-@@ -237,81 +237,98 @@
+@@ -237,70 +237,85 @@
      if-eqz p2, :cond_2
  
-     .line 317
 -    const-string p2, "24,10,30,48,60,80,120"
 +    const-string v2, "60,120"
  
@@ -37,7 +34,6 @@ index 8bad0cb..598779f 100644
 -    move-object p2, v1
 +    move-object v2, v1
  
-     .line 318
      :goto_1
 -    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -47,11 +43,9 @@ index 8bad0cb..598779f 100644
 -    move-result-object p2
 +    move-result-object v0
  
-     .line 316
 -    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 +    invoke-virtual {p0, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
  
-     .line 319
 -    new-instance p2, Ljava/lang/StringBuilder;
 +    new-instance v0, Ljava/lang/StringBuilder;
  
@@ -67,7 +61,6 @@ index 8bad0cb..598779f 100644
 -    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
-     .line 321
 -    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
@@ -77,11 +70,9 @@ index 8bad0cb..598779f 100644
 -    move-result-object p2
 +    move-result-object v0
  
-     .line 319
 -    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 +    invoke-virtual {p0, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
  
-     .line 322
 -    new-instance p2, Ljava/lang/StringBuilder;
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
@@ -97,7 +88,6 @@ index 8bad0cb..598779f 100644
 +    if-eqz p2, :cond_3
  
 -    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+    .line 323
 +    const-string v2, "84,84"
  
 -    const-string v0, "SEAMLESS_BRT: "
@@ -107,7 +97,6 @@ index 8bad0cb..598779f 100644
 +    :cond_3
 +    move-object v2, v1
  
-     .line 324
 -    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +    :goto_2
 +    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -118,11 +107,9 @@ index 8bad0cb..598779f 100644
 -    move-result-object p2
 +    move-result-object v0
  
-     .line 322
 -    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 +    invoke-virtual {p0, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
  
-     .line 325
 -    new-instance p2, Ljava/lang/StringBuilder;
 +    new-instance v0, Ljava/lang/StringBuilder;
  
@@ -139,10 +126,8 @@ index 8bad0cb..598779f 100644
 +
 +    if-eqz p2, :cond_4
 +
-+    .line 326
 +    const-string v1, "200,3500"
  
-     .line 327
 -    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +    :cond_4
 +    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -152,14 +137,13 @@ index 8bad0cb..598779f 100644
  
      move-result-object p1
  
-@@ -520,7 +537,7 @@
+@@ -520,6 +537,6 @@
  .end method
  
  .method public static blacklist getMainInstance()Lcom/samsung/android/hardware/display/RefreshRateConfig;
 -    .locals 4
 +    .locals 5
  
-     .line 107
      sget-object v0, Lcom/samsung/android/hardware/display/RefreshRateConfig;->sInstance:Lcom/samsung/android/hardware/display/RefreshRateConfig;
 @@ -534,13 +551,17 @@
  

@@ -6,11 +6,10 @@ diff --git a/smali/com/android/se/internal/UtilExtension.smali b/smali/com/andro
 index eb6eff6..8f5b37a 100644
 --- a/smali/com/android/se/internal/UtilExtension.smali
 +++ b/smali/com/android/se/internal/UtilExtension.smali
-@@ -31,19 +31,11 @@
+@@ -31,17 +31,9 @@
  
      sput-object v0, Lcom/android/se/internal/UtilExtension;->DUMP_ID:[B
  
--    .line 53
 -    const-string v0, "UT8.2U"
 -
 -    invoke-virtual {v0}, Ljava/lang/String;->isBlank()Z
@@ -20,30 +19,26 @@ index eb6eff6..8f5b37a 100644
 -    xor-int/lit8 v0, v0, 0x1
 +    const/4 v0, 0x0
  
-+    .line 53
      sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mSupportEseHal:Z
  
 -    const/4 v0, 0x0
 -
-     .line 55
      sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mEsimEnabled:Z
  
-@@ -860,12 +852,12 @@
+@@ -860,10 +852,10 @@
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
-     .line 81
 -    const-string v3, "eSE_COS: UT8.2U"
 +    const-string v3, "eSE_COS: "
  
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
-     .line 82
 -    const-string v3, "eSE_Vendor: GEMALTO"
 +    const-string v3, "eSE_Vendor: "
  
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -887,14 +879,13 @@
+@@ -887,13 +879,12 @@
  
      move-result v2
  
@@ -59,7 +54,6 @@ index eb6eff6..8f5b37a 100644
 +    :cond_1
      move v2, v1
  
-     .line 95
 @@ -929,7 +920,7 @@
  
      move-result v5
@@ -89,7 +83,7 @@ index eb6eff6..8f5b37a 100644
      :goto_1
      move v5, v4
  
-@@ -981,17 +972,17 @@
+@@ -981,16 +972,16 @@
  
      invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
@@ -106,7 +100,6 @@ index eb6eff6..8f5b37a 100644
 +    :cond_4
      move v1, v4
  
-     .line 102
 -    :cond_6
 +    :cond_5
      new-instance p0, Ljava/lang/StringBuilder;

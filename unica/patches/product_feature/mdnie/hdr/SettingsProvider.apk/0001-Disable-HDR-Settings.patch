@@ -6,14 +6,13 @@ diff --git a/smali/com/android/providers/settings/SecUpgradeController.smali b/s
 index 7a52c7a..1ad7934 100644
 --- a/smali/com/android/providers/settings/SecUpgradeController.smali
 +++ b/smali/com/android/providers/settings/SecUpgradeController.smali
-@@ -1100,21 +1100,8 @@
+@@ -1100,19 +1100,7 @@
  
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
 -    :goto_9
 -    const/4 v7, 0x1
 -
--    .line 2854
 -    const-string v8, "android"
 -
 -    const-string v4, "hdr_effect"
@@ -24,12 +23,11 @@ index 7a52c7a..1ad7934 100644
 -
 -    invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
 -
-     .line 2857
 +    :goto_9
      invoke-static {}, Landroid/os/FactoryTest;->isFactoryBinary()Z
  
      move-result v1
-@@ -9063,11 +9050,11 @@
+@@ -9063,10 +9050,10 @@
  
      move-result-object v1
  
@@ -41,13 +39,11 @@ index 7a52c7a..1ad7934 100644
 -    goto/16 :goto_c
 +    goto/16 :goto_b
  
-     .line 993
      :cond_0
-@@ -9820,61 +9807,26 @@
+@@ -9820,56 +9807,24 @@
      :cond_19
      move-object/from16 v10, v26
  
--    .line 1234
 -    :goto_8
 -    const-string v1, "ead_enabled"
 -
@@ -55,7 +51,6 @@ index 7a52c7a..1ad7934 100644
 -
 -    move-result-object v1
 -
--    .line 1235
 -    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 -
 -    move-result v1
@@ -64,7 +59,6 @@ index 7a52c7a..1ad7934 100644
 -
 -    const/4 v8, 0x1
 -
--    .line 1236
 -    const-string v9, "android"
 -
 -    const-string v5, "ead_enabled"
@@ -82,7 +76,6 @@ index 7a52c7a..1ad7934 100644
 -    :cond_1a
 -    move-object v4, v2
 -
-     .line 1247
 -    :goto_9
 +    :goto_8
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
@@ -103,7 +96,6 @@ index 7a52c7a..1ad7934 100644
 -    if-ne v1, v2, :cond_1b
 +    if-ne v1, v12, :cond_1a
  
-     .line 1248
      const-string v1, "vividness_intensity"
  
 -    invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
@@ -120,7 +112,7 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x1
  
-@@ -9896,33 +9848,33 @@
+@@ -9896,30 +9848,30 @@
  
      const/4 v7, 0x0
  
@@ -131,7 +123,6 @@ index 7a52c7a..1ad7934 100644
 -    move-object v1, v4
 +    invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1257
 -    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
 +    :cond_1a
 +    iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
@@ -145,7 +136,6 @@ index 7a52c7a..1ad7934 100644
 -    if-nez v4, :cond_22
 +    if-nez v1, :cond_21
  
-     .line 1258
 -    const-string v4, "dbsc_consent_tnc_country"
 +    const-string v1, "dbsc_consent_tnc_country"
  
@@ -155,7 +145,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1259
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -167,10 +156,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -9938,19 +9890,19 @@
+@@ -9938,17 +9890,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1263
 -    :cond_1c
 -    const-string v4, "dbsc_consent_tnc_agree_value"
 +    :cond_1b
@@ -182,7 +170,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1264
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -194,10 +181,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -9966,19 +9918,19 @@
+@@ -9966,17 +9918,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1268
 -    :cond_1d
 -    const-string v4, "dbsc_consent_tnc_agree_date"
 +    :cond_1c
@@ -209,7 +195,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1269
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -221,10 +206,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -9994,19 +9946,19 @@
+@@ -9994,17 +9946,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1273
 -    :cond_1e
 -    const-string v4, "dbsc_consent_customized_service_agree_value"
 +    :cond_1d
@@ -236,7 +220,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1274
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -248,10 +231,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10022,19 +9974,19 @@
+@@ -10022,17 +9974,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1278
 -    :cond_1f
 -    const-string v4, "dbsc_consent_customized_service_agree_date"
 +    :cond_1e
@@ -263,7 +245,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1279
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -275,10 +256,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10050,19 +10002,19 @@
+@@ -10050,17 +10002,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1283
 -    :cond_20
 -    const-string v4, "dbsc_consent_personal_ad_agree_value"
 +    :cond_1f
@@ -290,7 +270,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1284
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -302,10 +281,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10078,19 +10030,19 @@
+@@ -10078,17 +10030,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1288
 -    :cond_21
 -    const-string v4, "dbsc_consent_personal_ad_agree_date"
 +    :cond_20
@@ -317,7 +295,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1289
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -329,10 +306,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10106,19 +10058,19 @@
+@@ -10106,17 +10058,17 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1304
 -    :cond_22
 +    :cond_21
      const-string v5, "app_shortcuts_command_a"
@@ -343,7 +319,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1305
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -355,7 +330,7 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10129,17 +10081,17 @@
+@@ -10129,16 +10081,16 @@
  
      const/4 v7, 0x0
  
@@ -372,7 +347,6 @@ index 7a52c7a..1ad7934 100644
 +    :cond_22
 +    move-object v4, v2
  
-     .line 1312
 -    :goto_a
 +    :goto_9
      const-string v5, "app_shortcuts_command_b"
@@ -387,10 +361,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10165,7 +10117,7 @@
+@@ -10165,6 +10117,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1320
 -    :cond_24
 +    :cond_23
      const-string v5, "app_shortcuts_command_c"
@@ -405,10 +378,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10191,7 +10143,7 @@
+@@ -10191,6 +10143,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1328
 -    :cond_25
 +    :cond_24
      const-string v5, "app_shortcuts_command_d"
@@ -423,10 +395,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10217,7 +10169,7 @@
+@@ -10217,6 +10169,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1336
 -    :cond_26
 +    :cond_25
      const-string v5, "app_shortcuts_command_e"
@@ -441,10 +412,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10243,7 +10195,7 @@
+@@ -10243,6 +10195,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1342
 -    :cond_27
 +    :cond_26
      const-string v1, "app_shortcuts_command_f"
@@ -459,10 +429,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10271,7 +10223,7 @@
+@@ -10271,6 +10223,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1351
 -    :cond_28
 +    :cond_27
      const-string v5, "app_shortcuts_command_h"
@@ -477,10 +446,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10297,7 +10249,7 @@
+@@ -10297,6 +10249,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1358
 -    :cond_29
 +    :cond_28
      const-string v1, "app_shortcuts_command_i"
@@ -495,10 +463,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10325,7 +10277,7 @@
+@@ -10325,6 +10277,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1365
 -    :cond_2a
 +    :cond_29
      const-string v1, "app_shortcuts_command_j"
@@ -513,10 +480,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10353,7 +10305,7 @@
+@@ -10353,6 +10305,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1373
 -    :cond_2b
 +    :cond_2a
      const-string v5, "app_shortcuts_command_k"
@@ -531,10 +497,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10379,7 +10331,7 @@
+@@ -10379,6 +10331,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1381
 -    :cond_2c
 +    :cond_2b
      const-string v5, "app_shortcuts_command_m"
@@ -549,10 +514,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10405,7 +10357,7 @@
+@@ -10405,6 +10357,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1388
 -    :cond_2d
 +    :cond_2c
      const-string v5, "app_shortcuts_command_p"
@@ -567,10 +531,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10431,7 +10383,7 @@
+@@ -10431,6 +10383,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1395
 -    :cond_2e
 +    :cond_2d
      const-string v1, "app_shortcuts_command_r"
@@ -585,10 +548,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10459,7 +10411,7 @@
+@@ -10459,6 +10411,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1403
 -    :cond_2f
 +    :cond_2e
      const-string v5, "app_shortcuts_command_s"
@@ -603,10 +565,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10485,7 +10437,7 @@
+@@ -10485,6 +10437,6 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1409
 -    :cond_30
 +    :cond_2f
      const-string v1, "app_shortcuts_command_z"
@@ -621,10 +582,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10513,16 +10465,16 @@
+@@ -10513,14 +10465,14 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1417
 -    :cond_31
 +    :cond_30
      const-string v1, "DCM"
@@ -640,10 +600,8 @@ index 7a52c7a..1ad7934 100644
 -    if-eqz v1, :cond_33
 +    if-eqz v1, :cond_32
  
-     .line 1418
      const-string v1, "motion_merged_mute_pause"
-@@ -10534,9 +10486,9 @@
-     .line 1419
+@@ -10534,7 +10486,7 @@
      invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
 -    move-result v5
@@ -652,16 +610,14 @@ index 7a52c7a..1ad7934 100644
 -    if-nez v5, :cond_33
 +    if-nez v2, :cond_32
  
-     .line 1420
      invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->getValue()Ljava/lang/String;
-@@ -10548,20 +10500,20 @@
+@@ -10548,19 +10500,19 @@
  
      move-result v1
  
 -    if-eqz v1, :cond_33
 +    if-eqz v1, :cond_32
  
-     .line 1422
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
  
      move-result-object v1
@@ -679,10 +635,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x1
  
-@@ -10577,18 +10529,18 @@
+@@ -10577,17 +10529,17 @@
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1430
 -    :cond_32
 +    :cond_31
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
@@ -702,7 +657,7 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x1
  
-@@ -10603,29 +10555,29 @@
+@@ -10603,26 +10555,26 @@
  
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
@@ -711,7 +666,6 @@ index 7a52c7a..1ad7934 100644
 +    :cond_32
 +    move-object v2, v4
  
-     .line 1444
      invoke-static {}, Lcom/samsung/android/providers/settings/Utils;->isSupportSearcle()Z
  
 -    move-result v4
@@ -720,7 +674,6 @@ index 7a52c7a..1ad7934 100644
 -    if-eqz v4, :cond_34
 +    if-eqz v1, :cond_33
  
-     .line 1445
 -    const-string v4, "touch_and_hold_to_search"
 +    const-string v1, "touch_and_hold_to_search"
  
@@ -730,7 +683,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1446
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -742,7 +694,7 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v9, 0x1
  
-@@ -10642,20 +10594,20 @@
+@@ -10642,19 +10594,19 @@
  
      invoke-virtual/range {v5 .. v10}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
@@ -753,7 +705,6 @@ index 7a52c7a..1ad7934 100644
 +    :cond_33
      move-object v5, v10
  
-     .line 1455
 -    :goto_b
 -    iget-object v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
 +    :goto_a
@@ -770,10 +721,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v9, 0x1
  
-@@ -10671,29 +10623,29 @@
+@@ -10671,27 +10623,27 @@
      invoke-virtual/range {v5 .. v10}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1467
 -    :cond_35
 -    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
 +    :cond_34
@@ -788,7 +738,6 @@ index 7a52c7a..1ad7934 100644
 -    if-nez v4, :cond_36
 +    if-nez v1, :cond_35
  
-     .line 1468
 -    iget-object v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
 +    iget-object v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
  
@@ -811,10 +760,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10709,28 +10661,28 @@
+@@ -10709,25 +10661,25 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1477
 -    :cond_36
 -    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
 +    :cond_35
@@ -829,7 +777,6 @@ index 7a52c7a..1ad7934 100644
 -    if-nez v5, :cond_37
 +    if-nez v4, :cond_36
  
-     .line 1500
 -    const-string v4, "uplink_latency_optimizer"
 +    const-string v1, "uplink_latency_optimizer"
  
@@ -839,7 +786,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v4
 +    move-result-object v1
  
-     .line 1501
 -    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -851,10 +797,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10746,32 +10698,32 @@
+@@ -10746,29 +10698,29 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1509
 -    :cond_37
 +    :cond_36
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
@@ -874,7 +819,6 @@ index 7a52c7a..1ad7934 100644
 -    if-lt v4, v2, :cond_38
 +    if-lt v1, v12, :cond_37
  
-     .line 1510
 -    const-string v2, "aod_show_lockscreen_wallpaper"
 +    const-string v1, "aod_show_lockscreen_wallpaper"
  
@@ -884,7 +828,6 @@ index 7a52c7a..1ad7934 100644
 -    move-result-object v2
 +    move-result-object v1
  
-     .line 1511
 -    invoke-virtual {v2}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
 +    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
  
@@ -896,7 +839,7 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v8, 0x0
  
-@@ -10784,19 +10736,19 @@
+@@ -10784,17 +10736,17 @@
  
      const/4 v7, 0x0
  
@@ -905,7 +848,6 @@ index 7a52c7a..1ad7934 100644
  
      invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1517
 -    :cond_38
 +    :cond_37
      iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
@@ -918,7 +860,6 @@ index 7a52c7a..1ad7934 100644
 -    if-nez v0, :cond_3a
 +    if-nez v0, :cond_39
  
-     .line 1518
      const-string v0, "flex_mode_panel_enabled"
 @@ -10810,7 +10762,7 @@
  
@@ -929,10 +870,9 @@ index 7a52c7a..1ad7934 100644
  
      const/4 v7, 0x1
  
-@@ -10826,7 +10778,7 @@
+@@ -10826,6 +10778,6 @@
      invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
  
-     .line 1528
 -    :cond_39
 +    :cond_38
      const-string v0, "flex_mode_scroll_wheel_pos"

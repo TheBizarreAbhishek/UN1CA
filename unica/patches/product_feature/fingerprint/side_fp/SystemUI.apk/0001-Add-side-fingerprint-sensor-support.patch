@@ -5394,24 +5394,6 @@ index d6269ac..de5fccf 100644
  
      :pswitch_data_0
      .packed-switch 0x1
-@@ -3686,7 +3209,7 @@
- .method public final updateLayoutMargins()V
-     .locals 1
- 
--    .line 329
-+    .line 272
-     invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getResources()Landroid/content/res/Resources;
- 
-     move-result-object v0
-@@ -3705,7 +3228,7 @@
- 
-     move-result v0
- 
--    .line 330
-+    .line 273
-     invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardSecSecurityContainerController;->updateLayoutMargins(I)V
- 
-     return-void
 @@ -3913,97 +3436,66 @@
  
      move-result v1

@@ -3963,15 +3963,6 @@ index fa9d5c0..aed5382 100644
  .method public static getFingerprintUnlockEnabled(Lcom/android/internal/widget/LockPatternUtils;I)Z
      .locals 1
  
-@@ -451,7 +387,7 @@
-     :cond_1
-     new-instance v1, Ljava/lang/StringBuilder;
- 
--    const-string v2, "isNotAvailableFingerprintWithMobileKeyboard : config = google_touch_display_ultrasonic context = "
-+    const-string v2, "isNotAvailableFingerprintWithMobileKeyboard : config = google_touch_side,settings=3 context = "
- 
-     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
- 
 @@ -480,46 +416,52 @@
      return-void
  .end method
@@ -4156,14 +4147,13 @@ index fa9d5c0..aed5382 100644
  .method public static setStayOnLockScreen(Landroid/content/Context;IZ)V
      .locals 1
  
-@@ -739,7 +586,7 @@
+@@ -739,6 +586,6 @@
  .method public static showSensorErrorDialog(Landroid/app/Activity;Ljava/lang/String;)V
      .locals 2
  
 -    const v0, 0x7f152b6e
 +    const v0, 0x7f152b6f
  
-     .line 114
      invoke-virtual {p0, v0}, Landroid/app/Activity;->getString(I)Ljava/lang/String;
 @@ -768,7 +615,7 @@
      return-void

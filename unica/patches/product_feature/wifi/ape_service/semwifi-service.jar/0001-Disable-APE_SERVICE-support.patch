@@ -2240,7 +2240,7 @@ index ed52642..969671b 100644
 +    :cond_4
 +    invoke-virtual {v5}, Lcom/samsung/android/server/wifi/SemFrameworkFacade;->isFactoryBinary()Z
  
--    const-string v0, "15"
+-    const-string v0, "0"
 +    move-result v2
  
 -    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I

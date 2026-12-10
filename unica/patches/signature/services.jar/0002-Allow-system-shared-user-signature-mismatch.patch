@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Date: Thu, 10 Dec 2026 18:36:00 +0530
+Subject: [PATCH] Allow system shared user signature mismatch
+
+---
+ smali_classes2/com/android/server/pm/ReconcilePackageUtils.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali_classes2/com/android/server/pm/ReconcilePackageUtils.smali b/smali_classes2/com/android/server/pm/ReconcilePackageUtils.smali
+--- a/smali_classes2/com/android/server/pm/ReconcilePackageUtils.smali
++++ b/smali_classes2/com/android/server/pm/ReconcilePackageUtils.smali
+@@ -1028,7 +1028,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_1e
++    goto :cond_1e
+ 
+     const-string/jumbo v0, "ro.product.first_api_level"
+ 

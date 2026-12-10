@@ -1,0 +1,4 @@
+id=zygote64
+name=64-bit only zygote & ABI
+author=UN1CA
+description=Force zygote64 and arm64-v8a only ABI for One UI 9 system

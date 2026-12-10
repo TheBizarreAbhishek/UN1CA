@@ -514,15 +514,6 @@ index b511fe5..10361fc 100644
  
  .field public final mFoldStateListener:Lcom/samsung/android/hardware/display/SemMdnieManagerService$2;
  
-@@ -193,7 +181,7 @@
- 
-     iput-object v3, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->afterimageCompensation:Lcom/samsung/android/hardware/display/AfterimageCompensationService;
- 
--    const-string v4, "65303"
-+    const-string v4, "37905"
- 
-     invoke-static {v4}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
- 
 @@ -239,8 +227,6 @@
  
      iput-boolean v5, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mNightModeBlock:Z

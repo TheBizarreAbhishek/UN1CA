@@ -24,14 +24,12 @@ index 0532397..c71d683 100644
  
  .field public static final blacklist SEC_AUDIO_DIRECT_POWER:Z = false
  
-@@ -478,7 +478,7 @@
+@@ -478,5 +478,5 @@
      sput-boolean v0, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_PERMISSION_UPDATE_DELAY_FOR_SEP_LITE:Z
  
-     .line 83
 -    sput-boolean v2, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_ACH_RINGTONE:Z
 +    sput-boolean v1, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_ACH_RINGTONE:Z
  
-     .line 91
      sput-boolean v1, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_EXTRA_RINGTONES_ALGERIA:Z
 diff --git a/smali_classes6/com/samsung/android/vibrator/VibRune.smali b/smali_classes6/com/samsung/android/vibrator/VibRune.smali
 index 29f794d..3fdd1ac 100644
