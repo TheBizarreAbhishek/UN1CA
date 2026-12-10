@@ -1,17 +1,27 @@
---- a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali	2026-12-10 17:36:22.895867421 +0000
-+++ b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali	2026-12-10 17:36:22.902867429 +0000
-@@ -400,6 +400,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Date: Fri, 11 Dec 2026 00:08:00 +0530
+Subject: [PATCH] Apply platform SigningDetails in ScanPackageUtils.applyPolicy before p2 is overwritten
+
+---
+ smali_classes2/com/android/server/pm/ScanPackageUtils.smali | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
+--- a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
++++ b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
+@@ -369,4 +369,14 @@
  
-     if-eqz p1, :cond_d
+     if-eqz p2, :cond_b
  
-+    if-eqz p2, :cond_c
++    invoke-interface {p0}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
 +
-+    invoke-interface {p2}, Lcom/android/server/pm/pkg/AndroidPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
++    move-result-object v3
 +
-+    move-result-object p1
++    invoke-virtual {v3}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
 +
-+    invoke-interface {p0, p1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSigningDetails(Landroid/content/pm/SigningDetails;)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
++    move-result-object v3
 +
-     :cond_c
-     move v1, v2
- 
++    invoke-static {p0, p2, p4, v3}, Lcom/android/server/pm/ScanPackageUtils;->setCustomSignatures(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/pkg/AndroidPackage;[Landroid/content/pm/Signature;[Landroid/content/pm/Signature;)V
++
+     invoke-interface {p2}, Lcom/android/server/pm/pkg/AndroidPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
