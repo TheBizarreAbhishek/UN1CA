@@ -1,0 +1,17 @@
+--- a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali	2026-12-10 17:36:22.895867421 +0000
++++ b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali	2026-12-10 17:36:22.902867429 +0000
+@@ -400,6 +400,14 @@
+ 
+     if-eqz p1, :cond_d
+ 
++    if-eqz p2, :cond_c
++
++    invoke-interface {p2}, Lcom/android/server/pm/pkg/AndroidPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
++
++    move-result-object p1
++
++    invoke-interface {p0, p1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSigningDetails(Landroid/content/pm/SigningDetails;)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
++
+     :cond_c
+     move v1, v2
+ 
