@@ -4057,10 +4057,10 @@ index d6269ac..de5fccf 100644
      check-cast v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
 -    new-instance v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v7, v6}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v7, v6}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v7, v6}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v8, 0x0
  
@@ -4434,12 +4434,12 @@ index d6269ac..de5fccf 100644
      iput-boolean v1, v0, Lcom/android/keyguard/KeyguardSecSecurityContainerController;->mIsDisappearAnimation:Z
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecSecurityContainerController$$ExternalSyntheticLambda3;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecSecurityContainerController$$ExternalSyntheticLambda2;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecSecurityContainerController$$ExternalSyntheticLambda3;
  
      invoke-direct {v2}, Ljava/lang/Object;-><init>()V
  
 -    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecSecurityContainerController$$ExternalSyntheticLambda3;->f$0:Lcom/android/keyguard/KeyguardSecSecurityContainerController;
-+    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecSecurityContainerController$$ExternalSyntheticLambda2;->f$0:Lcom/android/keyguard/KeyguardSecSecurityContainerController;
++    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecSecurityContainerController$$ExternalSyntheticLambda3;->f$0:Lcom/android/keyguard/KeyguardSecSecurityContainerController;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -5685,534 +5685,6 @@ index d6269ac..de5fccf 100644
  
      return-void
  .end method
-diff --git a/b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14.smali
-new file mode 100644
-index 0000000..0c8c3cb
---- /dev/null
-+++ b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14.smali
-@@ -0,0 +1,282 @@
-+.class public final synthetic Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
-+.super Ljava/lang/Object;
-+.source "qb/117602025 af345ac560f0dff6ec4b9f87ede35f94bc6fa819a09c6adb186224de25ee57c1"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# instance fields
-+.field public final synthetic $r8$classId:I
-+
-+.field public synthetic f$0:Ljava/lang/Object;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(I)V
-+    .locals 0
-+
-+    iput p1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->$r8$classId:I
-+
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .locals 10
-+
-+    iget v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->$r8$classId:I
-+
-+    const-string v1, "KeyguardFace"
-+
-+    const/4 v2, 0x0
-+
-+    const/4 v3, 0x2
-+
-+    iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
-+
-+    packed-switch v0, :pswitch_data_0
-+
-+    check-cast p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;
-+
-+    invoke-virtual {p0}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->setEnabled()V
-+
-+    return-void
-+
-+    :pswitch_0
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
-+
-+    iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mDeviceInteractive:Z
-+
-+    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isEnabledWof()Z
-+
-+    move-result v1
-+
-+    if-nez v1, :cond_0
-+
-+    if-nez v0, :cond_0
-+
-+    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isFingerprintOptionEnabled()Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_0
-+
-+    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpm:Landroid/hardware/fingerprint/FingerprintManager;
-+
-+    if-eqz v1, :cond_0
-+
-+    invoke-virtual {v1}, Landroid/hardware/fingerprint/FingerprintManager;->requestSessionOpen()Z
-+
-+    :cond_0
-+    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isUnlockCompleted()Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_1
-+
-+    if-nez v0, :cond_1
-+
-+    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isFaceOptionEnabled()Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_1
-+
-+    iget-object v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceManager:Landroid/hardware/face/FaceManager;
-+
-+    if-eqz v0, :cond_1
-+
-+    iget-object p0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mSelectedUserInteractor:Lcom/android/systemui/user/domain/interactor/SelectedUserInteractor;
-+
-+    invoke-virtual {p0}, Lcom/android/systemui/user/domain/interactor/SelectedUserInteractor;->getSelectedUserId()I
-+
-+    move-result p0
-+
-+    invoke-virtual {v0, p0}, Landroid/hardware/face/FaceManager;->semSessionOpen(I)V
-+
-+    :cond_1
-+    return-void
-+
-+    :pswitch_1
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
-+
-+    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isFaceOptionEnabled()Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_3
-+
-+    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardUpdateMonitor;->isFaceAuthOrDetectionRunning()Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_2
-+
-+    sget-object v0, Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;->FACE_AUTH_STOPPED_SESSION_CLOSE:Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;
-+
-+    invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->stopListeningForFace(Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;)V
-+
-+    :cond_2
-+    invoke-virtual {p0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->setFaceAuthenticated(Z)V
-+
-+    iget-object v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceManager:Landroid/hardware/face/FaceManager;
-+
-+    if-eqz v0, :cond_3
-+
-+    const-string v0, "requestSessionClose()"
-+
-+    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
-+
-+    iget-object v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceManager:Landroid/hardware/face/FaceManager;
-+
-+    iget-object p0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mSelectedUserInteractor:Lcom/android/systemui/user/domain/interactor/SelectedUserInteractor;
-+
-+    invoke-virtual {p0}, Lcom/android/systemui/user/domain/interactor/SelectedUserInteractor;->getSelectedUserId()I
-+
-+    move-result p0
-+
-+    invoke-virtual {v0, p0}, Landroid/hardware/face/FaceManager;->semSessionClose(I)V
-+
-+    :cond_3
-+    return-void
-+
-+    :pswitch_2
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mPowerManager:Landroid/os/PowerManager;
-+
-+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
-+
-+    move-result-wide v0
-+
-+    invoke-virtual {p0, v0, v1, v3, v2}, Landroid/os/PowerManager;->userActivity(JII)V
-+
-+    return-void
-+
-+    :pswitch_3
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    iget-object v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFastUnlockController:Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;
-+
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
-+
-+    const/4 v2, 0x5
-+
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
-+
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
-+
-+    invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
-+
-+    iget-object p0, v0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->executor:Ljava/util/concurrent/ExecutorService;
-+
-+    new-instance v0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController$Task;
-+
-+    const-string v2, "PowerManager#userActivity"
-+
-+    invoke-direct {v0, v1, v2}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController$Task;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-+
-+    invoke-interface {p0, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
-+
-+    return-void
-+
-+    :pswitch_4
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
-+
-+    sget-object v0, Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;->FACE_AUTH_UPDATED_FULL_SCREEN_FACE_WIDGET:Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;
-+
-+    invoke-virtual {p0, v3, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->updateBiometricListeningState(ILcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;)V
-+
-+    return-void
-+
-+    :pswitch_5
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
-+
-+    sget-object v0, Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;->FACE_AUTH_UPDATED_WINDOW_FOCUS_CHANGED:Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;
-+
-+    invoke-virtual {p0, v3, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->updateFaceListeningState(ILcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;)V
-+
-+    return-void
-+
-+    :pswitch_6
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mLooperSlowLogController:Lcom/android/systemui/uithreadmonitor/LooperSlowLogController;
-+
-+    move-object v0, p0
-+
-+    check-cast v0, Lcom/android/systemui/uithreadmonitor/LooperSlowLogControllerImpl;
-+
-+    const/4 v8, 0x0
-+
-+    const/4 v9, 0x0
-+
-+    const/4 v1, 0x1
-+
-+    const-wide/16 v2, 0xa
-+
-+    const-wide/16 v4, 0x14
-+
-+    const-wide/16 v6, 0x0
-+
-+    invoke-virtual/range {v0 .. v9}, Lcom/android/systemui/uithreadmonitor/LooperSlowLogControllerImpl;->enable(IJJJZLcom/android/systemui/uithreadmonitor/UiThreadMonitor$$ExternalSyntheticLambda3;)Z
-+
-+    return-void
-+
-+    :pswitch_7
-+    check-cast p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
-+
-+    const-string v0, "KeyguardFingerprint"
-+
-+    const-string v2, "Waiting window focus change"
-+
-+    invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+
-+    sget-object v0, Lcom/android/systemui/LsRune;->VALUE_SUB_DISPLAY_POLICY:Ljava/lang/String;
-+
-+    iget-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsStartFacePossible:Z
-+
-+    if-eqz v0, :cond_4
-+
-+    sget-object v0, Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;->FACE_AUTH_UPDATED_KEYGUARD_VISIBILITY_CHANGED:Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;
-+
-+    invoke-virtual {p0, v3, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->updateFaceListeningState(ILcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;)V
-+
-+    goto :goto_0
-+
-+    :cond_4
-+    const-string/jumbo p0, "shouldListenForFace ( return false, because of isStartFacePossible is false)"
-+
-+    invoke-static {v1, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
-+
-+    :goto_0
-+    return-void
-+
-+    nop
-+
-+    :pswitch_data_0
-+    .packed-switch 0x0
-+        :pswitch_7
-+        :pswitch_6
-+        :pswitch_5
-+        :pswitch_4
-+        :pswitch_3
-+        :pswitch_2
-+        :pswitch_1
-+        :pswitch_0
-+    .end packed-switch
-+.end method
-diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27.smali b/a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27.smali
-deleted file mode 100644
-index 1ff8186..0000000
---- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27.smali
-+++ /dev/null
-@@ -1,98 +0,0 @@
--.class public final synthetic Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
--.super Ljava/lang/Object;
--.source "qb/117170184 6e0d1602f6bf1bea185e3f78964d3e6dbd0083fe75b64a5f0c89e66bb4258cd0"
--
--# interfaces
--.implements Ljava/util/function/Consumer;
--
--
--# instance fields
--.field public final synthetic $r8$classId:I
--
--.field public synthetic f$0:Z
--
--
--# direct methods
--.method public synthetic constructor <init>(I)V
--    .locals 0
--
--    iput p1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->$r8$classId:I
--
--    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
--
--    return-void
--.end method
--
--
--# virtual methods
--.method public final accept(Ljava/lang/Object;)V
--    .locals 1
--
--    iget v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->$r8$classId:I
--
--    iget-boolean p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
--
--    check-cast p1, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
--
--    packed-switch v0, :pswitch_data_0
--
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onTentModeChanged(Z)V
--
--    return-void
--
--    :pswitch_0
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onUSBRestrictionChanged(Z)V
--
--    return-void
--
--    :pswitch_1
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onPrimaryBouncerVisibilityChanged(Z)V
--
--    return-void
--
--    :pswitch_2
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onTableModeChanged(Z)V
--
--    return-void
--
--    :pswitch_3
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onFaceWidgetFullscreenModeChanged(Z)V
--
--    return-void
--
--    :pswitch_4
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onKeyguardVisibilityChanged(Z)V
--
--    return-void
--
--    :pswitch_5
--    sget-object v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onFaceUnlockOptionChanged(Z)V
--
--    return-void
--
--    nop
--
--    :pswitch_data_0
--    .packed-switch 0x0
--        :pswitch_5
--        :pswitch_4
--        :pswitch_3
--        :pswitch_2
--        :pswitch_1
--        :pswitch_0
--    .end packed-switch
--.end method
-diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32.smali b/a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32.smali
-deleted file mode 100644
-index 543b754..0000000
---- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32.smali
-+++ /dev/null
-@@ -1,92 +0,0 @@
--.class public final synthetic Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
--.super Ljava/lang/Object;
--.source "qb/117170184 6e0d1602f6bf1bea185e3f78964d3e6dbd0083fe75b64a5f0c89e66bb4258cd0"
--
--# interfaces
--.implements Ljava/util/function/Consumer;
--
--
--# instance fields
--.field public final synthetic $r8$classId:I
--
--.field public synthetic f$0:I
--
--.field public synthetic f$1:Ljava/lang/Object;
--
--
--# direct methods
--.method public synthetic constructor <init>(I)V
--    .locals 0
--
--    iput p1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->$r8$classId:I
--
--    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
--
--    return-void
--.end method
--
--
--# virtual methods
--.method public final accept(Ljava/lang/Object;)V
--    .locals 2
--
--    iget v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->$r8$classId:I
--
--    packed-switch v0, :pswitch_data_0
--
--    iget v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
--
--    iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
--
--    check-cast p0, Lcom/android/internal/widget/RemoteLockInfo;
--
--    check-cast p1, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
--
--    sget-object v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    invoke-virtual {p1, v0, p0}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onRemoteLockInfoChanged(ILcom/android/internal/widget/RemoteLockInfo;)V
--
--    return-void
--
--    :pswitch_0
--    iget v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
--
--    iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
--
--    check-cast p0, Ljava/lang/String;
--
--    check-cast p1, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
--
--    sget-object v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    sget-object v1, Landroid/hardware/biometrics/BiometricSourceType;->FACE:Landroid/hardware/biometrics/BiometricSourceType;
--
--    invoke-virtual {p1, v0, p0, v1}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onBiometricError(ILjava/lang/String;Landroid/hardware/biometrics/BiometricSourceType;)V
--
--    return-void
--
--    :pswitch_1
--    iget v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
--
--    iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
--
--    check-cast p0, Ljava/lang/String;
--
--    check-cast p1, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
--
--    sget-object v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sFaceManager:Lcom/samsung/android/bio/face/SemBioFaceManager;
--
--    sget-object v1, Landroid/hardware/biometrics/BiometricSourceType;->FINGERPRINT:Landroid/hardware/biometrics/BiometricSourceType;
--
--    invoke-virtual {p1, v0, p0, v1}, Lcom/android/keyguard/KeyguardUpdateMonitorCallback;->onBiometricHelp(ILjava/lang/String;Landroid/hardware/biometrics/BiometricSourceType;)V
--
--    return-void
--
--    nop
--
--    :pswitch_data_0
--    .packed-switch 0x0
--        :pswitch_1
--        :pswitch_0
--    .end packed-switch
--.end method
-diff --git a/b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41.smali
-new file mode 100644
-index 0000000..06282cf
---- /dev/null
-+++ b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41.smali
-@@ -0,0 +1,32 @@
-+.class public final synthetic Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41;
-+.super Ljava/lang/Object;
-+.source "qb/117602025 af345ac560f0dff6ec4b9f87ede35f94bc6fa819a09c6adb186224de25ee57c1"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# instance fields
-+.field public synthetic f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+.field public synthetic f$1:I
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .locals 2
-+
-+    iget-object v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+
-+    iget p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41;->f$1:I
-+
-+    iget-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mLockPatternUtils:Lcom/android/internal/widget/LockPatternUtils;
-+
-+    invoke-virtual {v1, p0}, Lcom/android/internal/widget/LockPatternUtils;->clearBiometricAttemptDeadline(I)V
-+
-+    iget-object v0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mLockPatternUtils:Lcom/android/internal/widget/LockPatternUtils;
-+
-+    invoke-virtual {v0, p0}, Lcom/android/internal/widget/LockPatternUtils;->clearFailedFMMUnlockAttempt(I)V
-+
-+    return-void
-+.end method
 diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
 index 7793e1a..78988f4 100644
 --- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
@@ -6262,7 +5734,7 @@ index b05857b..897d584 100644
  .field public final mFaceMessages:Ljava/util/concurrent/ConcurrentLinkedQueue;
  
 -.field public final mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+.field public final mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++.field public final mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
  .field public final mFastUnlockController:Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;
  
@@ -6277,7 +5749,7 @@ index b05857b..897d584 100644
  .field public final mFpMessages:Ljava/util/concurrent/ConcurrentLinkedQueue;
  
 -.field public final mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+.field public final mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++.field public final mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
  .field public final mFpm:Landroid/hardware/fingerprint/FingerprintManager;
  
@@ -6334,7 +5806,7 @@ index b05857b..897d584 100644
 -.field public final mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
 -
 -.field public final mWindowManagerService:Landroid/view/IWindowManager;
-+.field public final mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++.field public final mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
  
  # direct methods
@@ -6343,13 +5815,13 @@ index b05857b..897d584 100644
      iput-object v7, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mBiometricsFace:Landroid/util/SparseBooleanArray;
  
 -    new-instance v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;
-+    new-instance v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda12;
++    new-instance v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;
  
 -    invoke-direct {v7, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;-><init>(I)V
-+    invoke-direct {v7, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda12;-><init>(I)V
++    invoke-direct {v7, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;-><init>(I)V
  
 -    iput-object v1, v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v1, v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda12;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v1, v7, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6370,31 +5842,31 @@ index b05857b..897d584 100644
      iput v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mCocktailBarWindowType:I
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda12;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;
  
 -    invoke-direct {v0, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;-><init>(I)V
-+    invoke-direct {v0, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda12;-><init>(I)V
++    invoke-direct {v0, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;-><init>(I)V
  
 -    iput-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda12;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
      iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mOneHandModeSettingsCallback:Lcom/android/systemui/util/SettingsHelper$OnChangedCallback;
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    invoke-direct {v0, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v0, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v0, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
 -    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
 +
 +    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsShowingKeepScreenOnPopup:Z
  
@@ -6405,32 +5877,32 @@ index b05857b..897d584 100644
      iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMessages:Ljava/util/concurrent/ConcurrentLinkedQueue;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
 -    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    invoke-direct {v2, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {v2, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {v2, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
 -    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
      iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mHasLoggedOnceAuditlog:Z
  
@@ -6450,12 +5922,12 @@ index b05857b..897d584 100644
      if-eqz v2, :cond_0
  
 -    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
-+    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda17;
++    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
  
      invoke-direct {v3}, Ljava/lang/Object;-><init>()V
  
 -    iput-object v1, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v1, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda17;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v1, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6505,15 +5977,15 @@ index b05857b..897d584 100644
      check-cast v1, Lcom/android/systemui/UiOffloadThread;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda44;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda44;
  
      invoke-direct {v2}, Ljava/lang/Object;-><init>()V
  
 -    iput-object p0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda44;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda44;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
 -    iput v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda44;->f$1:I
-+    iput v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda41;->f$1:I
++    iput v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda44;->f$1:I
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6522,15 +5994,15 @@ index b05857b..897d584 100644
      if-eqz v5, :cond_2
  
 -    new-instance v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda46;
-+    new-instance v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;
++    new-instance v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda46;
  
      invoke-direct {v5}, Ljava/lang/Object;-><init>()V
  
 -    iput-object p1, v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda46;->f$0:Ljava/util/function/Consumer;
-+    iput-object p1, v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$0:Ljava/util/function/Consumer;
++    iput-object p1, v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda46;->f$0:Ljava/util/function/Consumer;
  
 -    iput-object v4, v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda46;->f$1:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
-+    iput-object v4, v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$1:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
++    iput-object v4, v5, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda46;->f$1:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6829,13 +6301,13 @@ index b05857b..897d584 100644
      if-eqz v2, :cond_10
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;-><init>(I)V
  
 -    iput-object p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;->f$0:Ljava/lang/Object;
-+    iput-object p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;->f$0:Ljava/lang/Object;
++    iput-object p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6860,15 +6332,15 @@ index b05857b..897d584 100644
      invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->setScreenSaverRunningState()V
  
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
      const/4 v1, 0x5
  
 -    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6877,12 +6349,12 @@ index b05857b..897d584 100644
      invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->stopListeningForFace(Lcom/android/systemui/deviceentry/shared/FaceAuthUiEvent;)V
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v1, 0x5
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v1, 0x0
  
@@ -6911,18 +6383,18 @@ index b05857b..897d584 100644
  
 -    :cond_0
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;
  
      const/4 v1, 0x0
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;-><init>(I)V
  
 -    iput-object p0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$0:Ljava/lang/Object;
-+    iput-object p0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;->f$0:Ljava/lang/Object;
++    iput-object p0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$0:Ljava/lang/Object;
  
 -    iput-boolean p2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$1:Z
-+    iput-boolean p2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;->f$1:Z
++    iput-boolean p2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$1:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -6956,18 +6428,18 @@ index b05857b..897d584 100644
  
      :cond_5
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
  
      const/4 v1, 0x1
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;-><init>(I)V
  
 -    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
-+    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;->f$0:I
++    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
  
 -    iput-object p2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
-+    iput-object p2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;->f$1:Ljava/lang/Object;
++    iput-object p2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7040,15 +6512,15 @@ index b05857b..897d584 100644
  
 -    const/4 v4, 0x5
 +    :cond_3
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
 +
 +    const/4 v4, 0x4
  
 -    invoke-direct {v3, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v1, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v1, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object p0, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7076,13 +6548,13 @@ index b05857b..897d584 100644
 +    if-ne p1, v3, :cond_5
  
 -    const/4 v2, 0x2
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
  
 -    invoke-direct {v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
-+    invoke-direct {v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
++    invoke-direct {v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
  
 -    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
-+    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;->f$0:I
++    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7103,15 +6575,15 @@ index b05857b..897d584 100644
  
 -    const/4 v2, 0x3
 +    :cond_6
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
 +
 +    const/4 v2, 0x2
  
 -    invoke-direct {v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
-+    invoke-direct {v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
++    invoke-direct {v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
  
 -    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
-+    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;->f$0:I
++    iput p1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7168,12 +6640,12 @@ index b05857b..897d584 100644
      invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->reportFailedBiometricUnlockAttempt(I)V
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v1, 0x3
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v1, 0x0
  
@@ -7250,12 +6722,12 @@ index b05857b..897d584 100644
      invoke-virtual {v1, v6, v9, v10, v0}, Landroid/app/AlarmManager;->setExact(IJLandroid/app/PendingIntent;)V
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v1, 0x4
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v1, 0x0
  
@@ -7464,7 +6936,7 @@ index b05857b..897d584 100644
 +    invoke-virtual {v13, v2}, Landroid/app/AlertDialog;->setMessage(Ljava/lang/CharSequence;)V
  
 -    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda66;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda63;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda66;
  
 -    invoke-direct {v3}, Ljava/lang/Object;-><init>()V
 +    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
@@ -7518,13 +6990,13 @@ index b05857b..897d584 100644
 +    invoke-virtual {v14, v2, v4, v4, v4}, Landroid/widget/CheckBox;->setPadding(IIII)V
  
 -    new-instance v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda67;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda64;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda67;
  
 -    invoke-direct {v4}, Ljava/lang/Object;-><init>()V
 +    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
  
 -    iput-object v0, v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda67;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda64;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda67;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7830,18 +7302,18 @@ index b05857b..897d584 100644
  
      :goto_7
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
  
 -    invoke-direct {v2, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;-><init>(I)V
-+    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;-><init>(I)V
++    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;-><init>(I)V
  
 -    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
-+    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;->f$0:I
++    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
  
      move-object/from16 v1, p2
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;->f$1:Ljava/lang/Object;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7874,16 +7346,16 @@ index b05857b..897d584 100644
      check-cast v0, Lcom/android/systemui/UiOffloadThread;
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    const/16 v2, 0x8
 +    const/4 v2, 0x7
  
 -    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7892,15 +7364,15 @@ index b05857b..897d584 100644
      if-eq v0, p1, :cond_8
  
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
      const/4 v0, 0x3
  
 -    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -7909,15 +7381,15 @@ index b05857b..897d584 100644
  
      :cond_9
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
      const/4 v0, 0x4
  
 -    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8023,13 +7495,13 @@ index b05857b..897d584 100644
      invoke-static {v2, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
  
 -    invoke-direct {v2, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
-+    invoke-direct {v2, v8}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
++    invoke-direct {v2, v8}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
  
 -    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
-+    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;->f$0:I
++    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8056,10 +7528,10 @@ index b05857b..897d584 100644
  
      :cond_1
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v2, v6}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v2, v6}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v2, v6}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {v0, v2, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -8068,13 +7540,13 @@ index b05857b..897d584 100644
      move-result v1
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
  
 -    invoke-direct {v2, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
-+    invoke-direct {v2, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;-><init>(I)V
++    invoke-direct {v2, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
  
 -    iput-boolean v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
-+    iput-boolean v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;->f$0:Z
++    iput-boolean v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8092,13 +7564,13 @@ index b05857b..897d584 100644
      move-result v1
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
  
 -    invoke-direct {v2, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
-+    invoke-direct {v2, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
++    invoke-direct {v2, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
  
 -    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
-+    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;->f$0:I
++    iput v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8107,13 +7579,13 @@ index b05857b..897d584 100644
  
      :cond_4
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;
  
 -    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;-><init>(I)V
-+    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;-><init>(I)V
++    invoke-direct {v2, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;->f$0:Ljava/lang/String;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;->f$0:Ljava/lang/String;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;->f$0:Ljava/lang/String;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8122,16 +7594,16 @@ index b05857b..897d584 100644
  
      :cond_5
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;
  
 -    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;-><init>(I)V
-+    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;-><init>(I)V
++    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;-><init>(I)V
  
 -    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$0:Ljava/lang/Object;
-+    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;->f$0:Ljava/lang/Object;
++    iput-object v2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$0:Ljava/lang/Object;
  
 -    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$1:Z
-+    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda40;->f$1:Z
++    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda43;->f$1:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8140,13 +7612,13 @@ index b05857b..897d584 100644
      check-cast v1, Ljava/lang/String;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;
  
 -    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;-><init>(I)V
-+    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;-><init>(I)V
++    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;->f$0:Ljava/lang/String;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;->f$0:Ljava/lang/String;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;->f$0:Ljava/lang/String;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8155,13 +7627,13 @@ index b05857b..897d584 100644
      check-cast v1, Ljava/lang/String;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;
  
 -    invoke-direct {v2, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;-><init>(I)V
-+    invoke-direct {v2, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;-><init>(I)V
++    invoke-direct {v2, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;->f$0:Ljava/lang/String;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda49;->f$0:Ljava/lang/String;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda51;->f$0:Ljava/lang/String;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8175,7 +7647,7 @@ index b05857b..897d584 100644
 +    sget-object v1, Lcom/android/systemui/LsRune;->VALUE_SUB_DISPLAY_POLICY:Ljava/lang/String;
  
 -    if-eqz v4, :cond_7
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
  
 -    iget-object v1, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
 -
@@ -8184,7 +7656,7 @@ index b05857b..897d584 100644
 -    const-wide/16 v5, 0xc8
 -
 -    invoke-virtual {v1, v2, v5, v6}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-+    invoke-direct {v1, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;-><init>(I)V
++    invoke-direct {v1, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
  
 -    :cond_7
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
@@ -8192,7 +7664,7 @@ index b05857b..897d584 100644
 -    invoke-direct {v1, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
 -
 -    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
-+    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;->f$0:Z
++    iput-boolean v4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8278,10 +7750,10 @@ index b05857b..897d584 100644
      invoke-static {v5, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
 -    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v3, v7}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v3, v7}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v3, v7}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {v0, v3, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -8359,13 +7831,13 @@ index b05857b..897d584 100644
 +    if-nez v1, :cond_c
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    invoke-direct {v1, v7}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {v1, v7}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {v1, v7}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8613,13 +8085,13 @@ index b05857b..897d584 100644
      move-result v1
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
  
 -    invoke-direct {v2, v8}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
-+    invoke-direct {v2, v8}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;-><init>(I)V
++    invoke-direct {v2, v8}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
  
 -    iput-boolean v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
-+    iput-boolean v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;->f$0:Z
++    iput-boolean v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -8966,13 +8438,13 @@ index b05857b..897d584 100644
      invoke-static {v14}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
  
 -    new-instance v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    invoke-direct {v15, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v15, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v15, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object v14, v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object v14, v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object v14, v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -9260,10 +8732,10 @@ index b05857b..897d584 100644
 +    invoke-static {v7, v12}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
 -    new-instance v10, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v12, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v12, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v10, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v12, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v12, v5}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
 -    invoke-virtual {v0, v10, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
 +    invoke-virtual {v0, v12, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
@@ -9313,13 +8785,13 @@ index b05857b..897d584 100644
 +    invoke-static {v7, v12}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
 -    new-instance v10, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v12, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v12, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    const/16 v12, 0xa
 +    const/16 v13, 0xa
  
 -    invoke-direct {v10, v12}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v12, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v12, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
 -    invoke-virtual {v0, v10, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
 +    invoke-virtual {v0, v12, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
@@ -9521,13 +8993,13 @@ index b05857b..897d584 100644
      invoke-static {v14}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
  
 -    new-instance v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    invoke-direct {v15, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v15, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v15, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object v14, v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object v14, v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object v14, v15, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -9891,10 +9363,10 @@ index b05857b..897d584 100644
 -    :cond_3c
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
 +    :cond_39
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {v0, v1, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -9909,16 +9381,16 @@ index b05857b..897d584 100644
      check-cast v1, Lcom/android/internal/widget/RemoteLockInfo;
  
 -    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
-+    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;
++    new-instance v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;
  
 -    invoke-direct {v3, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;-><init>(I)V
-+    invoke-direct {v3, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;-><init>(I)V
++    invoke-direct {v3, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;-><init>(I)V
  
 -    iput v2, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
-+    iput v2, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;->f$0:I
++    iput v2, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$0:I
  
 -    iput-object v1, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
-+    iput-object v1, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda30;->f$1:Ljava/lang/Object;
++    iput-object v1, v3, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda32;->f$1:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -9951,13 +9423,13 @@ index b05857b..897d584 100644
 -    :cond_3d
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;
 +    :cond_3a
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;
  
 -    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;-><init>(I)V
-+    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;-><init>(I)V
++    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;->f$0:Ljava/lang/Object;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;->f$0:Ljava/lang/Object;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -9968,10 +9440,10 @@ index b05857b..897d584 100644
 -    :pswitch_27
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
 +    :pswitch_26
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {v0, v1, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -10329,12 +9801,12 @@ index b05857b..897d584 100644
 +    if-eqz v6, :cond_51
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v13, 0x1
  
 -    invoke-direct {v1, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v1, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v1, v13}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v3, 0x0
  
@@ -10353,13 +9825,13 @@ index b05857b..897d584 100644
 +    if-eqz v5, :cond_52
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    invoke-direct {v1, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {v1, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {v1, v4}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object v0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -10371,12 +9843,12 @@ index b05857b..897d584 100644
 +    if-eqz v2, :cond_58
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v9, 0x0
  
 -    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v1, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {v0, v1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -10422,15 +9894,15 @@ index b05857b..897d584 100644
      check-cast v1, Lcom/samsung/android/cover/CoverState;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;
  
      const/4 v9, 0x0
  
 -    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;-><init>(I)V
-+    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;-><init>(I)V
++    invoke-direct {v2, v9}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;-><init>(I)V
  
 -    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;->f$0:Ljava/lang/Object;
-+    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda56;->f$0:Ljava/lang/Object;
++    iput-object v1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda59;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -10638,7 +10110,7 @@ index b05857b..897d584 100644
      iget-object v1, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    iget-object v2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    iget-object v2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    iget-object v2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
      invoke-virtual {v1, v2}, Landroid/os/Handler;->hasCallbacks(Ljava/lang/Runnable;)Z
  
@@ -10654,7 +10126,7 @@ index b05857b..897d584 100644
 -    const-wide/16 v3, 0x1f4
 -
 -    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-+    iget-object v0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    iget-object v0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    :cond_61
 -    sget-boolean v1, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
@@ -10890,12 +10362,12 @@ index b05857b..897d584 100644
      if-eqz v0, :cond_0
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v3, 0x1
  
 -    invoke-direct {v0, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {p0, v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -10904,13 +10376,13 @@ index b05857b..897d584 100644
      if-eqz v0, :cond_1
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    invoke-direct {v0, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
-+    invoke-direct {v0, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
++    invoke-direct {v0, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
  
 -    iput-object p0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -10919,10 +10391,10 @@ index b05857b..897d584 100644
      if-eqz v0, :cond_2
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      invoke-virtual {p0, v0, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->dispatchCallback(Ljava/util/function/Consumer;Ljava/lang/String;)V
  
@@ -10951,12 +10423,12 @@ index b05857b..897d584 100644
 +    invoke-virtual {p0, p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->updateFMMLock(IZ)Z
  
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v0, 0x7
  
 -    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v0, 0x0
  
@@ -11077,12 +10549,12 @@ index b05857b..897d584 100644
      .locals 2
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/16 v1, 0x9
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v1, 0x0
  
@@ -11258,12 +10730,12 @@ index b05857b..897d584 100644
      if-eqz v0, :cond_0
  
 -    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v1, 0x1
  
 -    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v1, 0x0
  
@@ -11272,12 +10744,12 @@ index b05857b..897d584 100644
      invoke-virtual {v6, v5, v2, v3, v1}, Landroid/app/AlarmManager;->setExact(IJLandroid/app/PendingIntent;)V
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/16 v2, 0xd
  
 -    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v2, 0x0
  
@@ -11286,16 +10758,16 @@ index b05857b..897d584 100644
      check-cast v0, Lcom/android/systemui/UiOffloadThread;
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    const/4 v2, 0x7
 +    const/4 v2, 0x6
  
 -    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11321,18 +10793,18 @@ index b05857b..897d584 100644
      iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mBackgroundExecutor:Ljava/util/concurrent/Executor;
  
 -    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;
-+    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
++    new-instance v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;
  
      invoke-direct {v2}, Ljava/lang/Object;-><init>()V
  
 -    iput-object p0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
 -    iput-object p1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;->f$1:Landroid/hardware/biometrics/BiometricSourceType;
-+    iput-object p1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$1:Landroid/hardware/biometrics/BiometricSourceType;
++    iput-object p1, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;->f$1:Landroid/hardware/biometrics/BiometricSourceType;
  
 -    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;->f$2:Landroid/content/Intent;
-+    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$2:Landroid/content/Intent;
++    iput-object v0, v2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda21;->f$2:Landroid/content/Intent;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11350,7 +10822,7 @@ index b05857b..897d584 100644
      iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
      const-wide/16 v2, 0x1f4
  
@@ -11359,24 +10831,24 @@ index b05857b..897d584 100644
      iget-object v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mBackgroundExecutor:Ljava/util/concurrent/Executor;
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda33;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;
  
      invoke-direct {v1}, Ljava/lang/Object;-><init>()V
  
 -    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda33;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
 -    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$1:Z
-+    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda33;->f$1:Z
++    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$1:Z
  
 -    iput-boolean p2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$2:Z
-+    iput-boolean p2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda33;->f$2:Z
++    iput-boolean p2, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$2:Z
  
 -    iput-boolean p3, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$3:Z
-+    iput-boolean p3, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda33;->f$3:Z
++    iput-boolean p3, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$3:Z
  
 -    iput-boolean p4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$4:Z
-+    iput-boolean p4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda33;->f$4:Z
++    iput-boolean p4, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda36;->f$4:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11463,15 +10935,15 @@ index b05857b..897d584 100644
      invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;
  
      const/4 v1, 0x0
  
 -    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
-+    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
++    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;-><init>(I)V
  
 -    iput v0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
-+    iput v0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;->f$0:I
++    iput v0, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda20;->f$0:I
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11480,16 +10952,16 @@ index b05857b..897d584 100644
      iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    const/4 v2, 0x4
 +    const/4 v2, 0x3
  
 -    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11498,18 +10970,18 @@ index b05857b..897d584 100644
      iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;
  
 -    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
 +    const/4 v2, 0x0
 +
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;-><init>(I)V
++    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;-><init>(I)V
  
 -    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
  
 -    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;->f$1:Z
-+    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;->f$1:Z
++    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;->f$1:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11553,15 +11025,15 @@ index b05857b..897d584 100644
      iget-object p1, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    new-instance p2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance p2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance p2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
      const/4 v0, 0x2
  
 -    invoke-direct {p2, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {p2, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {p2, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object p0, p2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object p0, p2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object p0, p2, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11702,7 +11174,7 @@ index b05857b..897d584 100644
      iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    iget-object v3, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    iget-object v3, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    iget-object v3, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
      const-wide/16 v4, 0x1f4
  
@@ -11711,13 +11183,13 @@ index b05857b..897d584 100644
  
      :cond_7
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
  
 -    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
-+    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;-><init>(I)V
++    invoke-direct {p1, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
  
 -    iput-boolean v3, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
-+    iput-boolean v3, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;->f$0:Z
++    iput-boolean v3, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -11838,15 +11310,15 @@ index b05857b..897d584 100644
 +
 +    iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
 +
-+    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;
++    new-instance v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;
 +
 +    const/4 v2, 0x1
 +
-+    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;-><init>(I)V
++    invoke-direct {v1, v2}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;-><init>(I)V
 +
-+    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
++    iput-object p0, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;->f$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
 +
-+    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda29;->f$1:Z
++    iput-boolean p1, v1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda31;->f$1:Z
 +
 +    invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
 +
@@ -11859,12 +11331,12 @@ index b05857b..897d584 100644
      sget-object p1, Lcom/android/systemui/LsRune;->VALUE_SUB_DISPLAY_POLICY:Ljava/lang/String;
  
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;
  
      const/4 v0, 0x2
  
 -    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
-+    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda18;-><init>(I)V
++    invoke-direct {p1, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda19;-><init>(I)V
  
      const/4 v0, 0x0
  
@@ -12085,7 +11557,7 @@ index b05857b..897d584 100644
      iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
  
 -    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mWaitingFocusRunnable:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
      invoke-virtual {v0, v1}, Landroid/os/Handler;->hasCallbacks(Ljava/lang/Runnable;)Z
  
@@ -13015,16 +12487,16 @@ index b05857b..897d584 100644
      iget v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
  
 -    iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    new-instance v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    invoke-direct {v4, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v4, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v4, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object v0, v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object v0, v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object v0, v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -13082,16 +12554,16 @@ index b05857b..897d584 100644
      iget v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
  
 -    iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
 -    new-instance v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
-+    new-instance v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;
++    new-instance v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
  
 -    invoke-direct {v6, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
-+    invoke-direct {v6, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;-><init>(I)V
++    invoke-direct {v6, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;-><init>(I)V
  
 -    iput-object v0, v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
-+    iput-object v0, v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda14;->f$0:Ljava/lang/Object;
++    iput-object v0, v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;->f$0:Ljava/lang/Object;
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -13190,13 +12662,13 @@ index b05857b..897d584 100644
      if-eqz v5, :cond_5
  
 -    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
-+    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;
++    new-instance p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;
  
 -    invoke-direct {p1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
-+    invoke-direct {p1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;-><init>(I)V
++    invoke-direct {p1, v3}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;-><init>(I)V
  
 -    iput-boolean v4, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
-+    iput-boolean v4, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda25;->f$0:Z
++    iput-boolean v4, p1, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda27;->f$0:Z
  
      invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
  
@@ -13308,7 +12780,7 @@ index b05857b..897d584 100644
      new-instance v4, Lcom/android/keyguard/SecFaceAuthCallback;
  
 -    iget-object p1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
-+    iget-object p1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda15;
++    iget-object p1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFaceMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
  
      invoke-direct {v4, p1}, Lcom/android/keyguard/SecFaceAuthCallback;-><init>(Ljava/util/function/Consumer;)V
  
@@ -18774,12 +18246,12 @@ index 4271081..3410055 100644
      sget-object v1, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
  
 -    new-instance v6, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
-+    new-instance v6, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;
++    new-instance v6, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
  
      const/4 v7, 0x4
  
 -    invoke-direct {v6, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
-+    invoke-direct {v6, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;-><init>(I)V
++    invoke-direct {v6, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
  
      invoke-virtual {v0, v2, v1, v6, v4}, Lcom/android/systemui/log/LogBuffer;->obtain(Ljava/lang/String;Lcom/android/systemui/log/core/LogLevel;Lkotlin/jvm/functions/Function1;Ljava/lang/Throwable;)Lcom/android/systemui/log/core/LogMessage;
  
@@ -19068,10 +18540,10 @@ index 4271081..3410055 100644
      sget-object v3, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
  
 -    new-instance v11, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
-+    new-instance v11, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;
++    new-instance v11, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
  
 -    invoke-direct {v11, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
-+    invoke-direct {v11, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;-><init>(I)V
++    invoke-direct {v11, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
  
      invoke-virtual {v2, v12, v3, v11, v13}, Lcom/android/systemui/log/LogBuffer;->obtain(Ljava/lang/String;Lcom/android/systemui/log/core/LogLevel;Lkotlin/jvm/functions/Function1;Ljava/lang/Throwable;)Lcom/android/systemui/log/core/LogMessage;
  
@@ -19080,12 +18552,12 @@ index 4271081..3410055 100644
      sget-object v13, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
  
 -    new-instance v14, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
-+    new-instance v14, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;
++    new-instance v14, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
  
      const/4 v1, 0x0
  
 -    invoke-direct {v14, v1}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
-+    invoke-direct {v14, v1}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;-><init>(I)V
++    invoke-direct {v14, v1}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
  
      const/4 v1, 0x0
  
@@ -19094,12 +18566,12 @@ index 4271081..3410055 100644
      sget-object v3, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
  
 -    new-instance v11, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
-+    new-instance v11, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;
++    new-instance v11, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
  
      const/4 v15, 0x1
  
 -    invoke-direct {v11, v15}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
-+    invoke-direct {v11, v15}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;-><init>(I)V
++    invoke-direct {v11, v15}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
  
      const/4 v14, 0x0
  
@@ -19108,14 +18580,14 @@ index 4271081..3410055 100644
      sget-object v14, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
  
 -    new-instance v15, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
-+    new-instance v15, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;
++    new-instance v15, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;
  
      move/from16 v16, v7
  
      const/4 v7, 0x2
  
 -    invoke-direct {v15, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
-+    invoke-direct {v15, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda1;-><init>(I)V
++    invoke-direct {v15, v7}, Lcom/android/keyguard/logging/BiometricUnlockLogger$$ExternalSyntheticLambda0;-><init>(I)V
  
      const/4 v7, 0x0
  
