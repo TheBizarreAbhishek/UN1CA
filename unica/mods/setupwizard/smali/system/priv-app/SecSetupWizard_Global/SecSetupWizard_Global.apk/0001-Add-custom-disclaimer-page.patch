@@ -56,7 +56,7 @@ index fc7136e..b45cca0 100644
 -
  .method public final onCreate(Landroid/os/Bundle;)V
 -    .locals 4
-+    .locals 2
++    .locals 3
  
      invoke-super {p0, p1}, Ll7/a;->onCreate(Landroid/os/Bundle;)V
  
